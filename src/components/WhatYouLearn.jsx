@@ -33,32 +33,6 @@ const MODULE_ICONS = {
   film: FaFilm,
 };
 
-function getFloatProps(index, shouldReduceMotion) {
-  if (shouldReduceMotion) return {};
-
-  // Deterministic pseudo-random motion values per card so each floats organically
-  const seed = (index + 1) * 37.43;
-  const xAmp = ((Math.sin(seed) + 1) * 4 + 3) * (index % 2 === 0 ? 1 : -1);
-  const yAmp = ((Math.cos(seed * 1.3) + 1) * 5 + 5) * (index % 3 === 0 ? -1 : 1);
-  const rotAmp = Math.sin(seed * 0.7) * 1.4;
-  const duration = 3.8 + (index % 5) * 0.65;
-  const delay = (index % 4) * 0.25;
-
-  return {
-    animate: {
-      x: [0, xAmp, -xAmp * 0.6, 0],
-      y: [0, yAmp, -yAmp * 0.75, 0],
-      rotate: [0, rotAmp, -rotAmp, 0],
-    },
-    transition: {
-      duration,
-      delay,
-      repeat: Infinity,
-      ease: 'easeInOut',
-    },
-  };
-}
-
 /**
  * Section 2: Courses & What You Will Learn
  * - Features the 3 Animation Course Tracks (Course, Duration, Course Content)
@@ -204,19 +178,14 @@ export default function WhatYouLearn({ onEnquireClick }) {
           />
 
           <div className="software-grid" aria-label="Software tools taught">
-            {SOFTWARE_TOOLS.map((tool, index) => (
-              <motion.div
-                key={tool.name}
-                className="software-pill glass-light"
-                whileHover={shouldReduceMotion ? undefined : { scale: 1.03, y: -6 }}
-                {...getFloatProps(index, shouldReduceMotion)}
-              >
+            {SOFTWARE_TOOLS.map((tool) => (
+              <div key={tool.name} className="software-pill glass-light">
                 <span className="software-pill__badge">{tool.short}</span>
                 <div>
                   <div className="software-pill__name">{tool.name}</div>
                   <div className="software-pill__role">{tool.role}</div>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>

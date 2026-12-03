@@ -7,9 +7,9 @@
 
 :root {
   /* Brand Palette (from official Prime Academy logo) */
-  --prime-yellow: #f8a300;
+  --prime-yellow: #fea707;
   --prime-yellow-light: #ffc83d;
-  --prime-yellow-dark: #e89100;
+  --prime-yellow-dark: #e69200;
   --prime-bronze: #c07000;
 
   --prime-red: #e2380f;
@@ -71,11 +71,12 @@ html {
 body {
   font-family: var(--font-body);
   color: var(--text-on-yellow);
-  background-color: var(--prime-yellow);
-  background-image: linear-gradient(165deg,
-      var(--prime-yellow-light) 0%,
-      var(--prime-yellow) 45%,
-      var(--prime-yellow-dark) 100%);
+  background-color: #fea707;
+  background-image:
+    radial-gradient(circle at 14% 16%, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 34%),
+    radial-gradient(circle at 82% 28%, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 32%),
+    radial-gradient(circle at 28% 58%, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0) 36%),
+    radial-gradient(circle at 76% 84%, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 34%);
   background-attachment: fixed;
   line-height: 1.6;
   overflow-x: hidden;
@@ -157,7 +158,7 @@ textarea {
 .ambient-orb--white {
   width: 440px;
   height: 440px;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0) 72%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 72%);
   top: 34%;
   left: -120px;
 }
@@ -734,7 +735,7 @@ textarea {
    HERO SECTION
    ============================================================================ */
 .hero {
-  padding: 40px 0 56px;
+  padding: 24px 0 48px;
 }
 
 @media (min-width: 1024px) {
@@ -746,14 +747,47 @@ textarea {
 .hero__grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 36px;
-  align-items: center;
+  gap: 24px;
+  align-items: start;
+}
+
+.hero__intro-head {
+  order: 1;
+}
+
+.hero__form-wrap {
+  order: 2;
+}
+
+.hero__intro-body {
+  order: 3;
 }
 
 @media (min-width: 1024px) {
   .hero__grid {
     grid-template-columns: 1.15fr 0.85fr;
-    gap: 44px;
+    grid-template-rows: auto 1fr;
+    column-gap: 44px;
+    row-gap: 18px;
+  }
+
+  .hero__intro-head {
+    grid-column: 1;
+    grid-row: 1;
+    order: initial;
+  }
+
+  .hero__intro-body {
+    grid-column: 1;
+    grid-row: 2;
+    order: initial;
+  }
+
+  .hero__form-wrap {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    order: initial;
   }
 }
 
@@ -804,7 +838,7 @@ textarea {
   font-weight: 500;
   color: var(--text-on-yellow-muted);
   max-width: 600px;
-  margin: 18px 0 28px;
+  margin: 0 0 24px;
 }
 
 .hero__actions {

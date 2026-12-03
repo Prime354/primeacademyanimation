@@ -93,21 +93,22 @@ export default function Hero({ selectedCourse, onCourseChange, nameInputRef }) {
     shouldReduceMotion
       ? {}
       : {
-          animate: { y: [0, yOffset, 0] },
-          transition: {
-            duration,
-            repeat: Infinity,
-            ease: 'easeInOut',
-            delay,
-          },
-        };
+        animate: { y: [0, yOffset, 0] },
+        transition: {
+          duration,
+          repeat: Infinity,
+          ease: 'easeInOut',
+          delay,
+        },
+      };
 
   return (
     <section id="home" className="hero">
       <div className="container">
         <div className="hero__grid">
-          {/* Left Column: Headline, Intro & Animation Visuals */}
+          {/* Top-Left (Mobile Order 1): Badge & Big Animation Headline */}
           <motion.div
+            className="hero__intro-head"
             initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: 'easeOut' }}
@@ -128,7 +129,15 @@ export default function Hero({ selectedCourse, onCourseChange, nameInputRef }) {
               <span />
               <span />
             </div>
+          </motion.div>
 
+          {/* Bottom-Left (Mobile Order 3): Course Intro, Visual Pills, Actions & Highlights */}
+          <motion.div
+            className="hero__intro-body"
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.08, ease: 'easeOut' }}
+          >
             <p className="hero__subtitle">{HERO_DATA.subtitle}</p>
 
             {/* Compact Animation Visual Pipeline Pills */}
@@ -170,7 +179,7 @@ export default function Hero({ selectedCourse, onCourseChange, nameInputRef }) {
             </ul>
           </motion.div>
 
-          {/* Right Column: Starting "Enquire Now" Form (Name, Number, Course) */}
+          {/* Right Column (Mobile Order 2 — Right under Big Heading): "Enquire Now" Form */}
           <motion.div
             id="hero-enquiry"
             className="hero__form-wrap"
@@ -289,9 +298,8 @@ export default function Hero({ selectedCourse, onCourseChange, nameInputRef }) {
                         <select
                           id="hero-course"
                           name="course"
-                          className={`form-select ${
-                            !formData.course ? 'form-select--placeholder' : ''
-                          }`}
+                          className={`form-select ${!formData.course ? 'form-select--placeholder' : ''
+                            }`}
                           value={formData.course}
                           onChange={handleChange}
                           aria-invalid={Boolean(errors.course)}

@@ -28,7 +28,8 @@ export const BUSINESS_INFO = {
       shortDisplay: '98253 08959',
     },
   ],
-  whatsappUrl: 'https://wa.me/919033222499',
+  whatsappUrl:
+    'https://wa.me/919033222499?text=Hi%2C%20I%27m%20interested%20in%20the%20Animation%20Course%20at%20Prime%20Academy.%20Please%20share%20the%20course%20details%20and%20duration.',
   emails: ['info@primeacademyindia.com'],
   social: {
     instagram: 'https://www.instagram.com/primeacademyindia/',
