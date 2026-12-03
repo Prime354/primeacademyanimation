@@ -36,6 +36,7 @@ export default function Contact({ onEnquireClick }) {
                 fontStyle: 'italic',
                 fontSize: '1.35rem',
                 textTransform: 'uppercase',
+                color: 'var(--prime-yellow-light)',
               }}
             >
               Admissions &amp; Counseling
@@ -43,7 +44,7 @@ export default function Contact({ onEnquireClick }) {
             <p
               style={{
                 fontSize: '0.92rem',
-                color: 'var(--text-on-yellow-muted)',
+                color: 'var(--text-on-dark-muted)',
                 marginBottom: '6px',
               }}
             >

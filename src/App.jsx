@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { useReducedMotion } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Stats from './components/Stats';
@@ -14,11 +14,6 @@ export default function App() {
   const [selectedCourse, setSelectedCourse] = useState('');
   const heroNameInputRef = useRef(null);
   const shouldReduceMotion = useReducedMotion();
-  const { scrollYProgress } = useScroll();
-
-  const orbRedY = useTransform(scrollYProgress, [0, 1], [0, -140]);
-  const orbWhiteY = useTransform(scrollYProgress, [0, 1], [0, 120]);
-  const orbBronzeY = useTransform(scrollYProgress, [0, 1], [0, -100]);
 
   const scrollToEnquiry = (courseTitle) => {
     if (typeof courseTitle === 'string' && courseTitle.trim()) {
@@ -42,23 +37,6 @@ export default function App() {
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
-
-      {/* Blurred Floating Ambient Orbs */}
-      <div className="ambient-orbs" aria-hidden="true">
-        <motion.div
-          className="ambient-orb ambient-orb--red"
-          style={shouldReduceMotion ? undefined : { y: orbRedY }}
-        />
-        <motion.div
-          className="ambient-orb ambient-orb--white"
-          style={shouldReduceMotion ? undefined : { y: orbWhiteY }}
-        />
-        <motion.div
-          className="ambient-orb ambient-orb--bronze"
-          style={shouldReduceMotion ? undefined : { y: orbBronzeY }}
-        />
-        <div className="ambient-orb ambient-orb--red-bottom" />
-      </div>
 
       {/* Sticky Glass Navbar with Enquire Now CTA */}
       <Navbar onEnquireClick={() => scrollToEnquiry()} />
