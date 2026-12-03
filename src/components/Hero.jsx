@@ -1,0 +1,327 @@
+import React, { useEffect, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+import {
+  FaAward,
+  FaCheckCircle,
+  FaCube,
+  FaFilm,
+  FaInstagram,
+  FaLightbulb,
+  FaMapMarkerAlt,
+  FaPhoneAlt,
+  FaWhatsapp,
+} from 'react-icons/fa';
+import { MdAnimation } from 'react-icons/md';
+import { BUSINESS_INFO, FORM_COURSE_OPTIONS, HERO_DATA } from '../data/content';
+import Button from './Button';
+import GlassCard from './GlassCard';
+
+/**
+ * Section 1: Hero Section
+ * Left: Powerful headline, animation visuals, and course intro.
+ * Right: Starting "Enquire Now" form (just Name, Number, Course).
+ */
+export default function Hero({ selectedCourse, onCourseChange, nameInputRef }) {
+  const shouldReduceMotion = useReducedMotion();
+
+  const [formData, setFormData] = useState({
+    name: '',
+    phone: '',
+    course: selectedCourse || '',
+  });
+  const [errors, setErrors] = useState({});
+  const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    if (selectedCourse) {
+      setFormData((prev) => ({ ...prev, course: selectedCourse }));
+      setErrors((prev) => ({ ...prev, course: undefined }));
+      setSubmitted(false);
+    }
+  }, [selectedCourse]);
+
+  const validate = () => {
+    const nextErrors = {};
+    if (!formData.name.trim() || formData.name.trim().length < 2) {
+      nextErrors.name = 'Please enter your name.';
+    }
+    const cleanPhone = formData.phone.replace(/[\s\-()]/g, '');
+    if (!/^\+?\d{10,14}$/.test(cleanPhone)) {
+      nextErrors.phone = 'Enter a valid 10-digit phone number.';
+    }
+    if (!formData.course) {
+      nextErrors.course = 'Please select a course.';
+    }
+    return nextErrors;
+  };
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    if (name === 'course' && onCourseChange) {
+      onCourseChange(value);
+    }
+    if (errors[name]) {
+      setErrors((prev) => ({ ...prev, [name]: undefined }));
+    }
+    if (submitted) setSubmitted(false);
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const validationErrors = validate();
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      return;
+    }
+
+    // TODO: Connect this Hero enquiry payload to Google Sheets Apps Script, EmailJS, or your backend API.
+    console.log('Prime Academy Hero Enquiry Submitted:', {
+      ...formData,
+      submittedAt: new Date().toISOString(),
+    });
+
+    setSubmitted(true);
+    setFormData((prev) => ({
+      ...prev,
+      name: '',
+      phone: '',
+    }));
+  };
+
+  const floatAnim = (yOffset, duration, delay = 0) =>
+    shouldReduceMotion
+      ? {}
+      : {
+          animate: { y: [0, yOffset, 0] },
+          transition: {
+            duration,
+            repeat: Infinity,
+            ease: 'easeInOut',
+            delay,
+          },
+        };
+
+  return (
+    <section id="home" className="hero">
+      <div className="container">
+        <div className="hero__grid">
+          {/* Left Column: Headline, Intro & Animation Visuals */}
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: 'easeOut' }}
+          >
+            <div className="hero__badges">
+              <span
+                className="hero__badge hero__badge--red"
+                title={BUSINESS_INFO.awardBadge}
+              >
+                <FaAward aria-hidden="true" />
+                {HERO_DATA.badges[0]}
+              </span>
+            </div>
+
+            <h1 className="hero__title">{HERO_DATA.title}</h1>
+
+            <div className="speed-stripes speed-stripes--wide" aria-hidden="true">
+              <span />
+              <span />
+            </div>
+
+            <p className="hero__subtitle">{HERO_DATA.subtitle}</p>
+
+            {/* Compact Animation Visual Pipeline Pills */}
+            <div className="hero__visual-strip" aria-label="3D animation skills overview">
+              <motion.span className="hero__visual-pill glass-light" {...floatAnim(-4, 3.8, 0)}>
+                <FaCube aria-hidden="true" /> 3D Modeling
+              </motion.span>
+              <motion.span className="hero__visual-pill glass-light" {...floatAnim(4, 4.2, 0.3)}>
+                <MdAnimation aria-hidden="true" /> Character Animation
+              </motion.span>
+              <motion.span className="hero__visual-pill glass-light" {...floatAnim(-4, 4.0, 0.6)}>
+                <FaLightbulb aria-hidden="true" /> Lighting &amp; Render
+              </motion.span>
+              <motion.span className="hero__visual-pill glass-light" {...floatAnim(4, 4.4, 0.9)}>
+                <FaFilm aria-hidden="true" /> 24 FPS Showreel
+              </motion.span>
+            </div>
+
+            <div className="hero__actions">
+              <Button
+                variant="secondary"
+                href={`tel:${BUSINESS_INFO.phones[0].raw}`}
+              >
+                <FaPhoneAlt aria-hidden="true" />
+                {HERO_DATA.secondaryCta}
+              </Button>
+              <Button variant="primary" href="#learn">
+                View Course Durations
+              </Button>
+            </div>
+
+            <ul className="hero__highlights">
+              {HERO_DATA.highlights.map((item) => (
+                <li key={item}>
+                  <FaCheckCircle aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+
+          {/* Right Column: Starting "Enquire Now" Form (Name, Number, Course) */}
+          <motion.div
+            id="hero-enquiry"
+            className="hero__form-wrap"
+            initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.97 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.55, delay: 0.1 }}
+          >
+            <GlassCard className="hero__enquiry-card" tilt={false}>
+              {submitted ? (
+                <div className="form-success" role="status" aria-live="polite">
+                  <FaCheckCircle
+                    className="form-success__icon"
+                    aria-hidden="true"
+                  />
+                  <div className="form-success__title">
+                    Enquiry Submitted Successfully!
+                  </div>
+                  <p className="form-success__text">
+                    Thank you for connecting with Prime Academy. Our counselor will call you shortly with course &amp; free demo details.
+                  </p>
+
+                  <div className="form-success__actions">
+                    <a
+                      href={BUSINESS_INFO.branches[0].mapDirectionsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="form-success__link form-success__link--location"
+                      aria-label="Open Gala Empire location on Google Maps"
+                    >
+                      <FaMapMarkerAlt aria-hidden="true" />
+                      <span>Location</span>
+                    </a>
+                    <a
+                      href={BUSINESS_INFO.social.instagram}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="form-success__link form-success__link--insta"
+                      aria-label="Visit Prime Academy on Instagram"
+                    >
+                      <FaInstagram aria-hidden="true" />
+                      <span>Instagram</span>
+                    </a>
+                    <a
+                      href={BUSINESS_INFO.whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="form-success__link form-success__link--wa"
+                      aria-label="Chat with Prime Academy on WhatsApp"
+                    >
+                      <FaWhatsapp aria-hidden="true" />
+                      <span>WhatsApp</span>
+                    </a>
+                  </div>
+                </div>
+              ) : (
+                <>
+                  <div className="hero__stage-header" style={{ justifyContent: 'flex-end' }}>
+                    <div className="speed-stripes" aria-hidden="true">
+                      <span />
+                      <span />
+                    </div>
+                  </div>
+
+                  <h2 className="hero__enquiry-title">Enquire Now</h2>
+                  <p className="hero__enquiry-sub">
+                    Get syllabus, batch timings &amp; career guidance from our admissions team.
+                  </p>
+
+                  <form onSubmit={handleSubmit} noValidate>
+                    <div className="form-grid">
+                      <div className="form-field">
+                        <label htmlFor="hero-name" className="form-label">
+                          Your Name *
+                        </label>
+                        <input
+                          ref={nameInputRef}
+                          id="hero-name"
+                          name="name"
+                          type="text"
+                          className="form-input"
+                          placeholder="Enter your full name"
+                          value={formData.name}
+                          onChange={handleChange}
+                          aria-invalid={Boolean(errors.name)}
+                          required
+                        />
+                        {errors.name && (
+                          <span className="form-error">{errors.name}</span>
+                        )}
+                      </div>
+
+                      <div className="form-field">
+                        <label htmlFor="hero-phone" className="form-label">
+                          Phone Number *
+                        </label>
+                        <input
+                          id="hero-phone"
+                          name="phone"
+                          type="tel"
+                          className="form-input"
+                          placeholder="+91 98XXX XXXXX"
+                          value={formData.phone}
+                          onChange={handleChange}
+                          aria-invalid={Boolean(errors.phone)}
+                          required
+                        />
+                        {errors.phone && (
+                          <span className="form-error">{errors.phone}</span>
+                        )}
+                      </div>
+
+                      <div className="form-field">
+                        <label htmlFor="hero-course" className="form-label">
+                          Select Course *
+                        </label>
+                        <select
+                          id="hero-course"
+                          name="course"
+                          className={`form-select ${
+                            !formData.course ? 'form-select--placeholder' : ''
+                          }`}
+                          value={formData.course}
+                          onChange={handleChange}
+                          aria-invalid={Boolean(errors.course)}
+                          required
+                        >
+                          <option value="" disabled>
+                            Choose an Animation Program
+                          </option>
+                          {FORM_COURSE_OPTIONS.map((option) => (
+                            <option key={option.value} value={option.value}>
+                              {option.label}
+                            </option>
+                          ))}
+                        </select>
+                        {errors.course && (
+                          <span className="form-error">{errors.course}</span>
+                        )}
+                      </div>
+
+                      <Button type="submit" variant="primary" fullWidth>
+                        Enquire Now
+                      </Button>
+                    </div>
+                  </form>
+                </>
+              )}
+            </GlassCard>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
