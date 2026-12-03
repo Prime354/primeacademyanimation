@@ -9,7 +9,7 @@ export default function GlassCard({
   children,
   variant = 'light',
   className = '',
-  tilt = true,
+  tilt = false,
   as = 'div',
   onClick,
   ...rest

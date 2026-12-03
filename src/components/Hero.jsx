@@ -89,19 +89,6 @@ export default function Hero({ selectedCourse, onCourseChange, nameInputRef }) {
     }));
   };
 
-  const floatAnim = (yOffset, duration, delay = 0) =>
-    shouldReduceMotion
-      ? {}
-      : {
-        animate: { y: [0, yOffset, 0] },
-        transition: {
-          duration,
-          repeat: Infinity,
-          ease: 'easeInOut',
-          delay,
-        },
-      };
-
   return (
     <section id="home" className="hero">
       <div className="container">
@@ -142,18 +129,18 @@ export default function Hero({ selectedCourse, onCourseChange, nameInputRef }) {
 
             {/* Compact Animation Visual Pipeline Pills */}
             <div className="hero__visual-strip" aria-label="3D animation skills overview">
-              <motion.span className="hero__visual-pill glass-light" {...floatAnim(-4, 3.8, 0)}>
+              <span className="hero__visual-pill glass-light">
                 <FaCube aria-hidden="true" /> 3D Modeling
-              </motion.span>
-              <motion.span className="hero__visual-pill glass-light" {...floatAnim(4, 4.2, 0.3)}>
+              </span>
+              <span className="hero__visual-pill glass-light">
                 <MdAnimation aria-hidden="true" /> Character Animation
-              </motion.span>
-              <motion.span className="hero__visual-pill glass-light" {...floatAnim(-4, 4.0, 0.6)}>
+              </span>
+              <span className="hero__visual-pill glass-light">
                 <FaLightbulb aria-hidden="true" /> Lighting &amp; Render
-              </motion.span>
-              <motion.span className="hero__visual-pill glass-light" {...floatAnim(4, 4.4, 0.9)}>
+              </span>
+              <span className="hero__visual-pill glass-light">
                 <FaFilm aria-hidden="true" /> 24 FPS Showreel
-              </motion.span>
+              </span>
             </div>
 
             <div className="hero__actions">
