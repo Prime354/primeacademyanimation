@@ -1829,8 +1829,9 @@ textarea {
 .software-pill__badge {
   width: 48px;
   height: 48px;
+  padding: 6px;
   border-radius: 13px;
-  background: rgba(254, 167, 7, 0.18);
+  background: rgba(255, 255, 255, 0.08);
   color: var(--prime-yellow-light);
   font-family: var(--font-heading);
   font-style: italic;
@@ -1839,7 +1840,16 @@ textarea {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  border: 1px solid rgba(254, 167, 7, 0.45);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.software-pill__icon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  border-radius: 7px;
 }
 
 .software-pill__name {

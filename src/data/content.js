@@ -29,6 +29,20 @@ import certAchievement1Img from '../assets/visuals/cert-achievement-1.webp';
 import certAchievement2Img from '../assets/visuals/cert-achievement-2.webp';
 import certAchievement3Img from '../assets/visuals/cert-achievement-3.webp';
 import certAchievement4Img from '../assets/visuals/cert-achievement-4.webp';
+import toolMayaIcon from '../assets/tools/maya.svg';
+import tool3dsMaxIcon from '../assets/tools/3dsmax.svg';
+import toolPhotoshopIcon from '../assets/tools/photoshop.svg';
+import toolPremiereIcon from '../assets/tools/premiere.svg';
+import toolAfterEffectsIcon from '../assets/tools/after-effects.svg';
+import toolAnimateIcon from '../assets/tools/animate.svg';
+import toolBlenderIcon from '../assets/tools/blender.svg';
+import toolZbrushIcon from '../assets/tools/zbrush.webp';
+import toolSubstancePainterIcon from '../assets/tools/substance-painter.svg';
+import toolRealflowIcon from '../assets/tools/realflow.webp';
+import toolPhoenixIcon from '../assets/tools/phoenix.svg';
+import toolVrayIcon from '../assets/tools/vray.svg';
+import toolCoronaIcon from '../assets/tools/corona.svg';
+import toolArnoldIcon from '../assets/tools/arnold.svg';
 
 export const BUSINESS_INFO = {
   name: 'Prime Academy',
@@ -208,20 +222,25 @@ export const LEARN_MODULES = [
 
 // Software Marquee — exact 14 tools covered
 export const SOFTWARE_TOOLS = [
-  { name: 'Autodesk Maya', short: 'MY', role: '3D Animation & Rigging' },
-  { name: 'Autodesk 3ds Max', short: '3D', role: '3D Modeling & Visualization' },
-  { name: 'Adobe Photoshop', short: 'PS', role: 'Textures & Concept Art' },
-  { name: 'Adobe Premiere Pro', short: 'PR', role: 'Film & Reel Editing' },
-  { name: 'Adobe After Effects', short: 'AE', role: 'Motion & Compositing' },
-  { name: 'Adobe Animate', short: 'AN', role: '2D Character Animation' },
-  { name: 'Blender', short: 'BL', role: '3D Modeling & Animation' },
-  { name: 'ZBrush', short: 'ZB', role: 'Digital Sculpting' },
-  { name: 'Adobe Substance 3D Painter', short: 'SP', role: 'PBR Texturing' },
-  { name: 'RealFlow', short: 'RF', role: 'Fluid & Dynamics Sim' },
-  { name: 'Chaos Phoenix', short: 'PX', role: 'Fire, Smoke & Liquid FX' },
-  { name: 'Chaos V-Ray', short: 'VR', role: 'Photorealistic Rendering' },
-  { name: 'Chaos Corona', short: 'CR', role: 'Lighting & Rendering' },
-  { name: 'Autodesk Arnold', short: 'AR', role: 'Production Raytracing' },
+  { name: 'Autodesk Maya', short: 'MY', icon: toolMayaIcon, role: '3D Animation & Rigging' },
+  { name: 'Autodesk 3ds Max', short: '3D', icon: tool3dsMaxIcon, role: '3D Modeling & Visualization' },
+  { name: 'Adobe Photoshop', short: 'PS', icon: toolPhotoshopIcon, role: 'Textures & Concept Art' },
+  { name: 'Adobe Premiere Pro', short: 'PR', icon: toolPremiereIcon, role: 'Film & Reel Editing' },
+  { name: 'Adobe After Effects', short: 'AE', icon: toolAfterEffectsIcon, role: 'Motion & Compositing' },
+  { name: 'Adobe Animate', short: 'AN', icon: toolAnimateIcon, role: '2D Character Animation' },
+  { name: 'Blender', short: 'BL', icon: toolBlenderIcon, role: '3D Modeling & Animation' },
+  { name: 'ZBrush', short: 'ZB', icon: toolZbrushIcon, role: 'Digital Sculpting' },
+  {
+    name: 'Adobe Substance 3D Painter',
+    short: 'SP',
+    icon: toolSubstancePainterIcon,
+    role: 'PBR Texturing',
+  },
+  { name: 'RealFlow', short: 'RF', icon: toolRealflowIcon, role: 'Fluid & Dynamics Sim' },
+  { name: 'Chaos Phoenix', short: 'PX', icon: toolPhoenixIcon, role: 'Fire, Smoke & Liquid FX' },
+  { name: 'Chaos V-Ray', short: 'VR', icon: toolVrayIcon, role: 'Photorealistic Rendering' },
+  { name: 'Chaos Corona', short: 'CR', icon: toolCoronaIcon, role: 'Lighting & Rendering' },
+  { name: 'Autodesk Arnold', short: 'AR', icon: toolArnoldIcon, role: 'Production Raytracing' },
 ];
 
 // 3. STUDENT PROJECT SHOWCASE — Aligned with the 9 Core Production Disciplines

@@ -207,7 +207,18 @@ export function ToolsCovered() {
           <div className="software-grid" aria-label="Software tools taught">
             {SOFTWARE_TOOLS.map((tool) => (
               <div key={tool.name} className="software-pill glass-light">
-                <span className="software-pill__badge">{tool.short}</span>
+                <span className="software-pill__badge" aria-hidden="true">
+                  {tool.icon ? (
+                    <img
+                      src={tool.icon}
+                      alt=""
+                      className="software-pill__icon"
+                      loading="lazy"
+                    />
+                  ) : (
+                    tool.short
+                  )}
+                </span>
                 <div>
                   <div className="software-pill__name">{tool.name}</div>
                   <div className="software-pill__role">{tool.role}</div>
