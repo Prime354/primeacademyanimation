@@ -56,28 +56,32 @@ export default function WhyChoose() {
                 <GlassCard
                   className={`why-tile ${item.image ? 'why-tile--with-bg' : ''}`.trim()}
                 >
-                  {item.image && (
-                    <div className="why-tile__bg" aria-hidden="true">
+                  <div
+                    className="why-tile__media"
+                    style={item.imageBg ? { background: item.imageBg } : undefined}
+                  >
+                    {item.image && (
                       <img
                         src={item.image}
                         alt=""
                         loading="lazy"
-                        style={
-                          item.imagePosition
-                            ? { objectPosition: item.imagePosition }
-                            : undefined
-                        }
+                        className="why-tile__img"
+                        style={{
+                          objectFit: item.imageFit || 'cover',
+                          objectPosition: item.imagePosition || 'center center',
+                        }}
                       />
+                    )}
+                    <div className="why-tile__top">
+                      <span className="why-tile__icon" aria-hidden="true">
+                        <Icon />
+                      </span>
                     </div>
-                  )}
+                  </div>
 
-                  <div className="why-tile__body">
-                    <span className="why-tile__icon" aria-hidden="true">
-                      <Icon />
-                    </span>
+                  <div className="why-tile__content">
                     <h3 className="why-tile__title">{item.title}</h3>
                     <strong className="career-scope-tag">{item.highlight}</strong>
-                    <p className="why-tile__desc">{item.description}</p>
                   </div>
                 </GlassCard>
               </motion.div>

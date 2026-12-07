@@ -1210,11 +1210,9 @@ textarea {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(12, 10, 8, 0.24) 0%,
-    rgba(12, 10, 8, 0.58) 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(12, 10, 8, 0.24) 0%,
+      rgba(12, 10, 8, 0.58) 100%);
 }
 
 .course-card__bg img {
@@ -1337,70 +1335,77 @@ textarea {
 }
 
 .why-tile {
-  padding: 26px 24px;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  overflow: hidden;
 }
 
 .why-tile--with-bg {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.why-tile__media {
   position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
+  background: transparent;
+  flex-shrink: 0;
 }
 
-.why-tile__bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.why-tile__bg::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(12, 10, 8, 0.24) 0%,
-    rgba(12, 10, 8, 0.58) 100%
-  );
-}
-
-.why-tile__bg img {
+.why-tile__img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  opacity: 0.82;
-  transform: scale(1.03);
-  transition: opacity 0.3s ease, transform 0.35s ease;
+  display: block;
+  opacity: 1;
+  transform: none;
+  transition: transform 0.35s ease;
 }
 
-.why-tile--with-bg:hover .why-tile__bg img {
-  opacity: 0.94;
-  transform: scale(1.07);
+.why-tile--with-bg:hover .why-tile__img {
+  opacity: 1;
+  transform: scale(1.04);
 }
 
-.why-tile__body {
-  position: relative;
-  z-index: 1;
+.why-tile__top {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.why-tile__content {
+  padding: 12px 18px 14px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  height: 100%;
+  gap: 3px;
+  flex: 1;
+  justify-content: center;
+  background: var(--glass-light-bg);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
 }
 
-.why-tile--with-bg .why-tile__title {
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.92), 0 1px 3px rgba(0, 0, 0, 0.95);
+.why-tile__content .why-tile__title {
+  margin: 0;
+  line-height: 1.3;
 }
 
-.why-tile--with-bg .career-scope-tag {
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
-}
-
-.why-tile--with-bg .why-tile__desc {
-  color: #f7f4ee;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95), 0 1px 3px rgba(0, 0, 0, 0.98);
+.why-tile__content .career-scope-tag {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--text-on-dark-muted);
 }
 
 .why-tile__icon {
@@ -1422,10 +1427,11 @@ textarea {
 }
 
 .why-tile__title {
-  font-family: var(--font-heading);
-  font-style: italic;
-  text-transform: uppercase;
-  font-size: 1.12rem;
+  font-family: var(--font-body);
+  font-style: normal;
+  text-transform: none;
+  font-weight: 700;
+  font-size: 0.96rem;
   color: var(--prime-yellow-light);
 }
 
@@ -2976,6 +2982,57 @@ textarea {
    ============================================================================ */
 .course-table-card {
   padding: 22px 18px;
+}
+
+.course-table-card--with-video {
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+}
+
+.course-table-card__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.course-table-card__bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 10, 10, 0.56) 0%,
+    rgba(10, 10, 10, 0.72) 100%
+  );
+}
+
+.course-table-card__bg video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.course-table-card__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.course-table-card--with-video .course-table th {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.course-table-card--with-video .course-table-title,
+.course-table-card--with-video .course-table__name,
+.course-table-card--with-video .course-table__content {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.92), 0 1px 3px rgba(0, 0, 0, 0.95);
+}
+
+.course-table-card--with-video .course-mobile-item {
+  background: rgba(0, 0, 0, 0.48);
 }
 
 @media (min-width: 768px) {

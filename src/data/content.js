@@ -481,7 +481,7 @@ export const WHY_CHOOSE_DATA = [
     description:
       'Empowering 15,000+ learners with creative knowledge, technical mastery, and skills to build lasting careers.',
     image: whyAlumniLegacyImg,
-    imagePosition: 'center 25%',
+    imagePosition: 'center 14%',
   },
   {
     id: 'industry-faculty',
@@ -491,7 +491,7 @@ export const WHY_CHOOSE_DATA = [
     description:
       'Learn directly from studio veterans with real production experience and practical, industry-aligned guidance.',
     image: whyIndustryFacultyImg,
-    imagePosition: 'center 55%',
+    imagePosition: 'center 52%',
   },
   {
     id: 'practical-training',
@@ -501,7 +501,7 @@ export const WHY_CHOOSE_DATA = [
     description:
       'Gain hands-on mastery through live studio projects and real-world production workflows from day one.',
     image: whyPracticalTrainingImg,
-    imagePosition: 'center 45%',
+    imagePosition: 'center 32%',
   },
   {
     id: 'placement-assistance',
@@ -511,7 +511,7 @@ export const WHY_CHOOSE_DATA = [
     description:
       'Receive dedicated placement support for interviews, showreel reviews, and creative industry opportunities.',
     image: whyPlacementAssistanceImg,
-    imagePosition: 'center 28%',
+    imagePosition: 'center center',
   },
   {
     id: 'gmb-reviews',
@@ -521,7 +521,8 @@ export const WHY_CHOOSE_DATA = [
     description:
       'Trusted by students and parents across Ahmedabad for quality education, expert faculty, and practical training.',
     image: whyGmbReviewsImg,
-    imagePosition: 'center center',
+    imageFit: 'contain',
+    imageBg: '#ffffff',
   },
 ];
 

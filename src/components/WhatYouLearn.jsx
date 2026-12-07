@@ -17,6 +17,7 @@ import {
   LEARN_MODULES,
   SOFTWARE_TOOLS,
 } from '../data/content';
+import courseTracksVideo from '../assets/visuals/course-tracks-bg.mp4';
 import Button from './Button';
 import GlassCard from './GlassCard';
 import SectionTitle from './SectionTitle';
@@ -47,81 +48,94 @@ export function AnimationPrograms({ onEnquireClick }) {
         />
 
         {/* Course | Duration | Course Content Comparison */}
-        <GlassCard className="course-table-card" tilt={false}>
-          <div className="course-table-header">
-            <h3 className="course-table-title">3D Animation Course Tracks</h3>
-            <span className="hero__badge hero__badge--dark">
-              Career-Focused Programs
-            </span>
+        <GlassCard className="course-table-card course-table-card--with-video" tilt={false}>
+          <div className="course-table-card__bg" aria-hidden="true">
+            <video
+              src={courseTracksVideo}
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="auto"
+            />
           </div>
 
-          {/* Desktop / Tablet Glass Table */}
-          <div className="course-table-desktop">
-            <table className="course-table">
-              <thead>
-                <tr>
-                  <th scope="col">Course</th>
-                  <th scope="col">Duration</th>
-                  <th scope="col">Course Content</th>
-                  <th scope="col" className="course-table__th-action">
-                    Action
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {ANIMATION_COURSES_TABLE.map((row) => (
-                  <tr key={row.id}>
-                    <td>
-                      <div className="course-table__name">{row.course}</div>
-                    </td>
-                    <td>
-                      <span className="course-table__duration">
-                        <FaClock aria-hidden="true" />
-                        {row.duration}
-                      </span>
-                    </td>
-                    <td className="course-table__content">{row.content}</td>
-                    <td className="course-table__td-action">
-                      <Button
-                        variant="primary"
-                        size="sm"
-                        onClick={() =>
-                          onEnquireClick(`${row.course} (${row.duration})`)
-                        }
-                      >
-                        Enquire Now
-                      </Button>
-                    </td>
+          <div className="course-table-card__inner">
+            <div className="course-table-header">
+              <h3 className="course-table-title">3D Animation Course Tracks</h3>
+              <span className="hero__badge hero__badge--dark">
+                Career-Focused Programs
+              </span>
+            </div>
+
+            {/* Desktop / Tablet Glass Table */}
+            <div className="course-table-desktop">
+              <table className="course-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Course</th>
+                    <th scope="col">Duration</th>
+                    <th scope="col">Course Content</th>
+                    <th scope="col" className="course-table__th-action">
+                      Action
+                    </th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody>
+                  {ANIMATION_COURSES_TABLE.map((row) => (
+                    <tr key={row.id}>
+                      <td>
+                        <div className="course-table__name">{row.course}</div>
+                      </td>
+                      <td>
+                        <span className="course-table__duration">
+                          <FaClock aria-hidden="true" />
+                          {row.duration}
+                        </span>
+                      </td>
+                      <td className="course-table__content">{row.content}</td>
+                      <td className="course-table__td-action">
+                        <Button
+                          variant="primary"
+                          size="sm"
+                          onClick={() =>
+                            onEnquireClick(`${row.course} (${row.duration})`)
+                          }
+                        >
+                          Enquire Now
+                        </Button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
 
-          {/* Mobile Stacked Course Cards (< 768px) */}
-          <div className="course-table-mobile">
-            {ANIMATION_COURSES_TABLE.map((row) => (
-              <div key={row.id} className="course-mobile-item">
-                <div className="course-mobile-item__top">
-                  <strong className="course-table__name">{row.course}</strong>
+            {/* Mobile Stacked Course Cards (< 768px) */}
+            <div className="course-table-mobile">
+              {ANIMATION_COURSES_TABLE.map((row) => (
+                <div key={row.id} className="course-mobile-item">
+                  <div className="course-mobile-item__top">
+                    <strong className="course-table__name">{row.course}</strong>
+                  </div>
+                  <div className="course-table__duration">
+                    <FaClock aria-hidden="true" />
+                    <span>Duration: {row.duration}</span>
+                  </div>
+                  <p className="course-table__content">{row.content}</p>
+                  <Button
+                    variant="primary"
+                    size="sm"
+                    fullWidth
+                    onClick={() =>
+                      onEnquireClick(`${row.course} (${row.duration})`)
+                    }
+                  >
+                    Enquire Now
+                  </Button>
                 </div>
-                <div className="course-table__duration">
-                  <FaClock aria-hidden="true" />
-                  <span>Duration: {row.duration}</span>
-                </div>
-                <p className="course-table__content">{row.content}</p>
-                <Button
-                  variant="primary"
-                  size="sm"
-                  fullWidth
-                  onClick={() =>
-                    onEnquireClick(`${row.course} (${row.duration})`)
-                  }
-                >
-                  Enquire Now
-                </Button>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </GlassCard>
       </div>
