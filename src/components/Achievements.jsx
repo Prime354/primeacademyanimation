@@ -75,7 +75,7 @@ export default function Achievements() {
           ))}
         </div>
 
-        {/* Sub-section 2: Verified Student Google Reviews */}
+        {/* Sub-section 2: Verified Student Google Reviews — Continuous Loop */}
         <motion.div
           className="reviews-subsection glass-dark"
           initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
@@ -83,37 +83,50 @@ export default function Achievements() {
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.4 }}
         >
-          <div className="reviews-grid">
-            {STUDENT_GOOGLE_REVIEWS.items.map((rev) => (
-              <article key={rev.id} className="review-rect-card">
-                <div className="review-rect-card__top">
-                  <div className="review-author">
-                    <span
-                      className="review-author__avatar"
-                      style={{ background: rev.avatarBg }}
-                      aria-hidden="true"
+          <div className="reviews-marquee" aria-label="Verified student Google reviews">
+            <div className="reviews-marquee__track">
+              {[0, 1].map((dupIdx) => (
+                <div
+                  key={dupIdx}
+                  className="reviews-marquee__group"
+                  aria-hidden={dupIdx === 1 ? 'true' : undefined}
+                >
+                  {STUDENT_GOOGLE_REVIEWS.items.map((rev) => (
+                    <article
+                      key={`${dupIdx}-${rev.id}`}
+                      className="review-rect-card"
                     >
-                      {rev.initial}
-                    </span>
-                    <div>
-                      <div className="review-author__name">{rev.name}</div>
-                      <div className="review-author__meta">{rev.meta}</div>
-                    </div>
-                  </div>
+                      <div className="review-rect-card__top">
+                        <div className="review-author">
+                          <span
+                            className="review-author__avatar"
+                            style={{ background: rev.avatarBg }}
+                            aria-hidden="true"
+                          >
+                            {rev.initial}
+                          </span>
+                          <div className="review-author__info">
+                            <div className="review-author__name">{rev.name}</div>
+                            <div className="review-author__meta">{rev.meta}</div>
+                          </div>
+                        </div>
 
-                  <div
-                    className="review-stars"
-                    aria-label={`${rev.rating} out of 5 stars`}
-                  >
-                    {Array.from({ length: rev.rating }).map((_, i) => (
-                      <FaStar key={i} aria-hidden="true" />
-                    ))}
-                  </div>
+                        <div
+                          className="review-stars"
+                          aria-label={`${rev.rating} out of 5 stars`}
+                        >
+                          {Array.from({ length: rev.rating }).map((_, i) => (
+                            <FaStar key={i} aria-hidden="true" />
+                          ))}
+                        </div>
+                      </div>
+
+                      <p className="review-rect-card__text">&ldquo;{rev.quote}&rdquo;</p>
+                    </article>
+                  ))}
                 </div>
-
-                <p className="review-rect-card__text">&ldquo;{rev.quote}&rdquo;</p>
-              </article>
-            ))}
+              ))}
+            </div>
           </div>
         </motion.div>
       </div>

@@ -29,6 +29,11 @@ import certAchievement1Img from '../assets/visuals/cert-achievement-1.webp';
 import certAchievement2Img from '../assets/visuals/cert-achievement-2.webp';
 import certAchievement3Img from '../assets/visuals/cert-achievement-3.webp';
 import certAchievement4Img from '../assets/visuals/cert-achievement-4.webp';
+import whyIndustryFacultyImg from '../assets/visuals/why-industry-faculty.webp';
+import whyPlacementAssistanceImg from '../assets/visuals/why-placement-assistance.webp';
+import whyPracticalTrainingImg from '../assets/visuals/why-practical-training.webp';
+import whyGmbReviewsImg from '../assets/visuals/why-gmb-reviews.webp';
+import whyAlumniLegacyImg from '../assets/visuals/why-alumni-legacy.webp';
 import toolMayaIcon from '../assets/tools/maya.svg';
 import tool3dsMaxIcon from '../assets/tools/3dsmax.svg';
 import toolPhotoshopIcon from '../assets/tools/photoshop.svg';
@@ -475,6 +480,8 @@ export const WHY_CHOOSE_DATA = [
     highlight: '15,000+ Students Trained',
     description:
       'Empowering 15,000+ learners with creative knowledge, technical mastery, and skills to build lasting careers.',
+    image: whyAlumniLegacyImg,
+    imagePosition: 'center 25%',
   },
   {
     id: 'industry-faculty',
@@ -483,6 +490,8 @@ export const WHY_CHOOSE_DATA = [
     highlight: 'Professional Production Experience',
     description:
       'Learn directly from studio veterans with real production experience and practical, industry-aligned guidance.',
+    image: whyIndustryFacultyImg,
+    imagePosition: 'center 55%',
   },
   {
     id: 'practical-training',
@@ -491,6 +500,8 @@ export const WHY_CHOOSE_DATA = [
     highlight: 'Live Projects & Production Workflows',
     description:
       'Gain hands-on mastery through live studio projects and real-world production workflows from day one.',
+    image: whyPracticalTrainingImg,
+    imagePosition: 'center 45%',
   },
   {
     id: 'placement-assistance',
@@ -499,6 +510,8 @@ export const WHY_CHOOSE_DATA = [
     highlight: 'Career Development Support',
     description:
       'Receive dedicated placement support for interviews, showreel reviews, and creative industry opportunities.',
+    image: whyPlacementAssistanceImg,
+    imagePosition: 'center 28%',
   },
   {
     id: 'gmb-reviews',
@@ -507,6 +520,8 @@ export const WHY_CHOOSE_DATA = [
     highlight: '4.8 / 5.0 Student Reviews',
     description:
       'Trusted by students and parents across Ahmedabad for quality education, expert faculty, and practical training.',
+    image: whyGmbReviewsImg,
+    imagePosition: 'center center',
   },
 ];
 
@@ -544,6 +559,88 @@ export const ACHIEVEMENTS_ITEMS = [
 
 export const STUDENT_GOOGLE_REVIEWS = {
   items: [
+    // Animation-focused reviews first
+    {
+      id: 'rev-harsh',
+      name: 'Harsh Patel',
+      initial: 'H',
+      avatarBg: '#E2380F',
+      meta: '3 reviews • Google',
+      rating: 5,
+      quote:
+        'I had a great experience learning animation at Prime Academy. The faculty explained animation concepts very clearly, and practical sessions made learning interesting. Great environment for beginners who want to build a career in animation.',
+    },
+    {
+      id: 'rev-krisha',
+      name: 'Krisha Mehta',
+      initial: 'K',
+      avatarBg: '#8E24AA',
+      meta: '2 reviews • Google',
+      rating: 5,
+      quote:
+        'I joined the animation course and really enjoyed the learning experience. The teaching is excellent, and I got to learn character animation, 3D concepts and creative techniques. Faculty members are very supportive.',
+    },
+    {
+      id: 'rev-meet',
+      name: 'Meet Thakkar',
+      initial: 'M',
+      avatarBg: '#0D7A6F',
+      meta: '5 reviews • Google',
+      rating: 5,
+      quote:
+        'Best place to explore animation and creative skills. The faculty members have good knowledge and explain everything step by step. I especially liked the practical approach and friendly learning environment.',
+    },
+    {
+      id: 'rev-dhruv',
+      name: 'Dhruv Shah',
+      initial: 'D',
+      avatarBg: '#1E5BB8',
+      meta: '4 reviews • Google',
+      rating: 5,
+      quote:
+        'Visited Prime Academy for animation course counselling. They explained the complete course structure, software and career opportunities in detail. Really impressed with their guidance and professional approach.',
+    },
+    {
+      id: 'rev-rohit',
+      name: 'Rohit Dabhi',
+      initial: 'R',
+      avatarBg: '#D84315',
+      meta: '3 reviews • Google',
+      rating: 5,
+      quote:
+        'I got animation course nice counseling .. Good Faculty Nature. Must visit',
+    },
+    {
+      id: 'rev-sandeep',
+      name: 'Sandeep Khichi',
+      initial: 'S',
+      avatarBg: '#C62828',
+      meta: 'Local Guide • 92 reviews • 11 photos',
+      rating: 5,
+      quote:
+        'Totally recommended.. one of the finest academy for animation institute in Ahmedabad.',
+    },
+    // Workshop, counselling & general academy reviews
+    {
+      id: 'rev-varun',
+      name: 'Varun Bayad',
+      initial: 'V',
+      avatarBg: '#2E7D32',
+      meta: '3 reviews • Google',
+      rating: 5,
+      quote:
+        'I had a great experience at this workshop. The teaching was very good, everything was explained clearly, and the environment was friendly. I learned new things and really enjoyed it. Thank you for organizing such a wonderful workshop',
+    },
+    {
+      id: 'rev-chirag',
+      name: 'Chirag Vakhare',
+      initial: 'C',
+      avatarBg: '#00838F',
+      meta: '4 reviews • Google',
+      rating: 5,
+      quote:
+        'I had a great meeting with the team at Prime Academy. They explained the course very well and gave me some really helpful suggestions. I really liked their approach and the overall guidance. It was a great experience, and I’m very happy with the feedback and support I received. Highly recommended!',
+    },
     {
       id: 'rev-aryan',
       name: 'Aryan Darji',
@@ -553,16 +650,6 @@ export const STUDENT_GOOGLE_REVIEWS = {
       rating: 5,
       quote:
         'Best academy! Nice teaching, nice teachers, best practice area and events are amazing.',
-    },
-    {
-      id: 'rev-sandeep',
-      name: 'Sandeep Khichi',
-      initial: 'S',
-      avatarBg: '#E2380F',
-      meta: 'Local Guide • 92 reviews • 11 photos',
-      rating: 5,
-      quote:
-        'Totally recommended.. one of the finest academy for animation institute in Ahmedabad.',
     },
     {
       id: 'rev-hasit',
