@@ -34,14 +34,9 @@ const MODULE_ICONS = {
 };
 
 /**
- * Section 2: Courses & What You Will Learn
- * - Features the 3 Animation Course Tracks (Course, Duration, Course Content)
- * - Displays the 6 core learning modules (Modeling, Character Animation, Rigging, Lighting, Rendering, Software)
- * - Displays the Software Marquee
+ * 3D Animation Programs (Course | Duration | Course Content)
  */
-export default function WhatYouLearn({ onEnquireClick }) {
-  const shouldReduceMotion = useReducedMotion();
-
+export function AnimationPrograms({ onEnquireClick }) {
   return (
     <section id="learn" className="section" aria-labelledby="learn-heading">
       <div className="container">
@@ -129,30 +124,52 @@ export default function WhatYouLearn({ onEnquireClick }) {
             ))}
           </div>
         </GlassCard>
+      </div>
+    </section>
+  );
+}
 
-        {/* Core Learning Modules Grid */}
-        <div style={{ marginTop: '64px' }}>
-          <SectionTitle
-            id="curriculum-heading"
-            title="What You Will Learn"
-            subtitle="Master 3D modeling, sculpting, texturing, lighting & rendering, character & mechanical rigging, 3D animation, VFX, and live-action integration."
-          />
+/**
+ * What You Will Learn — 9 Core Production Modules & 3D Pipeline Visual
+ */
+export default function WhatYouLearn() {
+  const shouldReduceMotion = useReducedMotion();
 
-          <div className="learn-grid">
-            {LEARN_MODULES.map((mod, idx) => {
-              const IconComponent = MODULE_ICONS[mod.iconKey] || FaCube;
-              return (
-                <motion.div
-                  key={mod.id}
-                  initial={shouldReduceMotion ? false : { opacity: 0, y: 22 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{
-                    duration: 0.38,
-                    delay: shouldReduceMotion ? 0 : idx * 0.05,
-                  }}
-                >
-                  <GlassCard className="course-card">
+  return (
+    <section
+      id="curriculum"
+      className="section"
+      aria-labelledby="curriculum-heading"
+    >
+      <div className="container">
+        <SectionTitle
+          id="curriculum-heading"
+          title="What You Will Learn"
+          subtitle="Master 3D modeling, sculpting, texturing, lighting & rendering, character & mechanical rigging, 3D animation, VFX, and live-action integration."
+        />
+
+        <div className="learn-grid">
+          {LEARN_MODULES.map((mod, idx) => {
+            const IconComponent = MODULE_ICONS[mod.iconKey] || FaCube;
+            return (
+              <motion.div
+                key={mod.id}
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 22 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: 0.38,
+                  delay: shouldReduceMotion ? 0 : idx * 0.05,
+                }}
+              >
+                <GlassCard className="course-card course-card--with-bg">
+                  {mod.image && (
+                    <div className="course-card__bg" aria-hidden="true">
+                      <img src={mod.image} alt="" loading="lazy" />
+                    </div>
+                  )}
+
+                  <div className="course-card__body">
                     <div className="course-card__top">
                       <span className="course-card__icon" aria-hidden="true">
                         <IconComponent />
@@ -162,15 +179,25 @@ export default function WhatYouLearn({ onEnquireClick }) {
 
                     <h3 className="course-card__title">{mod.title}</h3>
                     <p className="course-card__desc">{mod.description}</p>
-                  </GlassCard>
-                </motion.div>
-              );
-            })}
-          </div>
+                  </div>
+                </GlassCard>
+              </motion.div>
+            );
+          })}
         </div>
+      </div>
+    </section>
+  );
+}
 
-        {/* Tools & Software Covered (Each software shown once in roomy floating glass cards) */}
-        <div className="learn-software-wrap" style={{ marginTop: '64px' }}>
+/**
+ * Tools & Software Covered — 14 Industry Tools
+ */
+export function ToolsCovered() {
+  return (
+    <section id="software" className="section" aria-labelledby="software-heading">
+      <div className="container">
+        <div className="learn-software-wrap">
           <SectionTitle
             id="software-heading"
             title="Tools & Software Covered"

@@ -6,34 +6,10 @@ import GlassCard from './GlassCard';
 import SectionTitle from './SectionTitle';
 
 /**
- * Generates an inline SVG placeholder thumbnail.
- * Add `image: '/your-image.jpg'` to any item in src/data/content.js to swap in real student renders.
+ * Returns the WebP thumbnail image for a portfolio item.
  */
 function getPortfolioImageSrc(item) {
-  if (item.image) return item.image;
-
-  const svg = `
-    <svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
-      <defs>
-        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="${item.bgStart}" />
-          <stop offset="100%" stop-color="${item.bgEnd}" />
-        </linearGradient>
-      </defs>
-      <rect width="800" height="500" fill="url(#bg)" />
-      <circle cx="640" cy="120" r="140" fill="${item.accent}" opacity="0.22" />
-      <circle cx="150" cy="400" r="170" fill="#F8A300" opacity="0.16" />
-      <g transform="skewX(-12)">
-        <rect x="90" y="185" width="160" height="10" rx="3" fill="#E2380F" />
-        <rect x="90" y="205" width="110" height="10" rx="3" fill="#FF4A1C" />
-      </g>
-      <text x="52" y="275" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="800" font-size="28">${item.category.toUpperCase()}</text>
-      <text x="52" y="318" fill="#FFC83D" font-family="Arial, sans-serif" font-weight="600" font-size="20">PRIME ACADEMY STUDENT WORK</text>
-      <text x="52" y="352" fill="rgba(255,255,255,0.72)" font-family="Arial, sans-serif" font-size="16">Placeholder Artwork — Replace in content.js</text>
-    </svg>
-  `.trim();
-
-  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+  return item.image;
 }
 
 /**
@@ -59,7 +35,7 @@ export default function Portfolio() {
         <SectionTitle
           id="showcase-heading"
           title="Student Work Gallery"
-          subtitle="Explore student animations, 3D characters, animated short films, and creative lighting projects created inside our labs."
+          subtitle="Studio-grade student showcases spanning 3D modeling, sculpting, PBR texturing, rigging, animation, lighting, VFX, and live-action integration."
         />
 
         <div className="portfolio-grid">

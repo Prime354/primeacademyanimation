@@ -4,6 +4,7 @@ import {
   FaAward,
   FaBriefcase,
   FaDesktop,
+  FaGoogle,
   FaUserTie,
   FaUsers,
 } from 'react-icons/fa';
@@ -18,13 +19,14 @@ const WHY_ICONS = {
   userTie: FaUserTie,
   desktop: FaDesktop,
   briefcase: FaBriefcase,
+  google: FaGoogle,
 };
 
 /**
- * Section 5: Why Choose Prime Academy?
- * 13+ Years of Experience, 15,000+ Students Trained, Industry Faculty, and Practical Training.
+ * Why Choose Prime Academy?
+ * 13+ Years of Experience, 15,000+ Students Trained, Industry Faculty, Practical Training, and 4.8★ GMB Rating.
  */
-export default function WhyChoose({ onEnquireClick }) {
+export default function WhyChoose() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
@@ -63,10 +65,22 @@ export default function WhyChoose({ onEnquireClick }) {
             );
           })}
         </div>
+      </div>
+    </section>
+  );
+}
 
+/**
+ * Start Your 3D Animation Journey Today CTA Banner
+ */
+export function JourneyCTA({ onEnquireClick }) {
+  const shouldReduceMotion = useReducedMotion();
+
+  return (
+    <section className="section" aria-labelledby="journey-cta-heading">
+      <div className="container">
         <motion.div
           className="cta-banner glass-dark"
-          style={{ marginTop: '36px' }}
           initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
@@ -76,7 +90,7 @@ export default function WhyChoose({ onEnquireClick }) {
             <span />
             <span />
           </div>
-          <h3 className="cta-banner__title">
+          <h3 id="journey-cta-heading" className="cta-banner__title">
             Start Your 3D Animation Journey Today
           </h3>
           <p className="cta-banner__sub">

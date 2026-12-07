@@ -3,10 +3,14 @@ import { useReducedMotion } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Stats from './components/Stats';
-import WhatYouLearn from './components/WhatYouLearn';
+import WhatYouLearn, {
+  AnimationPrograms,
+  ToolsCovered,
+} from './components/WhatYouLearn';
 import Portfolio from './components/Portfolio';
+import Achievements from './components/Achievements';
 import CareerOpportunities from './components/CareerOpportunities';
-import WhyChoose from './components/WhyChoose';
+import WhyChoose, { JourneyCTA } from './components/WhyChoose';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import StickyEnquire from './components/StickyEnquire';
@@ -52,19 +56,31 @@ export default function App() {
         {/* Highlight Stats Bar */}
         <Stats />
 
-        {/* 2. Course Table (Duration & Content) + What You Will Learn */}
-        <WhatYouLearn onEnquireClick={(course) => scrollToEnquiry(course)} />
+        {/* 1. 3D Animation Programs */}
+        <AnimationPrograms onEnquireClick={(course) => scrollToEnquiry(course)} />
 
-        {/* 3. Student Project Showcase */}
+        {/* 2. Why Choose Prime Academy? */}
+        <WhyChoose />
+
+        {/* 3. Student Work Gallery */}
         <Portfolio />
 
-        {/* 4. Career Opportunities */}
+        {/* Student Achievements & Certifications */}
+        <Achievements />
+
+        {/* 4. What You Will Learn */}
+        <WhatYouLearn />
+
+        {/* 5. Tools & Software Covered */}
+        <ToolsCovered />
+
+        {/* 6. Career Opportunities */}
         <CareerOpportunities />
 
-        {/* 5. Why Choose Prime Academy? */}
-        <WhyChoose onEnquireClick={() => scrollToEnquiry()} />
+        {/* 7. Start Your 3D Animation Journey Today */}
+        <JourneyCTA onEnquireClick={() => scrollToEnquiry()} />
 
-        {/* Gala Empire Location, Map & Contact */}
+        {/* 8. Contact & Campus Location */}
         <Contact onEnquireClick={() => scrollToEnquiry()} />
       </main>
 

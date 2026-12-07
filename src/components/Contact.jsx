@@ -22,7 +22,6 @@ export default function Contact({ onEnquireClick }) {
       <div className="container">
         <SectionTitle
           id="contact-heading"
-          eyebrow="Visit & Connect"
           title="Contact & Campus Location"
           subtitle="Speak with our admissions counselors or visit our Ahmedabad campus for a free demo session."
         />

@@ -7,6 +7,29 @@
  * ============================================================================
  */
 
+import modelingSpacecraftImg from '../assets/visuals/modeling-spacecraft.webp';
+import sculptingCreatureImg from '../assets/visuals/sculpting-creature.webp';
+import texturingPbrCameraImg from '../assets/visuals/texturing-pbr-camera.webp';
+import heritageCourtyardImg from '../assets/visuals/heritage-courtyard.webp';
+import characterRiggingImg from '../assets/visuals/character-rigging.webp';
+import mechanicalRiggingImg from '../assets/visuals/mechanical-rigging.webp';
+import heroMechImg from '../assets/visuals/hero-mech.webp';
+import vfxSimulationsImg from '../assets/visuals/vfx-simulations.webp';
+import liveActionIntegrationImg from '../assets/visuals/live-action-integration.webp';
+import modModelingImg from '../assets/visuals/mod-modeling.webp';
+import modSculptingImg from '../assets/visuals/mod-sculpting.webp';
+import modTexturingImg from '../assets/visuals/mod-texturing.webp';
+import modLightingImg from '../assets/visuals/mod-lighting.webp';
+import modCharacterRigImg from '../assets/visuals/mod-character-rig.webp';
+import modMechanicalRigImg from '../assets/visuals/mod-mechanical-rig.webp';
+import modAnimationImg from '../assets/visuals/mod-animation.webp';
+import modVfxImg from '../assets/visuals/mod-vfx.webp';
+import modLiveActionImg from '../assets/visuals/mod-live-action.webp';
+import certAchievement1Img from '../assets/visuals/cert-achievement-1.webp';
+import certAchievement2Img from '../assets/visuals/cert-achievement-2.webp';
+import certAchievement3Img from '../assets/visuals/cert-achievement-3.webp';
+import certAchievement4Img from '../assets/visuals/cert-achievement-4.webp';
+
 export const BUSINESS_INFO = {
   name: 'Prime Academy',
   tagline: 'Digital Art With Excellence',
@@ -105,6 +128,7 @@ export const LEARN_MODULES = [
     title: '3D Modeling',
     iconKey: 'cube',
     tag: 'Assets & Environments',
+    image: modModelingImg,
     description:
       'Build clean-topology props, vehicles, environments, and hard-surface assets ready for animation and games.',
   },
@@ -113,6 +137,7 @@ export const LEARN_MODULES = [
     title: '3D Sculpting',
     iconKey: 'sculpt',
     tag: 'High-Detail Anatomy',
+    image: modSculptingImg,
     description:
       'Sculpt expressive characters, creatures, facial anatomy, and organic surface details in ZBrush.',
   },
@@ -121,6 +146,7 @@ export const LEARN_MODULES = [
     title: '3D Texturing & Shading',
     iconKey: 'brush',
     tag: 'PBR Materials',
+    image: modTexturingImg,
     description:
       'Paint realistic skin, metal, fabric, and weathered surfaces with UV mapping and PBR shading pipelines.',
   },
@@ -129,6 +155,7 @@ export const LEARN_MODULES = [
     title: 'Lighting & Rendering',
     iconKey: 'light',
     tag: 'Mood & LookDev',
+    image: modLightingImg,
     description:
       'Shape cinematic depth with studio lighting, HDRI setups, V-Ray, Corona, and Arnold multi-pass rendering.',
   },
@@ -137,6 +164,7 @@ export const LEARN_MODULES = [
     title: 'Character Rigging',
     iconKey: 'rig',
     tag: 'Skeleton & Facial Rigs',
+    image: modCharacterRigImg,
     description:
       'Construct custom biped and quadruped skeletons, IK/FK systems, skin weights, and expressive facial controls.',
   },
@@ -145,6 +173,7 @@ export const LEARN_MODULES = [
     title: 'Mechanical Rigging',
     iconKey: 'gears',
     tag: 'Vehicles & Robotics',
+    image: modMechanicalRigImg,
     description:
       'Engineer precision rigs for vehicles, hydraulic joints, robots, weapons, and hard-surface mechanisms.',
   },
@@ -153,6 +182,7 @@ export const LEARN_MODULES = [
     title: '3D Animation',
     iconKey: 'animation',
     tag: 'Acting & Motion',
+    image: modAnimationImg,
     description:
       'Master the 12 principles of animation, weight, body mechanics, walk cycles, lip-sync, and character acting.',
   },
@@ -161,6 +191,7 @@ export const LEARN_MODULES = [
     title: 'Visual Effects (VFX)',
     iconKey: 'vfx',
     tag: 'Simulations & FX',
+    image: modVfxImg,
     description:
       'Create dynamic fluids, fire, smoke, destruction, and particle effects using RealFlow, Chaos Phoenix, and After Effects.',
   },
@@ -169,6 +200,7 @@ export const LEARN_MODULES = [
     title: 'Live-Action Filmmaking & Integration',
     iconKey: 'film',
     tag: 'Camera & Compositing',
+    image: modLiveActionImg,
     description:
       'Combine live-action footage with CG assets through camera matching, lighting integration, editing, and compositing.',
   },
@@ -192,14 +224,86 @@ export const SOFTWARE_TOOLS = [
   { name: 'Autodesk Arnold', short: 'AR', role: 'Production Raytracing' },
 ];
 
-// 3. STUDENT PROJECT SHOWCASE
-// TODO: Replace placeholder thumbnails with real student renders, videos & photos.
+// 3. STUDENT PROJECT SHOWCASE — Aligned with the 9 Core Production Disciplines
 export const PORTFOLIO_ITEMS = [
   {
-    id: 'proj-1',
+    id: 'proj-modeling',
+    title: 'Orbital Recon Craft — Hard-Surface 3D Modeling',
+    category: '3D Modeling',
+    student: 'Maya & Blender • Assets & Environments',
+    image: modelingSpacecraftImg,
+    accent: '#FF4A1C',
+    bgStart: '#1D1408',
+    bgEnd: '#3B2006',
+    summary:
+      'Clean-topology hard-surface spacecraft featuring beveled fuselage panels, glass cockpit canopy, landing gear, and multi-stage thruster geometry.',
+  },
+  {
+    id: 'proj-sculpting',
+    title: 'Desert Behemoth — High-Detail Creature Sculpt',
+    category: '3D Sculpting',
+    student: 'ZBrush • High-Detail Anatomy',
+    image: sculptingCreatureImg,
+    accent: '#FFC83D',
+    bgStart: '#141414',
+    bgEnd: '#2B170A',
+    summary:
+      'Anatomical creature study sculpted in ZBrush with multi-level skin folds, organic pore displacement, and sculpted rock terrain.',
+  },
+  {
+    id: 'proj-texturing',
+    title: 'Vintage Rangefinder — PBR Texturing & LookDev',
+    category: '3D Texturing & Shading',
+    student: 'Substance 3D Painter • PBR Materials',
+    image: texturingPbrCameraImg,
+    accent: '#E2380F',
+    bgStart: '#1F1304',
+    bgEnd: '#462608',
+    summary:
+      'Photorealistic UV and PBR material study combining pebbled leather grain, brushed brass edge wear, knurled metal, and refractive coated glass.',
+  },
+  {
+    id: 'proj-lighting',
+    title: 'Heritage Courtyard — Lighting & Render Study',
+    category: 'Lighting & Rendering',
+    student: '3ds Max, V-Ray & Arnold • Mood & LookDev',
+    image: heritageCourtyardImg,
+    accent: '#F8A300',
+    bgStart: '#171717',
+    bgEnd: '#352208',
+    summary:
+      'Atmospheric architectural & environment lighting study with realistic shaders, HDRI bounce fill, and volumetric sunbeams.',
+  },
+  {
+    id: 'proj-character-rig',
+    title: 'Biped Facial Topology & Blendshape Rig Study',
+    category: 'Character Rigging',
+    student: 'Autodesk Maya • Skeleton & Facial Rigs',
+    image: characterRiggingImg,
+    accent: '#FF6B3D',
+    bgStart: '#1A1109',
+    bgEnd: '#3D1D08',
+    summary:
+      'Deformation-ready quad facial topology paired with custom control curves, eye rig constraints, and expressive blendshape targets.',
+  },
+  {
+    id: 'proj-mech-rig',
+    title: 'Articulated Naval Cannon — Mechanical Rigging',
+    category: 'Mechanical Rigging',
+    student: 'Maya & 3ds Max • Vehicles & Robotics',
+    image: mechanicalRiggingImg,
+    accent: '#FFC83D',
+    bgStart: '#121212',
+    bgEnd: '#2F1D06',
+    summary:
+      'Precision mechanical prop rig built with driven wheel axles, trunnion elevation joints, linked chain constraints, and recoil controls.',
+  },
+  {
+    id: 'proj-animation',
     title: 'Hero Mech — Walk Cycle & Combat Reel',
-    category: 'Student Animations',
-    student: 'Batch Project • Maya',
+    category: '3D Animation',
+    student: 'Autodesk Maya • Acting & Motion',
+    image: heroMechImg,
     accent: '#FF4A1C',
     bgStart: '#1D1408',
     bgEnd: '#3B2006',
@@ -207,59 +311,28 @@ export const PORTFOLIO_ITEMS = [
       'Full keyframe character animation study demonstrating weight shifts, secondary motion, and dynamic camera framing.',
   },
   {
-    id: 'proj-2',
-    title: 'Guardian Warrior — 3D Character Sculpt',
-    category: '3D Characters',
-    student: 'Batch Project • ZBrush & Substance',
-    accent: '#FFC83D',
+    id: 'proj-vfx',
+    title: 'Pyro Blast, Smoke & Glass Shatter VFX',
+    category: 'Visual Effects (VFX)',
+    student: 'Chaos Phoenix & After Effects • Simulations & FX',
+    image: vfxSimulationsImg,
+    accent: '#E2380F',
     bgStart: '#141414',
     bgEnd: '#2B170A',
     summary:
-      'High-detail anatomical character sculpted in ZBrush, retopologized in Maya, and textured with PBR maps.',
+      'High-energy fluid fire and smoke simulation combined with rigid-body glass fracture, character cloth dynamics, and motion-blurred debris.',
   },
   {
-    id: 'proj-3',
-    title: 'The Last Lantern — 3D Animated Short Film',
-    category: 'Short Films',
-    student: 'Team Production • Maya & Premiere Pro',
-    accent: '#E2380F',
-    bgStart: '#1F1304',
-    bgEnd: '#462608',
-    summary:
-      'End-to-end student short film covering storyboarding, custom rigging, lighting, multi-pass rendering, and final edit.',
-  },
-  {
-    id: 'proj-4',
-    title: 'Heritage Courtyard — Lighting & Render Study',
-    category: 'Creative Projects',
-    student: 'Batch Project • 3ds Max & Arnold',
+    id: 'proj-live-action',
+    title: 'Midnight Alley — Live-Action CG Vehicle Composite',
+    category: 'Live-Action Integration',
+    student: 'Camera Tracking & Compositing • Filmmaking',
+    image: liveActionIntegrationImg,
     accent: '#F8A300',
     bgStart: '#171717',
     bgEnd: '#352208',
     summary:
-      'Atmospheric architectural & environment lighting study with realistic shaders and volumetric sunbeams.',
-  },
-  {
-    id: 'proj-5',
-    title: 'Biped Facial & Body Rigging Showreel',
-    category: 'Student Animations',
-    student: 'Batch Project • Maya Rigging',
-    accent: '#FF6B3D',
-    bgStart: '#1A1109',
-    bgEnd: '#3D1D08',
-    summary:
-      'Clean IK/FK spine and limb rig paired with expressive blendshape controls tested in dialogue animation.',
-  },
-  {
-    id: 'proj-6',
-    title: 'Cyber Alley — Real-Time Unreal Scene',
-    category: 'Creative Projects',
-    student: 'Batch Project • Blender & Unreal Engine',
-    accent: '#FFC83D',
-    bgStart: '#121212',
-    bgEnd: '#2F1D06',
-    summary:
-      'Game-ready modular street props lit in real time with dynamic reflections and cinematic sequencer shots.',
+      'Live-action night plate integrated with a CG vehicle through 3D camera matchmoving, volumetric streetlight matching, wet asphalt reflections, and final compositing.',
   },
 ];
 
@@ -374,7 +447,7 @@ export const WHY_CHOOSE_DATA = [
     iconKey: 'award',
     highlight: '13+ Years of Excellence',
     description:
-      'Established in 2013, Prime Academy has been shaping creative talent in Ahmedabad through professional training in Animation, VFX and Digital Design.',
+      'Established in 2013, Prime Academy shapes creative talent in Ahmedabad through Animation, VFX, and Digital Design.',
   },
   {
     id: 'alumni-legacy',
@@ -382,7 +455,7 @@ export const WHY_CHOOSE_DATA = [
     iconKey: 'users',
     highlight: '15,000+ Students Trained',
     description:
-      'Empowering over 15,000 learners with creative knowledge, technical expertise and industry-relevant skills to build successful careers.',
+      'Empowering 15,000+ learners with creative knowledge, technical mastery, and skills to build lasting careers.',
   },
   {
     id: 'industry-faculty',
@@ -390,7 +463,7 @@ export const WHY_CHOOSE_DATA = [
     iconKey: 'userTie',
     highlight: 'Professional Production Experience',
     description:
-      'Learn from industry experts with professional production experience, gaining practical insights and guidance aligned with industry standards.',
+      'Learn directly from studio veterans with real production experience and practical, industry-aligned guidance.',
   },
   {
     id: 'practical-training',
@@ -398,7 +471,7 @@ export const WHY_CHOOSE_DATA = [
     iconKey: 'desktop',
     highlight: 'Live Projects & Production Workflows',
     description:
-      'Gain hands-on experience through live industry projects and real-world production workflows, preparing you to meet professional industry expectations.',
+      'Gain hands-on mastery through live studio projects and real-world production workflows from day one.',
   },
   {
     id: 'placement-assistance',
@@ -406,9 +479,83 @@ export const WHY_CHOOSE_DATA = [
     iconKey: 'briefcase',
     highlight: 'Career Development Support',
     description:
-      'Receive dedicated placement assistance to help you prepare for interviews, showcase your skills and explore career opportunities in the creative industry.',
+      'Receive dedicated placement support for interviews, showreel reviews, and creative industry opportunities.',
+  },
+  {
+    id: 'gmb-reviews',
+    title: '4.8★ Google Rated Academy (GMB)',
+    iconKey: 'google',
+    highlight: '4.8 / 5.0 Student Reviews',
+    description:
+      'Trusted by students and parents across Ahmedabad for quality education, expert faculty, and practical training.',
   },
 ];
+
+// Student Achievements and Review Gallery + Verified Google Reviews
+export const ACHIEVEMENTS_ITEMS = [
+  {
+    id: 'cert-1',
+    badge: 'Certified Graduate',
+    title: 'Animation & Digital Design — Course Completion',
+    alt: 'Prime Academy student certificate presentation 1',
+    image: certAchievement1Img,
+  },
+  {
+    id: 'cert-2',
+    badge: 'Certified Graduate',
+    title: '3D Animation & VFX — Course Completion',
+    alt: 'Prime Academy student certificate presentation 2',
+    image: certAchievement2Img,
+  },
+  {
+    id: 'cert-3',
+    badge: 'Certified Graduate',
+    title: '3D Production & Editing — Course Completion',
+    alt: 'Prime Academy student certificate presentation 3',
+    image: certAchievement3Img,
+  },
+  {
+    id: 'cert-4',
+    badge: 'Certified Graduate',
+    title: '3D Design & Modeling — Course Completion',
+    alt: 'Prime Academy student certificate presentation 4',
+    image: certAchievement4Img,
+  },
+];
+
+export const STUDENT_GOOGLE_REVIEWS = {
+  items: [
+    {
+      id: 'rev-aryan',
+      name: 'Aryan Darji',
+      initial: 'A',
+      avatarBg: '#0D7A6F',
+      meta: '1 review • Google',
+      rating: 5,
+      quote:
+        'Best academy! Nice teaching, nice teachers, best practice area and events are amazing.',
+    },
+    {
+      id: 'rev-sandeep',
+      name: 'Sandeep Khichi',
+      initial: 'S',
+      avatarBg: '#E2380F',
+      meta: 'Local Guide • 92 reviews • 11 photos',
+      rating: 5,
+      quote:
+        'Totally recommended.. one of the finest academy for animation institute in Ahmedabad.',
+    },
+    {
+      id: 'rev-hasit',
+      name: 'Hasit Ved',
+      initial: 'H',
+      avatarBg: '#1E5BB8',
+      meta: '2 reviews • Google',
+      rating: 5,
+      quote: 'Best academy in Gujarat.',
+    },
+  ],
+};
 
 // Dropdown course options — strictly the 3 Animation programs only
 export const FORM_COURSE_OPTIONS = ANIMATION_COURSES_TABLE.map((item) => ({
