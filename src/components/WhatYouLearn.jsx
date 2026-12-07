@@ -17,7 +17,8 @@ import {
   LEARN_MODULES,
   SOFTWARE_TOOLS,
 } from '../data/content';
-import courseTracksVideo from '../assets/visuals/course-tracks-bg.mp4';
+import courseTracksDesktopImg from '../assets/visuals/course-tracks-desktop.webp';
+import courseTracksMobileImg from '../assets/visuals/course-tracks-mobile.webp';
 import Button from './Button';
 import GlassCard from './GlassCard';
 import SectionTitle from './SectionTitle';
@@ -48,16 +49,12 @@ export function AnimationPrograms({ onEnquireClick }) {
         />
 
         {/* Course | Duration | Course Content Comparison */}
-        <GlassCard className="course-table-card course-table-card--with-video" tilt={false}>
+        <GlassCard className="course-table-card course-table-card--with-bg" tilt={false}>
           <div className="course-table-card__bg" aria-hidden="true">
-            <video
-              src={courseTracksVideo}
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="auto"
-            />
+            <picture>
+              <source media="(max-width: 767px)" srcSet={courseTracksMobileImg} />
+              <img src={courseTracksDesktopImg} alt="" loading="lazy" decoding="async" />
+            </picture>
           </div>
 
           <div className="course-table-card__inner">
@@ -179,7 +176,7 @@ export default function WhatYouLearn() {
                 <GlassCard className="course-card course-card--with-bg">
                   {mod.image && (
                     <div className="course-card__bg" aria-hidden="true">
-                      <img src={mod.image} alt="" loading="lazy" />
+                      <img src={mod.image} alt="" loading="lazy" decoding="async" />
                     </div>
                   )}
 
@@ -228,6 +225,7 @@ export function ToolsCovered() {
                       alt=""
                       className="software-pill__icon"
                       loading="lazy"
+                      decoding="async"
                     />
                   ) : (
                     tool.short

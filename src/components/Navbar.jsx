@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { HiBars3, HiXMark, HiChevronRight } from 'react-icons/hi2';
-import primeLogo from '../assets/prime-logo.png';
+import primeLogo from '../assets/prime-logo.webp';
 import { BUSINESS_INFO, NAV_LINKS } from '../data/content';
 import Button from './Button';
 
@@ -79,6 +79,8 @@ export default function Navbar({ onEnquireClick }) {
                 src={primeLogo}
                 alt={`${BUSINESS_INFO.name} — ${BUSINESS_INFO.tagline}`}
                 className="navbar__logo-img"
+                decoding="async"
+                fetchPriority="high"
               />
             </a>
 
@@ -161,6 +163,7 @@ export default function Navbar({ onEnquireClick }) {
                     src={primeLogo}
                     alt={BUSINESS_INFO.name}
                     className="navbar__logo-img"
+                    decoding="async"
                   />
                 </span>
                 <button

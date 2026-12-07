@@ -61,7 +61,7 @@ export default function Achievements() {
                 aria-label={`View ${item.title}`}
               >
                 <div className="achievement-thumb">
-                  <img src={item.image} alt={item.alt} loading="lazy" />
+                  <img src={item.image} alt={item.alt} loading="lazy" decoding="async" />
                   <div className="achievement-thumb__overlay">
                     <span className="achievement-badge">
                       <FaCertificate aria-hidden="true" />

@@ -1,6 +1,6 @@
 import React from 'react';
 import { FaEnvelope, FaFacebookF, FaInstagram, FaPhoneAlt } from 'react-icons/fa';
-import primeLogo from '../assets/prime-logo.png';
+import primeLogo from '../assets/prime-logo.webp';
 import { BUSINESS_INFO, NAV_LINKS } from '../data/content';
 
 /**
@@ -19,6 +19,7 @@ export default function Footer() {
                 alt={`${BUSINESS_INFO.name} — ${BUSINESS_INFO.tagline}`}
                 className="footer__logo"
                 loading="lazy"
+                decoding="async"
               />
               <p className="footer__tagline">{BUSINESS_INFO.tagline}</p>
               <p className="footer__desc">

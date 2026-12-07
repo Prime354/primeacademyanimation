@@ -62,6 +62,7 @@ export default function Portfolio() {
                     src={getPortfolioImageSrc(item)}
                     alt={`${item.title} — ${item.category}`}
                     loading="lazy"
+                    decoding="async"
                   />
                   <div className="portfolio-thumb__overlay">
                     <span className="portfolio-thumb__cat">{item.category}</span>

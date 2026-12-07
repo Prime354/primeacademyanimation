@@ -65,6 +65,7 @@ export default function WhyChoose() {
                         src={item.image}
                         alt=""
                         loading="lazy"
+                        decoding="async"
                         className="why-tile__img"
                         style={{
                           objectFit: item.imageFit || 'cover',
