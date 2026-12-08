@@ -29,6 +29,7 @@ import certAchievement1Img from '../assets/visuals/cert-achievement-1.webp';
 import certAchievement2Img from '../assets/visuals/cert-achievement-2.webp';
 import certAchievement3Img from '../assets/visuals/cert-achievement-3.webp';
 import certAchievement4Img from '../assets/visuals/cert-achievement-4.webp';
+import whyNationalAwardImg from '../assets/visuals/why-national-award.webp';
 import whyIndustryFacultyImg from '../assets/visuals/why-industry-faculty.webp';
 import whyPlacementAssistanceImg from '../assets/visuals/why-placement-assistance.webp';
 import whyPracticalTrainingImg from '../assets/visuals/why-practical-training.webp';
@@ -472,6 +473,8 @@ export const WHY_CHOOSE_DATA = [
     highlight: '13+ Years of Excellence',
     description:
       'Established in 2013, Prime Academy shapes creative talent in Ahmedabad through Animation, VFX, and Digital Design.',
+    image: whyNationalAwardImg,
+    imagePosition: 'center 15%',
   },
   {
     id: 'alumni-legacy',
@@ -669,3 +672,7 @@ export const FORM_COURSE_OPTIONS = ANIMATION_COURSES_TABLE.map((item) => ({
   value: `${item.course} (${item.duration})`,
   label: `${item.course} (${item.duration})`,
 }));
+
+// Google Apps Script Web App endpoint for storing landing page leads in Google Sheets
+export const GOOGLE_SHEETS_LEADS_URL =
+  'https://script.google.com/macros/s/AKfycbwRx9kP4-x8gkkmX6FYXe7b3PcIIw7YBH4DB_CCMRS7FJxsjBmHoYn234sAz-7B4zElMg/exec';

@@ -527,6 +527,16 @@ textarea {
   width: 100%;
 }
 
+.btn:disabled {
+  opacity: 0.72;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn--primary:disabled {
+  transform: skewX(-10deg);
+}
+
 /* ============================================================================
    NAVBAR
    ============================================================================ */
@@ -1441,6 +1451,139 @@ textarea {
 }
 
 /* ============================================================================
+   CAREER OPPORTUNITIES
+   ============================================================================ */
+.careers-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 640px) {
+  .careers-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .careers-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.careers-item {
+  display: flex;
+}
+
+.career-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow: hidden;
+  border-top: 2px solid rgba(255, 200, 61, 0.28);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.career-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--prime-red), var(--prime-yellow-light));
+  opacity: 0.72;
+  transition: opacity 0.25s ease;
+}
+
+.career-card:hover {
+  border-color: rgba(255, 200, 61, 0.42);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 200, 61, 0.22);
+}
+
+.career-card:hover::before {
+  opacity: 1;
+}
+
+.career-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.career-card__icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--prime-red-hover), var(--prime-red));
+  color: var(--text-on-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  transform: skewX(-8deg);
+  box-shadow: 0 8px 18px rgba(226, 56, 15, 0.35);
+  flex-shrink: 0;
+}
+
+.career-card__icon svg {
+  transform: skewX(8deg);
+}
+
+.career-card__num {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 0.88rem;
+  letter-spacing: 0.06em;
+  color: rgba(255, 200, 61, 0.65);
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 200, 61, 0.2);
+}
+
+.career-card__title {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1.08rem;
+  line-height: 1.3;
+  color: var(--prime-yellow-light);
+  margin: 0;
+}
+
+.career-card__scopes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.career-card__scope-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #ffe39a;
+  background: rgba(255, 200, 61, 0.1);
+  border: 1px solid rgba(255, 200, 61, 0.24);
+}
+
+.career-card__desc {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-on-dark-muted);
+}
+
+/* ============================================================================
    LEARNING PROCESS TIMELINE
    ============================================================================ */
 .process-track {
@@ -1687,33 +1830,29 @@ textarea {
 /* Student Google Reviews Sub-Section */
 .reviews-subsection {
   margin-top: 28px;
-  padding: 20px 0;
-  border-radius: 22px;
-  border: 1px solid rgba(255, 200, 61, 0.25);
+  padding: 18px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 200, 61, 0.28);
   overflow: hidden;
 }
 
 @media (min-width: 768px) {
   .reviews-subsection {
-    padding: 24px 0;
+    padding: 22px 20px;
   }
 }
 
 .reviews-marquee {
+  container-type: inline-size;
+  width: 100%;
   overflow: hidden;
-  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
 }
 
 .reviews-marquee__track {
   display: flex;
   width: max-content;
-  animation: reviewsMarqueeScroll 52s linear infinite;
-}
-
-.reviews-marquee:hover .reviews-marquee__track,
-.reviews-marquee:focus-within .reviews-marquee__track {
-  animation-play-state: paused;
+  will-change: transform;
+  animation: reviewsMarqueeScroll 72s linear infinite;
 }
 
 .reviews-marquee__group {
@@ -1726,29 +1865,23 @@ textarea {
 
 @keyframes reviewsMarqueeScroll {
   0% {
-    transform: translateX(0);
+    transform: translateX(-50%);
   }
 
   100% {
-    transform: translateX(-50%);
+    transform: translateX(0);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reviews-marquee {
-    padding: 0 20px;
-    mask-image: none;
-    -webkit-mask-image: none;
-  }
-
   .reviews-marquee__track {
     animation: none;
-    width: auto;
+    width: 100%;
   }
 
   .reviews-marquee__group {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     width: 100%;
     padding-right: 0;
   }
@@ -1759,16 +1892,29 @@ textarea {
 }
 
 .review-rect-card {
-  width: clamp(290px, 78vw, 370px);
+  width: 100cqi;
+  min-height: 196px;
   flex: 0 0 auto;
-  padding: 18px 20px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 16px 18px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 200, 61, 0.24);
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  gap: 14px;
+  gap: 12px;
+}
+
+@container (min-width: 580px) {
+  .review-rect-card {
+    width: calc((100cqi - 16px) / 2);
+  }
+}
+
+@container (min-width: 900px) {
+  .review-rect-card {
+    width: calc((100cqi - 32px) / 3);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1782,7 +1928,7 @@ textarea {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  min-height: 44px;
+  min-height: 40px;
 }
 
 .review-author {
@@ -1841,8 +1987,8 @@ textarea {
 
 .review-rect-card__text {
   margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.55;
+  font-size: 0.84rem;
+  line-height: 1.52;
   color: #f7f4ee;
   text-align: left;
 }

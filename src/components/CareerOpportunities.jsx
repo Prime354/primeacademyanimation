@@ -43,12 +43,19 @@ export default function CareerOpportunities() {
           subtitle="Build a specialized portfolio and step into high-demand creative roles across films, OTT series, gaming, advertising, and architectural studios."
         />
 
-        <div className="why-grid">
+        <div className="careers-grid">
           {CAREER_PATHS.map((career, idx) => {
             const Icon = CAREER_ICONS[career.iconKey] || FaCube;
+            const scopes = career.scope
+              .split('•')
+              .map((part) => part.trim())
+              .filter(Boolean);
+            const trackNumber = String(idx + 1).padStart(2, '0');
+
             return (
               <motion.div
                 key={career.id}
+                className="careers-item"
                 initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
@@ -57,13 +64,27 @@ export default function CareerOpportunities() {
                   delay: shouldReduceMotion ? 0 : idx * 0.05,
                 }}
               >
-                <GlassCard className="why-tile">
-                  <span className="why-tile__icon" aria-hidden="true">
-                    <Icon />
-                  </span>
-                  <h3 className="why-tile__title">{career.title}</h3>
-                  <span className="career-scope-tag">{career.scope}</span>
-                  <p className="why-tile__desc">{career.description}</p>
+                <GlassCard tilt className="career-card">
+                  <div className="career-card__head">
+                    <span className="career-card__icon" aria-hidden="true">
+                      <Icon />
+                    </span>
+                    <span className="career-card__num" aria-hidden="true">
+                      {trackNumber}
+                    </span>
+                  </div>
+
+                  <h3 className="career-card__title">{career.title}</h3>
+
+                  <div className="career-card__scopes" aria-label={career.scope}>
+                    {scopes.map((tag) => (
+                      <span key={tag} className="career-card__scope-chip">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  <p className="career-card__desc">{career.description}</p>
                 </GlassCard>
               </motion.div>
             );

@@ -12,7 +12,12 @@ import {
   FaWhatsapp,
 } from 'react-icons/fa';
 import { MdAnimation } from 'react-icons/md';
-import { BUSINESS_INFO, FORM_COURSE_OPTIONS, HERO_DATA } from '../data/content';
+import {
+  BUSINESS_INFO,
+  FORM_COURSE_OPTIONS,
+  GOOGLE_SHEETS_LEADS_URL,
+  HERO_DATA,
+} from '../data/content';
 import Button from './Button';
 import GlassCard from './GlassCard';
 
@@ -31,6 +36,8 @@ export default function Hero({ selectedCourse, onCourseChange, nameInputRef }) {
   });
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   useEffect(() => {
     if (selectedCourse) {
@@ -64,29 +71,69 @@ export default function Hero({ selectedCourse, onCourseChange, nameInputRef }) {
     if (errors[name]) {
       setErrors((prev) => ({ ...prev, [name]: undefined }));
     }
+    if (submitError) setSubmitError('');
     if (submitted) setSubmitted(false);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
+
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
       return;
     }
 
-    // TODO: Connect this Hero enquiry payload to Google Sheets Apps Script, EmailJS, or your backend API.
-    console.log('Prime Academy Hero Enquiry Submitted:', {
-      ...formData,
-      submittedAt: new Date().toISOString(),
-    });
+    setIsSubmitting(true);
+    setSubmitError('');
 
-    setSubmitted(true);
-    setFormData((prev) => ({
-      ...prev,
-      name: '',
-      phone: '',
-    }));
+    const payload = {
+      name: formData.name.trim(),
+      phone: formData.phone.trim(),
+      course: formData.course,
+      source: 'Hero Enquiry Form',
+      submittedAt: new Date().toISOString(),
+    };
+
+    try {
+      const response = await fetch(GOOGLE_SHEETS_LEADS_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'text/plain;charset=utf-8',
+        },
+        body: JSON.stringify(payload),
+      });
+
+      if (!response.ok) {
+        throw new Error(`Request failed (${response.status})`);
+      }
+
+      let result = null;
+      try {
+        result = await response.json();
+      } catch (_) {
+        // Non-JSON response still indicates HTTP 2xx success from Apps Script
+      }
+
+      if (result && result.ok === false) {
+        throw new Error(result.error || 'Could not save enquiry.');
+      }
+
+      setSubmitted(true);
+      setFormData((prev) => ({
+        ...prev,
+        name: '',
+        phone: '',
+      }));
+    } catch (err) {
+      console.error('Prime Academy Lead Submission Error:', err);
+      setSubmitError(
+        'Unable to submit right now. Please try again or call/WhatsApp us directly.'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -306,8 +353,19 @@ export default function Hero({ selectedCourse, onCourseChange, nameInputRef }) {
                         )}
                       </div>
 
-                      <Button type="submit" variant="primary" fullWidth>
-                        Enquire Now
+                      {submitError && (
+                        <div className="form-error" role="alert">
+                          {submitError}
+                        </div>
+                      )}
+
+                      <Button
+                        type="submit"
+                        variant="primary"
+                        fullWidth
+                        disabled={isSubmitting}
+                      >
+                        {isSubmitting ? 'Submitting...' : 'Enquire Now'}
                       </Button>
                     </div>
                   </form>
