@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { Suspense, lazy, useRef, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -7,13 +7,17 @@ import WhatYouLearn, {
   AnimationPrograms,
   ToolsCovered,
 } from './components/WhatYouLearn';
-import Portfolio from './components/Portfolio';
-import Achievements from './components/Achievements';
-import CareerOpportunities from './components/CareerOpportunities';
-import WhyChoose, { JourneyCTA } from './components/WhyChoose';
-import Contact from './components/Contact';
-import Footer from './components/Footer';
-import StickyEnquire from './components/StickyEnquire';
+
+const WhyChoose = lazy(() => import('./components/WhyChoose'));
+const Portfolio = lazy(() => import('./components/Portfolio'));
+const Achievements = lazy(() => import('./components/Achievements'));
+const CareerOpportunities = lazy(() => import('./components/CareerOpportunities'));
+const JourneyCTA = lazy(() =>
+  import('./components/WhyChoose').then((m) => ({ default: m.JourneyCTA }))
+);
+const Contact = lazy(() => import('./components/Contact'));
+const Footer = lazy(() => import('./components/Footer'));
+const StickyEnquire = lazy(() => import('./components/StickyEnquire'));
 export default function App() {
   const [selectedCourse, setSelectedCourse] = useState('');
   const heroNameInputRef = useRef(null);
@@ -59,36 +63,40 @@ export default function App() {
         {/* 1. 3D Animation Programs */}
         <AnimationPrograms onEnquireClick={(course) => scrollToEnquiry(course)} />
 
-        {/* 2. Why Choose Prime Academy? */}
-        <WhyChoose />
+        <Suspense fallback={null}>
+          {/* 2. Why Choose Prime Academy? */}
+          <WhyChoose />
 
-        {/* 3. Student Work Gallery */}
-        <Portfolio />
+          {/* 3. Student Work Gallery */}
+          <Portfolio />
 
-        {/* Student Achievements & Certifications */}
-        <Achievements />
+          {/* Student Achievements & Certifications */}
+          <Achievements />
 
-        {/* 4. What You Will Learn */}
-        <WhatYouLearn />
+          {/* 4. What You Will Learn */}
+          <WhatYouLearn />
 
-        {/* 5. Tools & Software Covered */}
-        <ToolsCovered />
+          {/* 5. Tools & Software Covered */}
+          <ToolsCovered />
 
-        {/* 6. Career Opportunities */}
-        <CareerOpportunities />
+          {/* 6. Career Opportunities */}
+          <CareerOpportunities />
 
-        {/* 7. Start Your 3D Animation Journey Today */}
-        <JourneyCTA onEnquireClick={() => scrollToEnquiry()} />
+          {/* 7. Start Your 3D Animation Journey Today */}
+          <JourneyCTA onEnquireClick={() => scrollToEnquiry()} />
 
-        {/* 8. Contact & Campus Location */}
-        <Contact onEnquireClick={() => scrollToEnquiry()} />
+          {/* 8. Contact & Campus Location */}
+          <Contact onEnquireClick={() => scrollToEnquiry()} />
+        </Suspense>
       </main>
 
-      {/* Dark Glass Footer */}
-      <Footer />
+      <Suspense fallback={null}>
+        {/* Dark Glass Footer */}
+        <Footer />
 
-      {/* Sticky Enquire Now + WhatsApp (Desktop Dock + Mobile Sticky Bottom Bar) */}
-      <StickyEnquire onEnquireClick={() => scrollToEnquiry()} />
+        {/* Sticky Enquire Now + WhatsApp (Desktop Dock + Mobile Sticky Bottom Bar) */}
+        <StickyEnquire onEnquireClick={() => scrollToEnquiry()} />
+      </Suspense>
     </div>
   );
 }

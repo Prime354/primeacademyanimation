@@ -36,7 +36,6 @@ export default function Hero({ selectedCourse, onCourseChange, nameInputRef }) {
   });
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
 
   useEffect(() => {
@@ -75,9 +74,8 @@ export default function Hero({ selectedCourse, onCourseChange, nameInputRef }) {
     if (submitted) setSubmitted(false);
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    if (isSubmitting) return;
 
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
@@ -85,55 +83,58 @@ export default function Hero({ selectedCourse, onCourseChange, nameInputRef }) {
       return;
     }
 
-    setIsSubmitting(true);
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      setSubmitError(
+        'You appear to be offline. Please check your internet connection or call/WhatsApp us.'
+      );
+      return;
+    }
+
     setSubmitError('');
 
-    const payload = {
+    const payload = JSON.stringify({
       name: formData.name.trim(),
       phone: formData.phone.trim(),
       course: formData.course,
       source: 'Hero Enquiry Form',
       submittedAt: new Date().toISOString(),
-    };
+    });
 
-    try {
-      const response = await fetch(GOOGLE_SHEETS_LEADS_URL, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'text/plain;charset=utf-8',
-        },
-        body: JSON.stringify(payload),
+    // Show confirmation immediately while delivering lead in the background
+    setSubmitted(true);
+    setFormData((prev) => ({
+      ...prev,
+      name: '',
+      phone: '',
+    }));
+
+    fetch(GOOGLE_SHEETS_LEADS_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'text/plain;charset=utf-8',
+      },
+      body: payload,
+    })
+      .then(async (response) => {
+        if (!response.ok) {
+          throw new Error(`Request failed (${response.status})`);
+        }
+        try {
+          const result = await response.json();
+          if (result && result.ok === false) {
+            console.error('Prime Academy Lead Webhook Error:', result.error);
+          }
+        } catch (_) {
+          // Non-JSON 2xx response from Apps Script
+        }
+      })
+      .catch((err) => {
+        console.error('Prime Academy Lead Submission Error:', err);
+        if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
+          const blob = new Blob([payload], { type: 'text/plain;charset=utf-8' });
+          navigator.sendBeacon(GOOGLE_SHEETS_LEADS_URL, blob);
+        }
       });
-
-      if (!response.ok) {
-        throw new Error(`Request failed (${response.status})`);
-      }
-
-      let result = null;
-      try {
-        result = await response.json();
-      } catch (_) {
-        // Non-JSON response still indicates HTTP 2xx success from Apps Script
-      }
-
-      if (result && result.ok === false) {
-        throw new Error(result.error || 'Could not save enquiry.');
-      }
-
-      setSubmitted(true);
-      setFormData((prev) => ({
-        ...prev,
-        name: '',
-        phone: '',
-      }));
-    } catch (err) {
-      console.error('Prime Academy Lead Submission Error:', err);
-      setSubmitError(
-        'Unable to submit right now. Please try again or call/WhatsApp us directly.'
-      );
-    } finally {
-      setIsSubmitting(false);
-    }
   };
 
   return (
@@ -359,13 +360,8 @@ export default function Hero({ selectedCourse, onCourseChange, nameInputRef }) {
                         </div>
                       )}
 
-                      <Button
-                        type="submit"
-                        variant="primary"
-                        fullWidth
-                        disabled={isSubmitting}
-                      >
-                        {isSubmitting ? 'Submitting...' : 'Enquire Now'}
+                      <Button type="submit" variant="primary" fullWidth>
+                        Enquire Now
                       </Button>
                     </div>
                   </form>

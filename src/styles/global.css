@@ -214,6 +214,19 @@ textarea {
   padding: 64px 0;
 }
 
+/* Skip offscreen layout & backdrop-filter paint until scrolled near */
+#why-prime,
+#showcase,
+#achievements,
+#curriculum,
+#software,
+#careers,
+#contact,
+.footer-wrap {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 650px;
+}
+
 @media (min-width: 768px) {
   .container {
     padding: 0 28px;
