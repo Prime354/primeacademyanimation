@@ -61,10 +61,10 @@ export default function CareerOpportunities({
                 className="careers-item"
                 initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
+                viewport={{ once: true, amount: 0.08 }}
                 transition={{
-                  duration: 0.38,
-                  delay: shouldReduceMotion ? 0 : idx * 0.05,
+                  duration: 0.32,
+                  delay: shouldReduceMotion ? 0 : idx * 0.035,
                 }}
               >
                 <GlassCard tilt className="career-card">

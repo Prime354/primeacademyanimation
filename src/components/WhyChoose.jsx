@@ -50,10 +50,10 @@ export default function WhyChoose({
                 className="why-prime-item"
                 initial={shouldReduceMotion ? false : { opacity: 0, y: 22 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
+                viewport={{ once: true, amount: 0.08 }}
                 transition={{
-                  duration: 0.4,
-                  delay: shouldReduceMotion ? 0 : idx * 0.06,
+                  duration: 0.32,
+                  delay: shouldReduceMotion ? 0 : idx * 0.04,
                 }}
               >
                 <GlassCard
@@ -114,8 +114,8 @@ export function JourneyCTA({
           className="cta-banner glass-dark"
           initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.45 }}
+          viewport={{ once: true, amount: 0.12 }}
+          transition={{ duration: 0.35 }}
         >
           <div className="speed-stripes speed-stripes--center" aria-hidden="true">
             <span />

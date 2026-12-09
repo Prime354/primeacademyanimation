@@ -8,17 +8,38 @@ import WhatYouLearn, {
   ToolsCovered,
 } from './components/WhatYouLearn';
 
-const WhyChoose = lazy(() => import('./components/WhyChoose'));
-const Portfolio = lazy(() => import('./components/Portfolio'));
-const Achievements = lazy(() => import('./components/Achievements'));
-const CareerOpportunities = lazy(() => import('./components/CareerOpportunities'));
-const JourneyCTA = lazy(() =>
-  import('./components/WhyChoose').then((m) => ({ default: m.JourneyCTA }))
-);
-const Contact = lazy(() => import('./components/Contact'));
-const Footer = lazy(() => import('./components/Footer'));
-const StickyEnquire = lazy(() => import('./components/StickyEnquire'));
-const GamingLanding = lazy(() => import('./components/GamingLanding'));
+const loadWhyChoose = () => import('./components/WhyChoose');
+const loadPortfolio = () => import('./components/Portfolio');
+const loadAchievements = () => import('./components/Achievements');
+const loadCareerOpportunities = () => import('./components/CareerOpportunities');
+const loadContact = () => import('./components/Contact');
+const loadFooter = () => import('./components/Footer');
+const loadStickyEnquire = () => import('./components/StickyEnquire');
+const loadGamingLanding = () => import('./components/GamingLanding');
+
+const WhyChoose = lazy(loadWhyChoose);
+const Portfolio = lazy(loadPortfolio);
+const Achievements = lazy(loadAchievements);
+const CareerOpportunities = lazy(loadCareerOpportunities);
+const JourneyCTA = lazy(() => loadWhyChoose().then((m) => ({ default: m.JourneyCTA })));
+const Contact = lazy(loadContact);
+const Footer = lazy(loadFooter);
+const StickyEnquire = lazy(loadStickyEnquire);
+const GamingLanding = lazy(loadGamingLanding);
+
+let prefetchedAll = false;
+function warmRouteChunks() {
+  if (prefetchedAll) return;
+  prefetchedAll = true;
+  loadWhyChoose();
+  loadPortfolio();
+  loadAchievements();
+  loadCareerOpportunities();
+  loadContact();
+  loadFooter();
+  loadStickyEnquire();
+  loadGamingLanding();
+}
 
 const ANIMATION_TITLE =
   'Prime Academy | Best Animation Institute in Ahmedabad | Animation, VFX, Multimedia';
@@ -48,6 +69,22 @@ export default function App() {
   useEffect(() => {
     document.title = activePage === 'gaming' ? GAMING_TITLE : ANIMATION_TITLE;
   }, [activePage]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    if (typeof window.requestIdleCallback === 'function') {
+      const id = window.requestIdleCallback(warmRouteChunks, { timeout: 1200 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const timer = window.setTimeout(warmRouteChunks, 400);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  const prefetchPage = (targetPath) => {
+    if (/^\/gaming\/?$/i.test(targetPath)) {
+      loadGamingLanding();
+    }
+  };
 
   const navigateToPage = (targetPath) => {
     const nextPage = /^\/gaming\/?$/i.test(targetPath) ? 'gaming' : 'animation';
@@ -89,20 +126,34 @@ export default function App() {
         onEnquireClick={() => scrollToEnquiry()}
         activePage={activePage}
         onNavigatePage={navigateToPage}
+        onPrefetchPage={prefetchPage}
       />
 
       {activePage === 'gaming' ? (
-        <Suspense fallback={null}>
-          <GamingLanding
-            selectedCourse={selectedCourse}
-            onCourseChange={setSelectedCourse}
-            nameInputRef={heroNameInputRef}
-            onEnquireClick={(course) => scrollToEnquiry(course)}
-            onNavigatePage={navigateToPage}
-          />
-        </Suspense>
+        <div key="page-gaming" className="page-transition-fade">
+          <Suspense
+            fallback={
+              <div className="route-loading-fallback" role="status" aria-label="Loading Gaming page">
+                <div className="container">
+                  <div className="route-loading-card glass-dark">
+                    <span className="route-loading-dot" aria-hidden="true" />
+                    <span>Loading Game Design &amp; 3D Gaming...</span>
+                  </div>
+                </div>
+              </div>
+            }
+          >
+            <GamingLanding
+              selectedCourse={selectedCourse}
+              onCourseChange={setSelectedCourse}
+              nameInputRef={heroNameInputRef}
+              onEnquireClick={(course) => scrollToEnquiry(course)}
+              onNavigatePage={navigateToPage}
+            />
+          </Suspense>
+        </div>
       ) : (
-        <>
+        <div key="page-animation" className="page-transition-fade">
           <main id="main-content" className="main-content">
             {/* 1. Hero Section + Starting Enquire Now Form */}
             <Hero
@@ -117,7 +168,7 @@ export default function App() {
             {/* 1. 3D Animation Programs */}
             <AnimationPrograms onEnquireClick={(course) => scrollToEnquiry(course)} />
 
-            <Suspense fallback={null}>
+            <Suspense fallback={<div className="section-loading-spacer" aria-hidden="true" />}>
               {/* 2. Why Choose Prime Academy? */}
               <WhyChoose />
 
@@ -151,7 +202,7 @@ export default function App() {
             {/* Sticky Enquire Now + WhatsApp (Desktop Dock + Mobile Sticky Bottom Bar) */}
             <StickyEnquire onEnquireClick={() => scrollToEnquiry()} />
           </Suspense>
-        </>
+        </div>
       )}
     </div>
   );

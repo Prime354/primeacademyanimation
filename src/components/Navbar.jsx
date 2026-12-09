@@ -18,6 +18,7 @@ export default function Navbar({
   onEnquireClick,
   activePage = 'animation',
   onNavigatePage,
+  onPrefetchPage,
 }) {
   const [activeHref, setActiveHref] = useState('');
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -145,6 +146,9 @@ export default function Navbar({
                   href="/gaming"
                   className={`navbar__link navbar__link--page ${isGaming ? 'navbar__link--page-active' : ''}`}
                   aria-current={isGaming ? 'page' : undefined}
+                  onMouseEnter={() => onPrefetchPage?.('/gaming')}
+                  onFocus={() => onPrefetchPage?.('/gaming')}
+                  onTouchStart={() => onPrefetchPage?.('/gaming')}
                   onClick={(e) => handlePageLinkClick(e, '/gaming')}
                 >
                   <FaGamepad aria-hidden="true" />
@@ -260,6 +264,8 @@ export default function Navbar({
                     href="/gaming"
                     className={`mobile-drawer__link ${isGaming ? 'mobile-drawer__link--page' : ''}`}
                     aria-current={isGaming ? 'page' : undefined}
+                    onMouseEnter={() => onPrefetchPage?.('/gaming')}
+                    onTouchStart={() => onPrefetchPage?.('/gaming')}
                     onClick={(e) => handlePageLinkClick(e, '/gaming')}
                   >
                     <span>3D Gaming</span>

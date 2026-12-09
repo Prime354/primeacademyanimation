@@ -74,7 +74,7 @@ export function AnimationPrograms({
           <div className="course-table-card__bg" aria-hidden="true">
             <picture>
               <source media="(max-width: 767px)" srcSet={mobileBgImg} />
-              <img src={desktopBgImg} alt="" loading="lazy" decoding="async" />
+              <img src={desktopBgImg} alt="" loading="eager" decoding="async" />
             </picture>
           </div>
 
@@ -192,10 +192,10 @@ export default function WhatYouLearn({
                 key={mod.id}
                 initial={shouldReduceMotion ? false : { opacity: 0, y: 22 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
+                viewport={{ once: true, amount: 0.08 }}
                 transition={{
-                  duration: 0.38,
-                  delay: shouldReduceMotion ? 0 : idx * 0.05,
+                  duration: 0.32,
+                  delay: shouldReduceMotion ? 0 : idx * 0.035,
                 }}
               >
                 <GlassCard className="course-card course-card--with-bg">

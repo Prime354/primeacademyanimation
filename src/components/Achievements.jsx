@@ -50,10 +50,10 @@ export default function Achievements({
               key={item.id}
               initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
+              viewport={{ once: true, amount: 0.08 }}
               transition={{
-                duration: 0.35,
-                delay: shouldReduceMotion ? 0 : idx * 0.06,
+                duration: 0.32,
+                delay: shouldReduceMotion ? 0 : idx * 0.04,
               }}
             >
               <GlassCard
@@ -83,8 +83,8 @@ export default function Achievements({
           className="reviews-subsection glass-dark"
           initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.4 }}
+          viewport={{ once: true, amount: 0.08 }}
+          transition={{ duration: 0.35 }}
         >
           <div className="reviews-marquee" aria-label="Verified student Google reviews">
             <div className="reviews-marquee__track">

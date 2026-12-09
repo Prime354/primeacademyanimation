@@ -212,19 +212,22 @@ textarea {
 .section {
   position: relative;
   padding: 64px 0;
+  scroll-margin-top: 92px;
 }
 
-/* Skip offscreen layout & backdrop-filter paint until scrolled near */
-#why-prime,
+#home,
+#learn {
+  scroll-margin-top: 92px;
+}
+
+/* Skip offscreen middle-section paint until scrolled near while keeping direct nav targets exact */
 #showcase,
 #achievements,
 #curriculum,
 #software,
-#careers,
-#contact,
-.footer-wrap {
+#careers {
   content-visibility: auto;
-  contain-intrinsic-size: auto 650px;
+  contain-intrinsic-size: auto 720px;
 }
 
 @media (min-width: 768px) {
@@ -3434,4 +3437,71 @@ textarea {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+}
+
+/* ============================================================================
+   SMOOTH PAGE SWITCH & LOADING STATES
+   ============================================================================ */
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-transition-fade {
+  animation: pageFadeIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.section-loading-spacer {
+  min-height: 48vh;
+}
+
+.route-loading-fallback {
+  min-height: 75vh;
+  display: flex;
+  align-items: center;
+  padding: 40px 0;
+}
+
+.route-loading-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px;
+  border-radius: 18px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--prime-yellow-light);
+}
+
+@keyframes routePulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+.route-loading-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--prime-red-hover);
+  animation: routePulse 1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition-fade,
+  .route-loading-dot {
+    animation: none;
+  }
 }
