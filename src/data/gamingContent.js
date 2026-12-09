@@ -72,23 +72,24 @@ export const GAMING_HERO_DATA = {
 // Gaming Course Tracks (Course | Duration | Course Content)
 export const GAMING_COURSES_TABLE = [
   {
-    id: 'basic-game-art',
-    course: 'Basic Game Art & 3D Assets',
-    duration: '6–7 Months',
-    content: 'Game-Ready 3D Modeling, UV Unwrapping & PBR Texturing',
+    id: 'basic-game-design',
+    course: 'Basic Game Design',
+    duration: '6 Months',
+    content: '2D Game Art, Animation Fundamentals & Unity Game Development',
   },
   {
     id: 'game-design-foundation',
-    course: 'Game Design & Engine Foundation',
-    duration: '18–20 Months',
-    content: '3D Game Art, Character Rigging, Level Design & Unity Workflows',
+    course: 'Game Design Foundation',
+    duration: '12 Months',
+    content:
+      '2D Animation, Game Asset Creation, Audio Production, Video Editing & Unity Engine',
   },
   {
-    id: 'game-development-advance',
-    course: 'Advance Game Development & Unreal',
+    id: 'advanced-game-development',
+    course: 'Advanced Game Development',
     duration: '28–32 Months',
     content:
-      'Comprehensive Game Art, Unreal Engine 5, Real-Time VFX & Complete Playable Game Pipeline',
+      'Advanced Game Art & Animation, Professional Game Production, Unity Development & Unreal Engine Workflows',
   },
 ];
 
@@ -398,9 +399,9 @@ export const GAMING_SECTION_COPY = {
   programs: {
     title: 'Game Design & 3D Gaming Programs',
     subtitle:
-      'Choose your gaming track based on your career timeline — from Game Art & 3D Assets to complete Unreal Engine & Unity game production.',
+      'Choose your gaming track based on your career timeline — from Basic Game Design to complete Unreal Engine & Unity game production.',
     tableTitle: 'Game Design & Development Course Tracks',
-    badge: 'Career-Focused Programs',
+    badge: 'Career-Focused Professional Programs',
   },
   whyChoose: {
     subtitle: `${BUSINESS_INFO.positioning} Build a studio-ready game art & playable portfolio with 100% practical training and job assistance.`,
@@ -431,6 +432,6 @@ export const GAMING_SECTION_COPY = {
   },
   contact: {
     intro:
-      'Have questions about Basic Game Art, Game Design Foundation, or Advance Game Development? Call, email, or submit an enquiry above.',
+      'Have questions about Basic Game Design, Game Design Foundation, or Advanced Game Development? Call, email, or submit an enquiry above.',
   },
 };
