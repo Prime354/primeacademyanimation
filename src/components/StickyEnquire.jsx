@@ -1,9 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
-  FaMusic,
   FaPaperPlane,
   FaPhoneAlt,
   FaVolumeMute,
+  FaVolumeUp,
   FaWhatsapp,
 } from 'react-icons/fa';
 import motivationLoopAudio from '../assets/audio/prime-motivation-loop.mp3';
@@ -15,8 +15,8 @@ const MUSIC_STORAGE_KEY = 'prime_music_muted';
 /**
  * Sticky "Enquire Now" + WhatsApp + Motivational Loop Music Experience:
  * - Mounted directly at root viewport level so it stays fixed while scrolling on both Animation & Gaming pages.
- * - Desktop (>= 768px): Floating fixed action dock at bottom-right.
- * - Mobile (< 768px): Fixed bottom dark-glass bar with Music toggle, Call, WhatsApp, and Enquire Now.
+ * - Music is ALWAYS ON by default (attempts immediate playback and unlocks seamlessly on the user's first tap,
+ *   click, scroll gesture, or keypress) and keeps looping continuously until explicitly stopped by the user.
  *
  * Audio track: "Inspiring Teaser" by Rafael Krux (CC BY 4.0) — seamless 64s upbeat motivational loop.
  */
@@ -27,7 +27,7 @@ export default function StickyEnquire({
   const audioRef = useRef(null);
   const [userMuted, setUserMuted] = useState(() => {
     try {
-      return window.sessionStorage.getItem(MUSIC_STORAGE_KEY) === 'true';
+      return window.localStorage.getItem(MUSIC_STORAGE_KEY) === 'true';
     } catch (_) {
       return false;
     }
@@ -38,7 +38,7 @@ export default function StickyEnquire({
     const audio = audioRef.current;
     if (!audio) return undefined;
 
-    audio.volume = 0.28;
+    audio.volume = 0.3;
     audio.loop = true;
 
     const tryStartAudio = () => {
@@ -46,8 +46,14 @@ export default function StickyEnquire({
       const playPromise = audio.play();
       if (playPromise && typeof playPromise.catch === 'function') {
         playPromise.catch(() => {
-          // Browser autoplay policy waiting for first click/tap/keydown
+          // Browsers require first user gesture before unmuted audio if no prior media engagement exists
         });
+      }
+    };
+
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        tryStartAudio();
       }
     };
 
@@ -56,20 +62,26 @@ export default function StickyEnquire({
 
     audio.addEventListener('play', handlePlay);
     audio.addEventListener('pause', handlePause);
+    audio.addEventListener('canplay', tryStartAudio);
+
+    const gestureEvents = ['pointerdown', 'touchstart', 'touchend', 'click', 'keydown', 'wheel'];
 
     if (userMuted) {
       audio.pause();
     } else {
       tryStartAudio();
-      window.addEventListener('pointerdown', tryStartAudio, { passive: true });
-      window.addEventListener('keydown', tryStartAudio, { passive: true });
+      gestureEvents.forEach((evt) =>
+        window.addEventListener(evt, tryStartAudio, { passive: true })
+      );
+      document.addEventListener('visibilitychange', handleVisibility);
     }
 
     return () => {
       audio.removeEventListener('play', handlePlay);
       audio.removeEventListener('pause', handlePause);
-      window.removeEventListener('pointerdown', tryStartAudio);
-      window.removeEventListener('keydown', tryStartAudio);
+      audio.removeEventListener('canplay', tryStartAudio);
+      gestureEvents.forEach((evt) => window.removeEventListener(evt, tryStartAudio));
+      document.removeEventListener('visibilitychange', handleVisibility);
     };
   }, [userMuted]);
 
@@ -77,20 +89,22 @@ export default function StickyEnquire({
     const audio = audioRef.current;
     if (!audio) return;
 
+    // If audio is already audibly playing, user explicitly wants to stop/mute it
     if (!audio.paused) {
       audio.pause();
       setUserMuted(true);
       try {
-        window.sessionStorage.setItem(MUSIC_STORAGE_KEY, 'true');
+        window.localStorage.setItem(MUSIC_STORAGE_KEY, 'true');
       } catch (_) {
         // Ignore storage restriction
       }
       return;
     }
 
+    // Otherwise turn/keep sound ON and start playing immediately
     setUserMuted(false);
     try {
-      window.sessionStorage.setItem(MUSIC_STORAGE_KEY, 'false');
+      window.localStorage.setItem(MUSIC_STORAGE_KEY, 'false');
     } catch (_) {
       // Ignore storage restriction
     }
@@ -100,15 +114,17 @@ export default function StickyEnquire({
     }
   };
 
-  const musicLabel = isPlaying
-    ? 'Mute motivational background music'
-    : 'Play motivational background music';
+  const soundEnabled = !userMuted;
+  const musicLabel = !userMuted
+    ? 'Stop motivational background music'
+    : 'Turn on motivational background music';
 
   return (
     <>
       <audio
         ref={audioRef}
         src={motivationLoopAudio}
+        autoPlay={!userMuted}
         loop
         preload="auto"
         aria-label="Motivational background music loop — Inspiring Teaser by Rafael Krux (CC BY 4.0)"
@@ -118,14 +134,14 @@ export default function StickyEnquire({
       <div className="sticky-dock-desktop" aria-label="Quick enquiry and audio actions">
         <button
           type="button"
-          className={`music-fab ${isPlaying ? 'music-fab--playing' : ''}`}
+          className={`music-fab ${soundEnabled ? 'music-fab--playing' : ''}`}
           onClick={toggleMusic}
           aria-label={musicLabel}
-          aria-pressed={isPlaying}
+          aria-pressed={soundEnabled}
           title={
-            isPlaying
-              ? 'Motivational Music On (Inspiring Teaser — Click to Mute)'
-              : 'Play Motivational Loop Music'
+            soundEnabled
+              ? 'Sound Always On — Click to Stop Music'
+              : 'Music Stopped — Click to Play'
           }
         >
           {isPlaying ? (
@@ -134,10 +150,14 @@ export default function StickyEnquire({
               <span />
               <span />
             </span>
+          ) : soundEnabled ? (
+            <FaVolumeUp className="music-fab__icon" aria-hidden="true" />
           ) : (
-            <FaMusic className="music-fab__icon" aria-hidden="true" />
+            <FaVolumeMute className="music-fab__icon" aria-hidden="true" />
           )}
-          <span className="music-fab__label">{isPlaying ? 'Sound On' : 'Music'}</span>
+          <span className="music-fab__label">
+            {soundEnabled ? 'Sound On' : 'Music Off'}
+          </span>
         </button>
 
         <button
@@ -166,11 +186,11 @@ export default function StickyEnquire({
         <button
           type="button"
           className={`sticky-bar-mobile__icon-btn sticky-bar-mobile__icon-btn--music ${
-            isPlaying ? 'is-playing' : ''
+            soundEnabled ? 'is-playing' : ''
           }`}
           onClick={toggleMusic}
           aria-label={musicLabel}
-          aria-pressed={isPlaying}
+          aria-pressed={soundEnabled}
         >
           {isPlaying ? (
             <span className="music-eq" aria-hidden="true">
@@ -178,6 +198,8 @@ export default function StickyEnquire({
               <span />
               <span />
             </span>
+          ) : soundEnabled ? (
+            <FaVolumeUp aria-hidden="true" />
           ) : (
             <FaVolumeMute aria-hidden="true" />
           )}
