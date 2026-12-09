@@ -6,15 +6,15 @@
  * ============================================================================
  */
 
-import modelingSpacecraftImg from '../assets/visuals/modeling-spacecraft.webp';
-import sculptingCreatureImg from '../assets/visuals/sculpting-creature.webp';
-import texturingPbrCameraImg from '../assets/visuals/texturing-pbr-camera.webp';
-import heritageCourtyardImg from '../assets/visuals/heritage-courtyard.webp';
-import characterRiggingImg from '../assets/visuals/character-rigging.webp';
-import mechanicalRiggingImg from '../assets/visuals/mechanical-rigging.webp';
-import heroMechImg from '../assets/visuals/hero-mech.webp';
-import vfxSimulationsImg from '../assets/visuals/vfx-simulations.webp';
-import liveActionIntegrationImg from '../assets/visuals/live-action-integration.webp';
+import gamePortCharacterTurnaroundImg from '../assets/visuals/game-port-character-turnaround.webp';
+import gamePortBossCreatureImg from '../assets/visuals/game-port-boss-creature.webp';
+import gamePortEnvironmentImg from '../assets/visuals/game-port-environment.webp';
+import gamePortShipAssetImg from '../assets/visuals/game-port-ship-asset.webp';
+import gamePortFpsLevelImg from '../assets/visuals/game-port-fps-level.webp';
+import gamePortStylizedHeroImg from '../assets/visuals/game-port-stylized-hero.webp';
+import gamePortCreatureGroomImg from '../assets/visuals/game-port-creature-groom.webp';
+import gamePortConceptKeyframeImg from '../assets/visuals/game-port-concept-keyframe.webp';
+import gamePort2dExpressionsImg from '../assets/visuals/game-port-2d-expressions.webp';
 import gameModPrinciplesImg from '../assets/visuals/game-mod-principles.webp';
 import gameModConceptImg from '../assets/visuals/game-mod-concept.webp';
 import gameModAssetsImg from '../assets/visuals/game-mod-assets.webp';
@@ -207,115 +207,115 @@ export const GAMING_SOFTWARE_TOOLS = [
   { name: 'Autodesk Arnold', short: 'AR', icon: toolArnoldIcon, role: 'Portfolio Turntable Renders' },
 ];
 
-// 3. STUDENT PROJECT SHOWCASE — Aligned with the 9 Gaming Production Disciplines
+// 3. STUDENT PROJECT SHOWCASE — Original Gaming Student Portfolio Works
 export const GAMING_PORTFOLIO_ITEMS = [
   {
-    id: 'game-proj-modeling',
-    title: 'Orbital Recon Craft — Game-Ready Vehicle Asset',
-    category: '3D Game Assets',
-    student: 'Maya & Blender • Low-Poly & Bake',
-    image: modelingSpacecraftImg,
+    id: 'game-proj-char-turnaround',
+    title: 'Forest Ranger Hero — 3D Character Turnaround',
+    category: '3D Character Art',
+    student: 'Kavya Nair • Blender, ZBrush & PBR Cloth',
+    image: gamePortCharacterTurnaroundImg,
     accent: '#FF4A1C',
     bgStart: '#1D1408',
     bgEnd: '#3B2006',
     summary:
-      'Game-optimized hard-surface spacecraft built with clean LOD topology, baked normal maps, and cockpit glass shaders ready for Unreal Engine.',
+      'Production-ready stylized protagonist featuring front, side, and back orthographics, sculpted wooden staff props, hair groom, and weathered fabric textures.',
   },
   {
-    id: 'game-proj-sculpting',
-    title: 'Desert Behemoth — Next-Gen Boss Creature Sculpt',
-    category: 'Creature Sculpting',
-    student: 'ZBrush • High-Poly Game Art',
-    image: sculptingCreatureImg,
+    id: 'game-proj-boss-creature',
+    title: 'Xenomorph Juggernaut — Boss Creature Asset',
+    category: 'Boss Creature & Sculpt',
+    student: 'Devansh Solanki • ZBrush, Maya & Engine Bake',
+    image: gamePortBossCreatureImg,
     accent: '#FFC83D',
     bgStart: '#141414',
     bgEnd: '#2B170A',
     summary:
-      'High-detail boss creature sculpted in ZBrush with layered armor plates, organic skin pores, and retopologized game mesh baking.',
+      'Sci-fi multi-limbed boss creature sculpted in ZBrush with armored carapace plates, baked normal maps, and real-time hangar combat lighting.',
   },
   {
-    id: 'game-proj-texturing',
-    title: 'Tactical Rangefinder — PBR Game Prop & Materials',
-    category: 'PBR Game Texturing',
-    student: 'Substance 3D Painter • 4K Game Maps',
-    image: texturingPbrCameraImg,
+    id: 'game-proj-environment',
+    title: 'Highland Ridge — Open-World Terrain & Foliage',
+    category: '3D Environment Art',
+    student: 'Rohan Prajapati • Unreal Engine 5 & World Building',
+    image: gamePortEnvironmentImg,
     accent: '#E2380F',
     bgStart: '#1F1304',
     bgEnd: '#462608',
     summary:
-      'Hero pickup prop textured with metallic edge wear, micro-scratches, pebbled grip shaders, and physically accurate lens reflections.',
+      'Expansive alpine game biome combining modular cliff rocks, instanced mountain grass clusters, rim sunlight, and atmospheric valley depth.',
   },
   {
-    id: 'game-proj-lighting',
-    title: 'Heritage Courtyard — Real-Time Game Environment',
-    category: 'Level Lighting',
-    student: 'Unreal Engine & 3ds Max • Modular Level',
-    image: heritageCourtyardImg,
+    id: 'game-proj-ship-asset',
+    title: 'Corsair Galleon — Rigged 3D Naval Vessel',
+    category: '3D Game Asset',
+    student: 'Nikhil Parmar • Maya, Blender & Substance Painter',
+    image: gamePortShipAssetImg,
     accent: '#F8A300',
     bgStart: '#171717',
     bgEnd: '#352208',
     summary:
-      'Modular game environment lit in real time with dynamic sunlight, bounce fill, and atmospheric depth for exploration gameplay.',
+      'Game-optimized hero ship asset built with modular timber planking, rigged rigging lines, weathered canvas sails, and 4K PBR wood and bronze textures.',
   },
   {
-    id: 'game-proj-character-rig',
-    title: 'Biped Hero Rig — Engine Skeleton & Facial Controls',
-    category: 'Game Rigging',
-    student: 'Autodesk Maya • Unreal & Unity Export',
-    image: characterRiggingImg,
+    id: 'game-proj-fps-level',
+    title: 'Cyber Ward Arena — Playable FPS Map & HUD',
+    category: 'Level Design & Game UI',
+    student: 'Pratik Rathod • Unity, C# Gameplay & UI/HUD',
+    image: gamePortFpsLevelImg,
     accent: '#FF6B3D',
     bgStart: '#1A1109',
     bgEnd: '#3D1D08',
     summary:
-      'Game-ready skeletal hierarchy with clean weight painting, facial blendshapes, and retargeting compatibility for engine animators.',
+      'Playable futuristic shooter arena showcasing modular cover layout, neon emissive shaders, first-person weapon viewmodel, and live tactical radar HUD.',
   },
   {
-    id: 'game-proj-mech-rig',
-    title: 'Articulated Naval Cannon — Interactive Weapon Rig',
-    category: 'Weapon & Mech Rig',
-    student: 'Maya & 3ds Max • Gameplay Mechanics',
-    image: mechanicalRiggingImg,
+    id: 'game-proj-stylized-hero',
+    title: 'Mira Explorer — Stylized 3D Hero Model',
+    category: 'Stylized Character',
+    student: 'Krutika Patel • Blender & Substance 3D Painter',
+    image: gamePortStylizedHeroImg,
     accent: '#FFC83D',
     bgStart: '#121212',
     bgEnd: '#2F1D06',
     summary:
-      'Interactive heavy-weapon rig featuring yaw/pitch turret constraints, recoil pistons, and modular wheel axles for vehicle combat.',
+      'Clean-topology stylized game heroine with clean stylized hair cards, articulated backpack props, glove hand topology, and soft subsurface skin shading.',
   },
   {
-    id: 'game-proj-animation',
-    title: 'Hero Mech — Combat Walk & Attack Cycle Reel',
-    category: 'Game Animation',
-    student: 'Autodesk Maya & Unreal • State Machine',
-    image: heroMechImg,
+    id: 'game-proj-creature-groom',
+    title: 'Timber Hound — Creature Groom & LookDev',
+    category: 'Creature & Shader Art',
+    student: 'Harshil Gohil • Real-Time Fur & LookDev',
+    image: gamePortCreatureGroomImg,
     accent: '#FF4A1C',
     bgStart: '#1D1408',
     bgEnd: '#3B2006',
     summary:
-      'Looping locomotion and combat animation set crafted for responsive player input, snappy anticipation, and clean blend transitions.',
+      'Companion creature study focused on layered fur card grooming, expressive eye shaders, cloth neckerchief modeling, and cool forest rim lighting.',
   },
   {
-    id: 'game-proj-vfx',
-    title: 'Pyro Blast & Glass Fracture — Real-Time Game FX',
-    category: 'Real-Time VFX',
-    student: 'Phoenix Flipbooks & Engine Particles',
-    image: vfxSimulationsImg,
+    id: 'game-proj-concept-keyframe',
+    title: 'Sandstone Bazaar — World Concept Painting',
+    category: 'Game Concept Art',
+    student: 'Meera Joshi • Photoshop & Digital Painting',
+    image: gamePortConceptKeyframeImg,
     accent: '#E2380F',
     bgStart: '#141414',
     bgEnd: '#2B170A',
     summary:
-      'Explosion sprite sheets, spark emitters, and destructible debris studies engineered for high-framerate combat effects.',
+      'Action keyframe concept painting exploring dynamic Dutch-angle camera perspective, creature silhouette contrast, and warm desert bounce light.',
   },
   {
-    id: 'game-proj-level',
-    title: 'Midnight Alley — Playable Scene & Vehicle Showcase',
-    category: 'Level Integration',
-    student: 'Unreal Engine 5 • Real-Time Cinematics',
-    image: liveActionIntegrationImg,
+    id: 'game-proj-2d-expressions',
+    title: '2D Game Hero — Expression & Pose Sheet',
+    category: '2D Game Art',
+    student: 'Yashvi Shah • Character Design & Clean-Up',
+    image: gamePort2dExpressionsImg,
     accent: '#F8A300',
     bgStart: '#171717',
     bgEnd: '#352208',
     summary:
-      'Playable rain-soaked street level integrating hero vehicle assets, wet asphalt roughness maps, volumetric street lights, and Sequencer cameras.',
+      'Pre-production 2D character sheet illustrating dialogue portrait variations, profile construction lines, and consistent costume color keys for indie games.',
   },
 ];
 
@@ -409,7 +409,7 @@ export const GAMING_SECTION_COPY = {
   },
   portfolio: {
     subtitle:
-      'Studio-grade student game art spanning hard-surface props, creatures, PBR materials, playable environments, rigging, combat animation, and real-time VFX.',
+      'Authentic student game portfolios spanning 2D concept & expression sheets, 3D hero & boss characters, rigged naval assets, stylized lookdev, open-world environments, and playable FPS levels.',
   },
   learn: {
     title: 'What You Will Learn',
