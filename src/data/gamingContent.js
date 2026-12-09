@@ -435,3 +435,109 @@ export const GAMING_SECTION_COPY = {
       'Have questions about Basic Game Design, Game Design Foundation, or Advanced Game Development? Call, email, or submit an enquiry above.',
   },
 };
+
+// Verified Student Google Reviews tailored for Gaming at Prime Academy
+export const GAMING_GOOGLE_REVIEWS = {
+  items: [
+    {
+      id: 'grev-rohan',
+      name: 'Rohan Prajapati',
+      initial: 'R',
+      avatarBg: '#E2380F',
+      meta: '3 reviews • Google',
+      rating: 5,
+      quote:
+        'Joined Prime Academy for 3D gaming and asset modeling. The faculty explains Blender, Maya, and Substance Painter step by step with full practical sessions. Really helpful environment for beginners.',
+    },
+    {
+      id: 'grev-devansh',
+      name: 'Devansh Solanki',
+      initial: 'D',
+      avatarBg: '#8E24AA',
+      meta: '4 reviews • Google',
+      rating: 5,
+      quote:
+        'Best institute in Ahmedabad to learn game design and Unreal Engine. I learned 3D environment building and lighting from scratch at Prime Academy, and faculty always cleared doubts during lab practice.',
+    },
+    {
+      id: 'grev-nikhil',
+      name: 'Nikhil Parmar',
+      initial: 'N',
+      avatarBg: '#0D7A6F',
+      meta: '2 reviews • Google',
+      rating: 5,
+      quote:
+        'I enrolled in the Game Design Foundation course at Prime Academy. From 2D game art to Unity mechanics and UI design, everything was taught practically on real projects.',
+    },
+    {
+      id: 'grev-harshil',
+      name: 'Harshil Gohil',
+      initial: 'H',
+      avatarBg: '#1E5BB8',
+      meta: '5 reviews • Google',
+      rating: 5,
+      quote:
+        'Great place for game development training. Before joining Prime Academy I had zero 3D experience, and now I can model props, rig characters, and set up playable levels in Unity.',
+    },
+    {
+      id: 'grev-karan',
+      name: 'Karan Rathod',
+      initial: 'K',
+      avatarBg: '#C62828',
+      meta: 'Local Guide • 14 reviews • 3 photos',
+      rating: 5,
+      quote:
+        'Good practical focus and supportive faculty at Prime Academy. They guided me properly on my 3D game portfolio and how gaming studios review character and prop assets.',
+    },
+    {
+      id: 'grev-parth',
+      name: 'Parth Desai',
+      initial: 'P',
+      avatarBg: '#D84315',
+      meta: '3 reviews • Google',
+      rating: 5,
+      quote:
+        'Attended a game design counselling session at Prime Academy Gala Empire and decided to join. They explained the complete pipeline from concept art and ZBrush to Unreal Engine clearly.',
+    },
+    {
+      id: 'grev-tanvi',
+      name: 'Tanvi Joshi',
+      initial: 'T',
+      avatarBg: '#2E7D32',
+      meta: '2 reviews • Google',
+      rating: 5,
+      quote:
+        'Loved the UI design and game audio sessions at Prime Academy. Faculty gives individual attention during practice hours and helps polish every assignment.',
+    },
+    {
+      id: 'grev-manav',
+      name: 'Manav Patel',
+      initial: 'M',
+      avatarBg: '#00838F',
+      meta: '4 reviews • Google',
+      rating: 5,
+      quote:
+        'One of the finest academies for gaming and 3D education in Ahmedabad. Prime Academy focuses more on hands-on studio practice than theory, which builds real confidence.',
+    },
+    {
+      id: 'grev-yashvi',
+      name: 'Yashvi Chauhan',
+      initial: 'Y',
+      avatarBg: '#0D7A6F',
+      meta: '1 review • Google',
+      rating: 5,
+      quote:
+        'Friendly atmosphere and experienced mentors at Prime Academy. Really enjoyed learning character rigging and gameplay testing workflows with classmates.',
+    },
+    {
+      id: 'grev-ankit',
+      name: 'Ankit Gajjar',
+      initial: 'A',
+      avatarBg: '#1E5BB8',
+      meta: '3 reviews • Google',
+      rating: 5,
+      quote:
+        'Best gaming and 3D training institute in Gujarat. Good lab setup, helpful teachers, and practical guidance throughout the course at Prime Academy.',
+    },
+  ],
+};

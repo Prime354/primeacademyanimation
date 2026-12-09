@@ -14,7 +14,10 @@ import SectionTitle from './SectionTitle';
  * Sub-section 1: Graduate certification gallery cards.
  * Sub-section 2: Clean & simple verified Google student reviews showcase.
  */
-export default function Achievements() {
+export default function Achievements({
+  subtitle = 'Verified graduate certifications and real student reviews from our Ahmedabad campus.',
+  reviews = STUDENT_GOOGLE_REVIEWS.items,
+}) {
   const [activeCert, setActiveCert] = useState(null);
   const shouldReduceMotion = useReducedMotion();
 
@@ -37,7 +40,7 @@ export default function Achievements() {
         <SectionTitle
           id="achievements-heading"
           title="Student Achievements and Review"
-          subtitle="Verified graduate certifications and real student reviews from our Ahmedabad campus."
+          subtitle={subtitle}
         />
 
         {/* Sub-section 1: Graduate Certifications */}
@@ -91,7 +94,7 @@ export default function Achievements() {
                   className="reviews-marquee__group"
                   aria-hidden={dupIdx === 1 ? 'true' : undefined}
                 >
-                  {STUDENT_GOOGLE_REVIEWS.items.map((rev) => (
+                  {reviews.map((rev) => (
                     <article
                       key={`${dupIdx}-${rev.id}`}
                       className="review-rect-card"

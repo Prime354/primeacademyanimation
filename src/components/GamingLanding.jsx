@@ -3,6 +3,7 @@ import {
   GAMING_CAREER_PATHS,
   GAMING_COURSES_TABLE,
   GAMING_FORM_COURSE_OPTIONS,
+  GAMING_GOOGLE_REVIEWS,
   GAMING_HERO_DATA,
   GAMING_LEARN_MODULES,
   GAMING_PORTFOLIO_ITEMS,
@@ -75,7 +76,7 @@ export default function GamingLanding({
         />
 
         {/* Student Achievements & Certifications */}
-        <Achievements />
+        <Achievements reviews={GAMING_GOOGLE_REVIEWS.items} />
 
         {/* 4. What You Will Learn */}
         <WhatYouLearn
