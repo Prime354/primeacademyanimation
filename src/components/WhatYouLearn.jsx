@@ -1,16 +1,22 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
+  FaBug,
   FaClock,
   FaCogs,
+  FaCompass,
   FaCube,
+  FaDesktop,
   FaFilm,
+  FaGamepad,
+  FaGlobe,
   FaHammer,
   FaLightbulb,
   FaMagic,
   FaPaintBrush,
   FaProjectDiagram,
   FaRunning,
+  FaVolumeUp,
 } from 'react-icons/fa';
 import {
   ANIMATION_COURSES_TABLE,
@@ -33,6 +39,12 @@ const MODULE_ICONS = {
   animation: FaRunning,
   vfx: FaMagic,
   film: FaFilm,
+  gamepad: FaGamepad,
+  compass: FaCompass,
+  globe: FaGlobe,
+  volume: FaVolumeUp,
+  bug: FaBug,
+  desktop: FaDesktop,
 };
 
 /**

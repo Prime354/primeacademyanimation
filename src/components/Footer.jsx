@@ -1,7 +1,7 @@
 import React from 'react';
 import { FaEnvelope, FaFacebookF, FaInstagram, FaPhoneAlt } from 'react-icons/fa';
 import primeLogo from '../assets/prime-logo.webp';
-import { BUSINESS_INFO, NAV_LINKS } from '../data/content';
+import { BUSINESS_INFO } from '../data/content';
 
 /**
  * Dark-glass footer displaying the official logo on dark surface,
@@ -11,8 +11,6 @@ export default function Footer({
   activePage = 'animation',
   onNavigatePage,
 }) {
-  const [homeLink, ...otherLinks] = NAV_LINKS;
-
   const handlePageNav = (e, path) => {
     if (onNavigatePage) {
       e.preventDefault();
@@ -42,26 +40,22 @@ export default function Footer({
             <div>
               <h3 className="footer__heading">Quick Links</h3>
               <ul className="footer__links">
-                {homeLink && (
-                  <li key={homeLink.href}>
-                    <a href={homeLink.href}>{homeLink.label}</a>
-                  </li>
-                )}
                 <li>
                   <a href="/" onClick={(e) => handlePageNav(e, '/')}>
-                    Animation
+                    3D Animation
                   </a>
                 </li>
                 <li>
                   <a href="/gaming" onClick={(e) => handlePageNav(e, '/gaming')}>
-                    Gaming
+                    3D Gaming
                   </a>
                 </li>
-                {otherLinks.map((link) => (
-                  <li key={link.href}>
-                    <a href={link.href}>{link.label}</a>
-                  </li>
-                ))}
+                <li>
+                  <a href="#why-prime">Why Prime</a>
+                </li>
+                <li>
+                  <a href="#contact">Location</a>
+                </li>
               </ul>
             </div>
 

@@ -15,15 +15,13 @@ import mechanicalRiggingImg from '../assets/visuals/mechanical-rigging.webp';
 import heroMechImg from '../assets/visuals/hero-mech.webp';
 import vfxSimulationsImg from '../assets/visuals/vfx-simulations.webp';
 import liveActionIntegrationImg from '../assets/visuals/live-action-integration.webp';
-import modModelingImg from '../assets/visuals/mod-modeling.webp';
 import modSculptingImg from '../assets/visuals/mod-sculpting.webp';
-import modTexturingImg from '../assets/visuals/mod-texturing.webp';
-import modLightingImg from '../assets/visuals/mod-lighting.webp';
 import modCharacterRigImg from '../assets/visuals/mod-character-rig.webp';
-import modMechanicalRigImg from '../assets/visuals/mod-mechanical-rig.webp';
-import modAnimationImg from '../assets/visuals/mod-animation.webp';
-import modVfxImg from '../assets/visuals/mod-vfx.webp';
-import modLiveActionImg from '../assets/visuals/mod-live-action.webp';
+import studioClassroomImg from '../assets/visuals/studio-classroom.webp';
+import gameModPrinciplesImg from '../assets/visuals/game-mod-principles.webp';
+import gameModEnvironmentImg from '../assets/visuals/game-mod-environment.webp';
+import gameModAudioImg from '../assets/visuals/game-mod-audio.webp';
+import gameModUiImg from '../assets/visuals/game-mod-ui.webp';
 import toolUnrealIcon from '../assets/tools/unreal.svg';
 import toolUnityIcon from '../assets/tools/unity.svg';
 import toolMayaIcon from '../assets/tools/maya.svg';
@@ -98,88 +96,88 @@ export const GAMING_FORM_COURSE_OPTIONS = GAMING_COURSES_TABLE.map((item) => ({
   label: `${item.course} (${item.duration})`,
 }));
 
-// 2. WHAT YOU WILL LEARN — 9 Core Gaming Production Modules
+// 2. WHAT YOU WILL LEARN — 9 Core Gaming Modules
 export const GAMING_LEARN_MODULES = [
   {
-    id: 'game-asset-modeling',
-    title: '3D Game Asset Modeling',
-    iconKey: 'cube',
-    tag: 'Props & Weapons',
-    image: modModelingImg,
+    id: 'game-design-principles',
+    title: 'Game Design Principles & Fundamentals',
+    iconKey: 'compass',
+    tag: 'Core Game Systems',
+    image: gameModPrinciplesImg,
     description:
-      'Build low-poly/high-poly game props, sci-fi weapons, vehicles, and optimized modular assets for real-time engines.',
+      'Learn player psychology, core gameplay loops, pacing, level flow, and balanced mechanics from concept to prototype.',
   },
   {
-    id: 'game-character-sculpting',
-    title: 'Character & Creature Sculpting',
+    id: 'character-concept-design',
+    title: 'Character Concept Design & Development',
     iconKey: 'sculpt',
-    tag: 'ZBrush Game Art',
+    tag: 'Heroes & Creatures',
     image: modSculptingImg,
     description:
-      'Sculpt stylized and realistic game heroes, enemies, armor sets, and bake clean normal maps from ZBrush.',
+      'Design memorable game heroes, silhouettes, armor callouts, and high-detail ZBrush character & creature sculpts.',
   },
   {
-    id: 'game-pbr-texturing',
-    title: 'PBR Game Texturing & Shaders',
-    iconKey: 'brush',
-    tag: 'Substance 3D Painter',
-    image: modTexturingImg,
+    id: 'game-asset-modeling',
+    title: '3D Game Asset Modeling & Creation',
+    iconKey: 'cube',
+    tag: 'Props, Weapons & Vehicles',
+    image: modelingSpacecraftImg,
     description:
-      'Author albedo, metallic, roughness, and normal maps for weathered weapons, armor, and next-gen game environments.',
+      'Create clean low-poly/high-poly props, weapons, and vehicles with baked normal maps and PBR game textures.',
   },
   {
-    id: 'realtime-lighting-lookdev',
-    title: 'Real-Time Lighting & LookDev',
-    iconKey: 'light',
-    tag: 'Unreal Lumen & Atmosphere',
-    image: modLightingImg,
+    id: 'game-environment-world-building',
+    title: '3D Environment Design & World Building',
+    iconKey: 'globe',
+    tag: 'Playable Levels & Worlds',
+    image: gameModEnvironmentImg,
     description:
-      'Craft dramatic level mood, post-processing volumes, volumetric fog, and real-time global illumination.',
+      'Build modular architecture, foliage, atmospheric lighting, and immersive playable worlds in Unity and Unreal Engine.',
   },
   {
-    id: 'game-character-rigging',
-    title: 'Game Character Rigging',
+    id: 'player-movement-mechanics',
+    title: 'Player Movement & Gameplay Mechanics',
+    iconKey: 'gamepad',
+    tag: 'Controls & Physics',
+    image: heroMechImg,
+    description:
+      'Implement responsive player controllers, camera rigs, collision systems, combat interactions, and core game rules.',
+  },
+  {
+    id: 'game-audio-sfx',
+    title: 'Game Audio Design & Sound Effects Integration',
+    iconKey: 'volume',
+    tag: 'SFX, Foley & Ambience',
+    image: gameModAudioImg,
+    description:
+      'Produce and integrate crisp foley, weapon SFX, spatial ambience, and adaptive audio triggers inside game engines.',
+  },
+  {
+    id: 'gameplay-testing-qa',
+    title: 'Gameplay Testing & Quality Assurance',
+    iconKey: 'bug',
+    tag: 'Playtesting & QA',
+    image: studioClassroomImg,
+    description:
+      'Run structured playtests, profile framerate performance, debug edge cases, and polish builds for release readiness.',
+  },
+  {
+    id: 'game-ui-menus',
+    title: 'Game UI Design & Menu Development',
+    iconKey: 'desktop',
+    tag: 'HUDs & Menus',
+    image: gameModUiImg,
+    description:
+      'Design intuitive HUDs, inventory grids, health bars, settings menus, and interactive screen flows for players.',
+  },
+  {
+    id: 'game-character-rigging-animation',
+    title: 'Character Rigging & Animation',
     iconKey: 'rig',
-    tag: 'Engine-Ready Skeletons',
+    tag: 'Skeletons & Motion',
     image: modCharacterRigImg,
     description:
-      'Build game-engine compatible humanoid and creature skeletons, IK/FK controls, and clean skin deformations.',
-  },
-  {
-    id: 'weapon-vehicle-rigging',
-    title: 'Weapon & Vehicle Rigging',
-    iconKey: 'gears',
-    tag: 'Interactive Mechanics',
-    image: modMechanicalRigImg,
-    description:
-      'Set up articulated turret, vehicle suspension, reloadable weapon, and interactive prop rigs for gameplay.',
-  },
-  {
-    id: 'game-combat-animation',
-    title: 'Game Animation & Combat Cycles',
-    iconKey: 'animation',
-    tag: 'Gameplay Motion',
-    image: modAnimationImg,
-    description:
-      'Animate responsive idle, run, jump, melee combo, and boss reaction cycles ready for engine state machines.',
-  },
-  {
-    id: 'realtime-game-vfx',
-    title: 'Real-Time VFX & Particles',
-    iconKey: 'vfx',
-    tag: 'FX & Shaders',
-    image: modVfxImg,
-    description:
-      'Create muzzle flashes, explosions, magic spells, fire, smoke, and stylized hit impacts for gameplay.',
-  },
-  {
-    id: 'level-design-engine',
-    title: 'Level Design & Engine Integration',
-    iconKey: 'film',
-    tag: 'Unreal Engine & Unity',
-    image: modLiveActionImg,
-    description:
-      'Assemble playable levels, camera framing, game UI, lighting bakes, and showcase builds in Unreal Engine and Unity.',
+      'Build game-ready skeletal rigs, skin weights, locomotion cycles, and combat animations tailored for real-time engines.',
   },
 ];
 
@@ -414,7 +412,7 @@ export const GAMING_SECTION_COPY = {
   learn: {
     title: 'What You Will Learn',
     subtitle:
-      'Master 3D game asset modeling, character sculpting, PBR game texturing, real-time lighting, rigging, combat animation, VFX, and Unreal & Unity integration.',
+      'Master game design principles, character concepting, 3D asset modeling, world building, gameplay mechanics, game audio, QA testing, game UI, and character rigging & animation.',
   },
   tools: {
     title: 'Tools & Software Covered',

@@ -3,23 +3,27 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { FaCube, FaGamepad } from 'react-icons/fa';
 import { HiBars3, HiXMark, HiChevronRight } from 'react-icons/hi2';
 import primeLogo from '../assets/prime-logo.webp';
-import { BUSINESS_INFO, NAV_LINKS } from '../data/content';
+import { BUSINESS_INFO } from '../data/content';
 import Button from './Button';
 
+const SECTION_NAV_LINKS = [
+  { label: 'Why Prime', href: '#why-prime' },
+  { label: 'Location', href: '#contact' },
+];
+
 /**
- * Sticky dark-glass navbar with logo pill, section links, and sticky "Enquire Now" button.
+ * Sticky dark-glass navbar with logo pill, 3D Animation / 3D Gaming / Why Prime / Location links, and Enquire Now CTA.
  */
 export default function Navbar({
   onEnquireClick,
   activePage = 'animation',
   onNavigatePage,
 }) {
-  const [activeHref, setActiveHref] = useState('#home');
+  const [activeHref, setActiveHref] = useState('');
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const shouldReduceMotion = useReducedMotion();
   const isGaming = activePage === 'gaming';
-  const [homeLink, ...otherLinks] = NAV_LINKS;
 
   useEffect(() => {
     const onScroll = () => {
@@ -30,7 +34,7 @@ export default function Navbar({
   }, []);
 
   useEffect(() => {
-    const sectionIds = NAV_LINKS.map((item) => item.href.replace('#', ''));
+    const sectionIds = SECTION_NAV_LINKS.map((item) => item.href.replace('#', ''));
     const observers = [];
     const observed = new Set();
 
@@ -90,13 +94,13 @@ export default function Navbar({
   }, [mobileOpen]);
 
   const handleLinkClick = (href) => {
-    setActiveHref(href);
+    setActiveHref(href === '#home' ? '' : href);
     setMobileOpen(false);
   };
 
   const handlePageLinkClick = (e, path) => {
     setMobileOpen(false);
-    setActiveHref('#home');
+    setActiveHref('');
     if (onNavigatePage) {
       e.preventDefault();
       onNavigatePage(path);
@@ -124,29 +128,6 @@ export default function Navbar({
             </a>
 
             <ul className="navbar__links">
-              {homeLink && (
-                <li key={homeLink.href}>
-                  <a
-                    href={homeLink.href}
-                    className={`navbar__link ${activeHref === homeLink.href ? 'navbar__link--active' : ''}`}
-                    onClick={() => handleLinkClick(homeLink.href)}
-                  >
-                    {homeLink.label}
-                    {activeHref === homeLink.href && (
-                      <motion.span
-                        layoutId="navbar-underline"
-                        className="navbar__underline"
-                        transition={
-                          shouldReduceMotion
-                            ? { duration: 0 }
-                            : { type: 'spring', stiffness: 360, damping: 30 }
-                        }
-                      />
-                    )}
-                  </a>
-                </li>
-              )}
-
               <li>
                 <a
                   href="/"
@@ -155,7 +136,7 @@ export default function Navbar({
                   onClick={(e) => handlePageLinkClick(e, '/')}
                 >
                   <FaCube aria-hidden="true" />
-                  <span>Animation</span>
+                  <span>3D Animation</span>
                 </a>
               </li>
 
@@ -167,11 +148,11 @@ export default function Navbar({
                   onClick={(e) => handlePageLinkClick(e, '/gaming')}
                 >
                   <FaGamepad aria-hidden="true" />
-                  <span>Gaming</span>
+                  <span>3D Gaming</span>
                 </a>
               </li>
 
-              {otherLinks.map((link) => {
+              {SECTION_NAV_LINKS.map((link) => {
                 const isActive = activeHref === link.href;
                 return (
                   <li key={link.href}>
@@ -263,18 +244,6 @@ export default function Navbar({
               </div>
 
               <ul className="mobile-drawer__nav">
-                {homeLink && (
-                  <li key={homeLink.href}>
-                    <a
-                      href={homeLink.href}
-                      className="mobile-drawer__link"
-                      onClick={() => handleLinkClick(homeLink.href)}
-                    >
-                      <span>{homeLink.label}</span>
-                      <HiChevronRight aria-hidden="true" />
-                    </a>
-                  </li>
-                )}
                 <li>
                   <a
                     href="/"
@@ -282,7 +251,7 @@ export default function Navbar({
                     aria-current={!isGaming ? 'page' : undefined}
                     onClick={(e) => handlePageLinkClick(e, '/')}
                   >
-                    <span>Animation</span>
+                    <span>3D Animation</span>
                     <HiChevronRight aria-hidden="true" />
                   </a>
                 </li>
@@ -293,11 +262,11 @@ export default function Navbar({
                     aria-current={isGaming ? 'page' : undefined}
                     onClick={(e) => handlePageLinkClick(e, '/gaming')}
                   >
-                    <span>Gaming</span>
+                    <span>3D Gaming</span>
                     <HiChevronRight aria-hidden="true" />
                   </a>
                 </li>
-                {otherLinks.map((link) => (
+                {SECTION_NAV_LINKS.map((link) => (
                   <li key={link.href}>
                     <a
                       href={link.href}
