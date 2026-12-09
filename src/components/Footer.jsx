@@ -51,6 +51,11 @@ export default function Footer({
                   </a>
                 </li>
                 <li>
+                  <a href="/vfx" onClick={(e) => handlePageNav(e, '/vfx')}>
+                    VFX
+                  </a>
+                </li>
+                <li>
                   <a href="#why-prime">Why Prime</a>
                 </li>
                 <li>

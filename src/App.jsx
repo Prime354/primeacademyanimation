@@ -10,6 +10,7 @@ import WhatYouLearn, {
 } from './components/WhatYouLearn';
 import { BUSINESS_INFO } from './data/content';
 import { GAMING_WHATSAPP_URL } from './data/gamingContent';
+import { VFX_WHATSAPP_URL } from './data/vfxContent';
 
 const loadWhyChoose = () => import('./components/WhyChoose');
 const loadPortfolio = () => import('./components/Portfolio');
@@ -18,6 +19,7 @@ const loadCareerOpportunities = () => import('./components/CareerOpportunities')
 const loadContact = () => import('./components/Contact');
 const loadFooter = () => import('./components/Footer');
 const loadGamingLanding = () => import('./components/GamingLanding');
+const loadVfxLanding = () => import('./components/VfxLanding');
 
 const WhyChoose = lazy(loadWhyChoose);
 const Portfolio = lazy(loadPortfolio);
@@ -27,6 +29,7 @@ const JourneyCTA = lazy(() => loadWhyChoose().then((m) => ({ default: m.JourneyC
 const Contact = lazy(loadContact);
 const Footer = lazy(loadFooter);
 const GamingLanding = lazy(loadGamingLanding);
+const VfxLanding = lazy(loadVfxLanding);
 
 let prefetchedAll = false;
 function warmRouteChunks() {
@@ -39,16 +42,25 @@ function warmRouteChunks() {
   loadContact();
   loadFooter();
   loadGamingLanding();
+  loadVfxLanding();
 }
 
 const ANIMATION_TITLE =
   'Prime Academy | Best Animation Institute in Ahmedabad | Animation, VFX, Multimedia';
 const GAMING_TITLE =
   'Prime Academy | Best Game Design & 3D Gaming Institute in Ahmedabad';
+const VFX_TITLE =
+  'Prime Academy | Best VFX & Visual Effects Institute in Ahmedabad';
+
+function parsePageFromPath(pathname) {
+  if (/^\/gaming\/?$/i.test(pathname)) return 'gaming';
+  if (/^\/vfx\/?$/i.test(pathname)) return 'vfx';
+  return 'animation';
+}
 
 function getPageFromLocation() {
   if (typeof window === 'undefined') return 'animation';
-  return /^\/gaming\/?$/i.test(window.location.pathname) ? 'gaming' : 'animation';
+  return parsePageFromPath(window.location.pathname);
 }
 
 export default function App() {
@@ -67,7 +79,13 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    document.title = activePage === 'gaming' ? GAMING_TITLE : ANIMATION_TITLE;
+    if (activePage === 'gaming') {
+      document.title = GAMING_TITLE;
+    } else if (activePage === 'vfx') {
+      document.title = VFX_TITLE;
+    } else {
+      document.title = ANIMATION_TITLE;
+    }
   }, [activePage]);
 
   useEffect(() => {
@@ -81,13 +99,16 @@ export default function App() {
   }, []);
 
   const prefetchPage = (targetPath) => {
-    if (/^\/gaming\/?$/i.test(targetPath)) {
+    const page = parsePageFromPath(targetPath);
+    if (page === 'gaming') {
       loadGamingLanding();
+    } else if (page === 'vfx') {
+      loadVfxLanding();
     }
   };
 
   const navigateToPage = (targetPath) => {
-    const nextPage = /^\/gaming\/?$/i.test(targetPath) ? 'gaming' : 'animation';
+    const nextPage = parsePageFromPath(targetPath);
     if (typeof window !== 'undefined' && window.location.pathname !== targetPath) {
       window.history.pushState({}, '', targetPath);
     }
@@ -152,6 +173,29 @@ export default function App() {
             />
           </Suspense>
         </div>
+      ) : activePage === 'vfx' ? (
+        <div key="page-vfx" className="page-transition-fade">
+          <Suspense
+            fallback={
+              <div className="route-loading-fallback" role="status" aria-label="Loading VFX page">
+                <div className="container">
+                  <div className="route-loading-card glass-dark">
+                    <span className="route-loading-dot" aria-hidden="true" />
+                    <span>Loading Visual Effects (VFX)...</span>
+                  </div>
+                </div>
+              </div>
+            }
+          >
+            <VfxLanding
+              selectedCourse={selectedCourse}
+              onCourseChange={setSelectedCourse}
+              nameInputRef={heroNameInputRef}
+              onEnquireClick={(course) => scrollToEnquiry(course)}
+              onNavigatePage={navigateToPage}
+            />
+          </Suspense>
+        </div>
       ) : (
         <div key="page-animation" className="page-transition-fade">
           <main id="main-content" className="main-content">
@@ -202,11 +246,15 @@ export default function App() {
         </div>
       )}
 
-      {/* Viewport-Fixed Enquire Now + WhatsApp + Motivational Loop Music (Shared Across Animation & Gaming) */}
+      {/* Viewport-Fixed Enquire Now + WhatsApp + Motivational Loop Music (Shared Across Animation, Gaming & VFX) */}
       <StickyEnquire
         onEnquireClick={() => scrollToEnquiry()}
         whatsappUrl={
-          activePage === 'gaming' ? GAMING_WHATSAPP_URL : BUSINESS_INFO.whatsappUrl
+          activePage === 'gaming'
+            ? GAMING_WHATSAPP_URL
+            : activePage === 'vfx'
+              ? VFX_WHATSAPP_URL
+              : BUSINESS_INFO.whatsappUrl
         }
       />
     </div>

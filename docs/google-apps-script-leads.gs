@@ -2,20 +2,23 @@
  * Prime Academy — Google Sheets Multi-Tab Lead Router
  * Routes 3D Animation leads -> "Animation" tab
  * Routes Gaming leads       -> "Gaming" tab
+ * Routes VFX leads          -> "VFX" tab
  */
 
 const TAB_ANIMATION = 'Animation';
 const TAB_GAMING = 'Gaming';
+const TAB_VFX = 'VFX';
 const HEADERS = ['Date & Time (IST)', 'Name', 'Phone', 'Course', 'Source'];
 
 /**
  * Optional one-time helper: Run this once in the Apps Script editor
- * to immediately create and style both "Animation" and "Gaming" sub-sheets.
+ * to immediately create and style "Animation", "Gaming", and "VFX" sub-sheets.
  */
 function setupSubSheets() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   getOrCreateLeadTab_(ss, TAB_ANIMATION);
   getOrCreateLeadTab_(ss, TAB_GAMING);
+  getOrCreateLeadTab_(ss, TAB_VFX);
 }
 
 /**
@@ -62,11 +65,15 @@ function doGet() {
 function resolveTabName_(data) {
   const explicit = String(data.sheetName || '').trim().toLowerCase();
   if (explicit === 'gaming') return TAB_GAMING;
+  if (explicit === 'vfx') return TAB_VFX;
   if (explicit === 'animation') return TAB_ANIMATION;
 
   const combined = `${data.source || ''} ${data.course || ''}`.toLowerCase();
   if (combined.includes('gaming') || combined.includes('game design') || combined.includes('game development')) {
     return TAB_GAMING;
+  }
+  if (combined.includes('vfx') || combined.includes('visual effects') || combined.includes('compositing')) {
+    return TAB_VFX;
   }
   return TAB_ANIMATION;
 }

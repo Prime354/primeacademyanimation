@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { FaCube, FaGamepad } from 'react-icons/fa';
+import { FaCube, FaGamepad, FaMagic } from 'react-icons/fa';
 import { HiBars3, HiXMark, HiChevronRight } from 'react-icons/hi2';
 import primeLogo from '../assets/prime-logo.webp';
 import { BUSINESS_INFO } from '../data/content';
@@ -25,6 +25,8 @@ export default function Navbar({
   const [scrolled, setScrolled] = useState(false);
   const shouldReduceMotion = useReducedMotion();
   const isGaming = activePage === 'gaming';
+  const isVfx = activePage === 'vfx';
+  const isAnimation = activePage === 'animation';
 
   useEffect(() => {
     const onScroll = () => {
@@ -132,8 +134,8 @@ export default function Navbar({
               <li>
                 <a
                   href="/"
-                  className={`navbar__link navbar__link--page ${!isGaming ? 'navbar__link--page-active' : ''}`}
-                  aria-current={!isGaming ? 'page' : undefined}
+                  className={`navbar__link navbar__link--page ${isAnimation ? 'navbar__link--page-active' : ''}`}
+                  aria-current={isAnimation ? 'page' : undefined}
                   onClick={(e) => handlePageLinkClick(e, '/')}
                 >
                   <FaCube aria-hidden="true" />
@@ -153,6 +155,21 @@ export default function Navbar({
                 >
                   <FaGamepad aria-hidden="true" />
                   <span>3D Gaming</span>
+                </a>
+              </li>
+
+              <li>
+                <a
+                  href="/vfx"
+                  className={`navbar__link navbar__link--page ${isVfx ? 'navbar__link--page-active' : ''}`}
+                  aria-current={isVfx ? 'page' : undefined}
+                  onMouseEnter={() => onPrefetchPage?.('/vfx')}
+                  onFocus={() => onPrefetchPage?.('/vfx')}
+                  onTouchStart={() => onPrefetchPage?.('/vfx')}
+                  onClick={(e) => handlePageLinkClick(e, '/vfx')}
+                >
+                  <FaMagic aria-hidden="true" />
+                  <span>VFX</span>
                 </a>
               </li>
 
@@ -251,8 +268,8 @@ export default function Navbar({
                 <li>
                   <a
                     href="/"
-                    className={`mobile-drawer__link ${!isGaming ? 'mobile-drawer__link--page' : ''}`}
-                    aria-current={!isGaming ? 'page' : undefined}
+                    className={`mobile-drawer__link ${isAnimation ? 'mobile-drawer__link--page' : ''}`}
+                    aria-current={isAnimation ? 'page' : undefined}
                     onClick={(e) => handlePageLinkClick(e, '/')}
                   >
                     <span>3D Animation</span>
@@ -269,6 +286,19 @@ export default function Navbar({
                     onClick={(e) => handlePageLinkClick(e, '/gaming')}
                   >
                     <span>3D Gaming</span>
+                    <HiChevronRight aria-hidden="true" />
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/vfx"
+                    className={`mobile-drawer__link ${isVfx ? 'mobile-drawer__link--page' : ''}`}
+                    aria-current={isVfx ? 'page' : undefined}
+                    onMouseEnter={() => onPrefetchPage?.('/vfx')}
+                    onTouchStart={() => onPrefetchPage?.('/vfx')}
+                    onClick={(e) => handlePageLinkClick(e, '/vfx')}
+                  >
+                    <span>VFX</span>
                     <HiChevronRight aria-hidden="true" />
                   </a>
                 </li>
