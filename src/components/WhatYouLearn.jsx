@@ -57,6 +57,8 @@ export function AnimationPrograms({
   tableTitle = '3D Animation Course Tracks',
   badge = 'Career-Focused Programs',
   courses = ANIMATION_COURSES_TABLE,
+  desktopBgImg = courseTracksDesktopImg,
+  mobileBgImg = courseTracksMobileImg,
 }) {
   return (
     <section id="learn" className="section" aria-labelledby="learn-heading">
@@ -71,8 +73,8 @@ export function AnimationPrograms({
         <GlassCard className="course-table-card course-table-card--with-bg" tilt={false}>
           <div className="course-table-card__bg" aria-hidden="true">
             <picture>
-              <source media="(max-width: 767px)" srcSet={courseTracksMobileImg} />
-              <img src={courseTracksDesktopImg} alt="" loading="lazy" decoding="async" />
+              <source media="(max-width: 767px)" srcSet={mobileBgImg} />
+              <img src={desktopBgImg} alt="" loading="lazy" decoding="async" />
             </picture>
           </div>
 

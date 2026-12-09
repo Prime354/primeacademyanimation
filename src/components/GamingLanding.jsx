@@ -19,6 +19,8 @@ import Hero from './Hero';
 import Portfolio from './Portfolio';
 import Stats from './Stats';
 import StickyEnquire from './StickyEnquire';
+import gameCourseTracksDesktopImg from '../assets/visuals/game-course-tracks-desktop.webp';
+import gameCourseTracksMobileImg from '../assets/visuals/game-course-tracks-mobile.webp';
 import WhatYouLearn, { AnimationPrograms, ToolsCovered } from './WhatYouLearn';
 import WhyChoose, { JourneyCTA } from './WhyChoose';
 
@@ -61,6 +63,8 @@ export default function GamingLanding({
           tableTitle={GAMING_SECTION_COPY.programs.tableTitle}
           badge={GAMING_SECTION_COPY.programs.badge}
           courses={GAMING_COURSES_TABLE}
+          desktopBgImg={gameCourseTracksDesktopImg}
+          mobileBgImg={gameCourseTracksMobileImg}
         />
 
         {/* 2. Why Choose Prime Academy? */}
