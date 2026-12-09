@@ -38,14 +38,21 @@ const MODULE_ICONS = {
 /**
  * 3D Animation Programs (Course | Duration | Course Content)
  */
-export function AnimationPrograms({ onEnquireClick }) {
+export function AnimationPrograms({
+  onEnquireClick,
+  title = '3D Animation Programs',
+  subtitle = 'Choose your animation track based on your career timeline — from Basic Animation to complete production workflows.',
+  tableTitle = '3D Animation Course Tracks',
+  badge = 'Career-Focused Programs',
+  courses = ANIMATION_COURSES_TABLE,
+}) {
   return (
     <section id="learn" className="section" aria-labelledby="learn-heading">
       <div className="container">
         <SectionTitle
           id="learn-heading"
-          title="3D Animation Programs"
-          subtitle="Choose your animation track based on your career timeline — from Basic Animation to complete production workflows."
+          title={title}
+          subtitle={subtitle}
         />
 
         {/* Course | Duration | Course Content Comparison */}
@@ -59,9 +66,9 @@ export function AnimationPrograms({ onEnquireClick }) {
 
           <div className="course-table-card__inner">
             <div className="course-table-header">
-              <h3 className="course-table-title">3D Animation Course Tracks</h3>
+              <h3 className="course-table-title">{tableTitle}</h3>
               <span className="hero__badge hero__badge--dark">
-                Career-Focused Programs
+                {badge}
               </span>
             </div>
 
@@ -79,7 +86,7 @@ export function AnimationPrograms({ onEnquireClick }) {
                   </tr>
                 </thead>
                 <tbody>
-                  {ANIMATION_COURSES_TABLE.map((row) => (
+                  {courses.map((row) => (
                     <tr key={row.id}>
                       <td>
                         <div className="course-table__name">{row.course}</div>
@@ -110,7 +117,7 @@ export function AnimationPrograms({ onEnquireClick }) {
 
             {/* Mobile Stacked Course Cards (< 768px) */}
             <div className="course-table-mobile">
-              {ANIMATION_COURSES_TABLE.map((row) => (
+              {courses.map((row) => (
                 <div key={row.id} className="course-mobile-item">
                   <div className="course-mobile-item__top">
                     <strong className="course-table__name">{row.course}</strong>
@@ -143,7 +150,11 @@ export function AnimationPrograms({ onEnquireClick }) {
 /**
  * What You Will Learn — 9 Core Production Modules & 3D Pipeline Visual
  */
-export default function WhatYouLearn() {
+export default function WhatYouLearn({
+  title = 'What You Will Learn',
+  subtitle = 'Master 3D modeling, sculpting, texturing, lighting & rendering, character & mechanical rigging, 3D animation, VFX, and live-action integration.',
+  modules = LEARN_MODULES,
+}) {
   const shouldReduceMotion = useReducedMotion();
 
   return (
@@ -155,12 +166,12 @@ export default function WhatYouLearn() {
       <div className="container">
         <SectionTitle
           id="curriculum-heading"
-          title="What You Will Learn"
-          subtitle="Master 3D modeling, sculpting, texturing, lighting & rendering, character & mechanical rigging, 3D animation, VFX, and live-action integration."
+          title={title}
+          subtitle={subtitle}
         />
 
         <div className="learn-grid">
-          {LEARN_MODULES.map((mod, idx) => {
+          {modules.map((mod, idx) => {
             const IconComponent = MODULE_ICONS[mod.iconKey] || FaCube;
             return (
               <motion.div
@@ -204,19 +215,23 @@ export default function WhatYouLearn() {
 /**
  * Tools & Software Covered — 14 Industry Tools
  */
-export function ToolsCovered() {
+export function ToolsCovered({
+  title = 'Tools & Software Covered',
+  subtitle = 'Get hands-on studio training across 14 industry-standard 3D modeling, animation, sculpting, simulation, compositing, and rendering tools.',
+  tools = SOFTWARE_TOOLS,
+}) {
   return (
     <section id="software" className="section" aria-labelledby="software-heading">
       <div className="container">
         <div className="learn-software-wrap">
           <SectionTitle
             id="software-heading"
-            title="Tools & Software Covered"
-            subtitle="Get hands-on studio training across 14 industry-standard 3D modeling, animation, sculpting, simulation, compositing, and rendering tools."
+            title={title}
+            subtitle={subtitle}
           />
 
           <div className="software-grid" aria-label="Software tools taught">
-            {SOFTWARE_TOOLS.map((tool) => (
+            {tools.map((tool) => (
               <div key={tool.name} className="software-pill glass-light">
                 <span className="software-pill__badge" aria-hidden="true">
                   {tool.icon ? (

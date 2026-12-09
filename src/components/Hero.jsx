@@ -3,8 +3,10 @@ import { motion, useReducedMotion } from 'framer-motion';
 import {
   FaAward,
   FaCheckCircle,
+  FaCogs,
   FaCube,
   FaFilm,
+  FaGamepad,
   FaInstagram,
   FaLightbulb,
   FaMapMarkerAlt,
@@ -21,12 +23,38 @@ import {
 import Button from './Button';
 import GlassCard from './GlassCard';
 
+const HERO_PILL_ICONS = {
+  cube: FaCube,
+  animation: MdAnimation,
+  light: FaLightbulb,
+  film: FaFilm,
+  gamepad: FaGamepad,
+  gears: FaCogs,
+};
+
+const DEFAULT_VISUAL_PILLS = [
+  { iconKey: 'cube', label: '3D Modeling' },
+  { iconKey: 'animation', label: 'Character Animation' },
+  { iconKey: 'light', label: 'Lighting & Render' },
+  { iconKey: 'film', label: '24 FPS Showreel' },
+];
+
 /**
  * Section 1: Hero Section
  * Left: Powerful headline, animation visuals, and course intro.
  * Right: Starting "Enquire Now" form (just Name, Number, Course).
  */
-export default function Hero({ selectedCourse, onCourseChange, nameInputRef }) {
+export default function Hero({
+  selectedCourse,
+  onCourseChange,
+  nameInputRef,
+  heroData = HERO_DATA,
+  courseOptions = FORM_COURSE_OPTIONS,
+  whatsappUrl = BUSINESS_INFO.whatsappUrl,
+  leadSource = 'Hero Enquiry Form',
+  selectPlaceholder = 'Choose an Animation Program',
+  visualPills = DEFAULT_VISUAL_PILLS,
+}) {
   const shouldReduceMotion = useReducedMotion();
 
   const [formData, setFormData] = useState({
@@ -39,12 +67,15 @@ export default function Hero({ selectedCourse, onCourseChange, nameInputRef }) {
   const [submitError, setSubmitError] = useState('');
 
   useEffect(() => {
+    setFormData((prev) => ({
+      ...prev,
+      course: selectedCourse || '',
+    }));
     if (selectedCourse) {
-      setFormData((prev) => ({ ...prev, course: selectedCourse }));
       setErrors((prev) => ({ ...prev, course: undefined }));
       setSubmitted(false);
     }
-  }, [selectedCourse]);
+  }, [selectedCourse, courseOptions]);
 
   const validate = () => {
     const nextErrors = {};
@@ -96,7 +127,7 @@ export default function Hero({ selectedCourse, onCourseChange, nameInputRef }) {
       name: formData.name.trim(),
       phone: formData.phone.trim(),
       course: formData.course,
-      source: 'Hero Enquiry Form',
+      source: leadSource,
       submittedAt: new Date().toISOString(),
     });
 
@@ -154,11 +185,11 @@ export default function Hero({ selectedCourse, onCourseChange, nameInputRef }) {
                 title={BUSINESS_INFO.awardBadge}
               >
                 <FaAward aria-hidden="true" />
-                {HERO_DATA.badges[0]}
+                {heroData.badges[0]}
               </span>
             </div>
 
-            <h1 className="hero__title">{HERO_DATA.title}</h1>
+            <h1 className="hero__title">{heroData.title}</h1>
 
             <div className="speed-stripes speed-stripes--wide" aria-hidden="true">
               <span />
@@ -173,22 +204,18 @@ export default function Hero({ selectedCourse, onCourseChange, nameInputRef }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.08, ease: 'easeOut' }}
           >
-            <p className="hero__subtitle">{HERO_DATA.subtitle}</p>
+            <p className="hero__subtitle">{heroData.subtitle}</p>
 
-            {/* Compact Animation Visual Pipeline Pills */}
-            <div className="hero__visual-strip" aria-label="3D animation skills overview">
-              <span className="hero__visual-pill glass-light">
-                <FaCube aria-hidden="true" /> 3D Modeling
-              </span>
-              <span className="hero__visual-pill glass-light">
-                <MdAnimation aria-hidden="true" /> Character Animation
-              </span>
-              <span className="hero__visual-pill glass-light">
-                <FaLightbulb aria-hidden="true" /> Lighting &amp; Render
-              </span>
-              <span className="hero__visual-pill glass-light">
-                <FaFilm aria-hidden="true" /> 24 FPS Showreel
-              </span>
+            {/* Compact Visual Pipeline Pills */}
+            <div className="hero__visual-strip" aria-label="Skills overview">
+              {visualPills.map((pill) => {
+                const PillIcon = HERO_PILL_ICONS[pill.iconKey] || FaCube;
+                return (
+                  <span key={pill.label} className="hero__visual-pill glass-light">
+                    <PillIcon aria-hidden="true" /> {pill.label}
+                  </span>
+                );
+              })}
             </div>
 
             <div className="hero__actions">
@@ -197,7 +224,7 @@ export default function Hero({ selectedCourse, onCourseChange, nameInputRef }) {
                 href={`tel:${BUSINESS_INFO.phones[0].raw}`}
               >
                 <FaPhoneAlt aria-hidden="true" />
-                {HERO_DATA.secondaryCta}
+                {heroData.secondaryCta}
               </Button>
               <Button variant="primary" href="#learn">
                 View Course Durations
@@ -205,7 +232,7 @@ export default function Hero({ selectedCourse, onCourseChange, nameInputRef }) {
             </div>
 
             <ul className="hero__highlights">
-              {HERO_DATA.highlights.map((item) => (
+              {heroData.highlights.map((item) => (
                 <li key={item}>
                   <FaCheckCircle aria-hidden="true" />
                   <span>{item}</span>
@@ -258,7 +285,7 @@ export default function Hero({ selectedCourse, onCourseChange, nameInputRef }) {
                       <span>Instagram</span>
                     </a>
                     <a
-                      href={BUSINESS_INFO.whatsappUrl}
+                      href={whatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="form-success__link form-success__link--wa"
@@ -341,9 +368,9 @@ export default function Hero({ selectedCourse, onCourseChange, nameInputRef }) {
                           required
                         >
                           <option value="" disabled>
-                            Choose an Animation Program
+                            {selectPlaceholder}
                           </option>
-                          {FORM_COURSE_OPTIONS.map((option) => (
+                          {courseOptions.map((option) => (
                             <option key={option.value} value={option.value}>
                               {option.label}
                             </option>

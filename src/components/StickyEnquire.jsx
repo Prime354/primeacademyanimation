@@ -8,7 +8,10 @@ import Button from './Button';
  * - Desktop (>= 768px): Floating sticky "Enquire Now" + WhatsApp action dock at bottom-right.
  * - Mobile (< 768px): Fixed bottom dark-glass sticky bar with "Enquire Now", Call, and WhatsApp.
  */
-export default function StickyEnquire({ onEnquireClick }) {
+export default function StickyEnquire({
+  onEnquireClick,
+  whatsappUrl = BUSINESS_INFO.whatsappUrl,
+}) {
   return (
     <>
       {/* Desktop Sticky Floating Action Dock */}
@@ -23,7 +26,7 @@ export default function StickyEnquire({ onEnquireClick }) {
         </button>
 
         <a
-          href={BUSINESS_INFO.whatsappUrl}
+          href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="whatsapp-fab"
@@ -45,7 +48,7 @@ export default function StickyEnquire({ onEnquireClick }) {
         </a>
 
         <a
-          href={BUSINESS_INFO.whatsappUrl}
+          href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="sticky-bar-mobile__icon-btn sticky-bar-mobile__icon-btn--wa"

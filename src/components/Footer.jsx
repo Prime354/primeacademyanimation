@@ -7,7 +7,14 @@ import { BUSINESS_INFO, NAV_LINKS } from '../data/content';
  * Dark-glass footer displaying the official logo on dark surface,
  * tagline, quick links, social icons, and copyright.
  */
-export default function Footer() {
+export default function Footer({
+  activePage = 'animation',
+  onNavigatePage,
+}) {
+  const isGaming = activePage === 'gaming';
+  const targetPageHref = isGaming ? '/' : '/gaming';
+  const targetPageLabel = isGaming ? '3D Animation Page' : 'Gaming Page';
+
   return (
     <footer className="footer-wrap">
       <div className="container">
@@ -35,6 +42,19 @@ export default function Footer() {
                     <a href={link.href}>{link.label}</a>
                   </li>
                 ))}
+                <li>
+                  <a
+                    href={targetPageHref}
+                    onClick={(e) => {
+                      if (onNavigatePage) {
+                        e.preventDefault();
+                        onNavigatePage(targetPageHref);
+                      }
+                    }}
+                  >
+                    {targetPageLabel}
+                  </a>
+                </li>
               </ul>
             </div>
 

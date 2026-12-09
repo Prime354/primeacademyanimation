@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { FaCube, FaGamepad } from 'react-icons/fa';
 import { HiBars3, HiXMark, HiChevronRight } from 'react-icons/hi2';
 import primeLogo from '../assets/prime-logo.webp';
 import { BUSINESS_INFO, NAV_LINKS } from '../data/content';
@@ -8,11 +9,18 @@ import Button from './Button';
 /**
  * Sticky dark-glass navbar with logo pill, section links, and sticky "Enquire Now" button.
  */
-export default function Navbar({ onEnquireClick }) {
+export default function Navbar({
+  onEnquireClick,
+  activePage = 'animation',
+  onNavigatePage,
+}) {
   const [activeHref, setActiveHref] = useState('#home');
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const shouldReduceMotion = useReducedMotion();
+  const isGaming = activePage === 'gaming';
+  const targetPageHref = isGaming ? '/' : '/gaming';
+  const targetPageLabel = isGaming ? '3D Animation' : 'Gaming';
 
   useEffect(() => {
     const onScroll = () => {
@@ -25,26 +33,49 @@ export default function Navbar({ onEnquireClick }) {
   useEffect(() => {
     const sectionIds = NAV_LINKS.map((item) => item.href.replace('#', ''));
     const observers = [];
+    const observed = new Set();
 
-    sectionIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              setActiveHref(`#${id}`);
-            }
-          });
-        },
-        { rootMargin: '-35% 0px -55% 0px' }
-      );
-      observer.observe(el);
-      observers.push(observer);
-    });
+    const attachSections = () => {
+      sectionIds.forEach((id) => {
+        if (observed.has(id)) return;
+        const el = document.getElementById(id);
+        if (!el) return;
+        observed.add(id);
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                setActiveHref(`#${id}`);
+              }
+            });
+          },
+          { rootMargin: '-35% 0px -55% 0px' }
+        );
+        observer.observe(el);
+        observers.push(observer);
+      });
+    };
 
-    return () => observers.forEach((observer) => observer.disconnect());
-  }, []);
+    attachSections();
+
+    let mutationObserver = null;
+    if (observed.size < sectionIds.length) {
+      const rootEl = document.getElementById('root') || document.body;
+      mutationObserver = new MutationObserver(() => {
+        attachSections();
+        if (observed.size >= sectionIds.length && mutationObserver) {
+          mutationObserver.disconnect();
+          mutationObserver = null;
+        }
+      });
+      mutationObserver.observe(rootEl, { childList: true, subtree: true });
+    }
+
+    return () => {
+      observers.forEach((observer) => observer.disconnect());
+      if (mutationObserver) mutationObserver.disconnect();
+    };
+  }, [activePage]);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -62,6 +93,15 @@ export default function Navbar({ onEnquireClick }) {
   const handleLinkClick = (href) => {
     setActiveHref(href);
     setMobileOpen(false);
+  };
+
+  const handlePageLinkClick = (e) => {
+    setMobileOpen(false);
+    setActiveHref('#home');
+    if (onNavigatePage) {
+      e.preventDefault();
+      onNavigatePage(targetPageHref);
+    }
   };
 
   return (
@@ -110,6 +150,20 @@ export default function Navbar({ onEnquireClick }) {
                   </li>
                 );
               })}
+              <li>
+                <a
+                  href={targetPageHref}
+                  className="navbar__link navbar__link--page"
+                  onClick={handlePageLinkClick}
+                >
+                  {isGaming ? (
+                    <FaCube aria-hidden="true" />
+                  ) : (
+                    <FaGamepad aria-hidden="true" />
+                  )}
+                  <span>{targetPageLabel}</span>
+                </a>
+              </li>
             </ul>
 
             <div className="navbar__actions">
@@ -189,6 +243,16 @@ export default function Navbar({ onEnquireClick }) {
                     </a>
                   </li>
                 ))}
+                <li>
+                  <a
+                    href={targetPageHref}
+                    className="mobile-drawer__link mobile-drawer__link--page"
+                    onClick={handlePageLinkClick}
+                  >
+                    <span>{targetPageLabel}</span>
+                    <HiChevronRight aria-hidden="true" />
+                  </a>
+                </li>
               </ul>
 
               <div className="mobile-drawer__footer">

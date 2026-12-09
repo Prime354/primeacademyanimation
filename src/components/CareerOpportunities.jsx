@@ -31,7 +31,10 @@ const CAREER_ICONS = {
  * Section 4: Career Opportunities
  * Displays career paths across animation, VFX, and game studios.
  */
-export default function CareerOpportunities() {
+export default function CareerOpportunities({
+  subtitle = 'Build a specialized portfolio and step into high-demand creative roles across films, OTT series, gaming, advertising, and architectural studios.',
+  items = CAREER_PATHS,
+}) {
   const shouldReduceMotion = useReducedMotion();
 
   return (
@@ -40,11 +43,11 @@ export default function CareerOpportunities() {
         <SectionTitle
           id="careers-heading"
           title="Career Opportunities"
-          subtitle="Build a specialized portfolio and step into high-demand creative roles across films, OTT series, gaming, advertising, and architectural studios."
+          subtitle={subtitle}
         />
 
         <div className="careers-grid">
-          {CAREER_PATHS.map((career, idx) => {
+          {items.map((career, idx) => {
             const Icon = CAREER_ICONS[career.iconKey] || FaCube;
             const scopes = career.scope
               .split('•')

@@ -628,6 +628,22 @@ textarea {
   color: var(--prime-yellow-light);
 }
 
+.navbar__link--page {
+  gap: 6px;
+  margin-left: 4px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(255, 200, 61, 0.14);
+  border: 1px solid rgba(255, 200, 61, 0.36);
+  color: var(--prime-yellow-light);
+}
+
+.navbar__link--page:hover {
+  background: rgba(255, 200, 61, 0.24);
+  border-color: var(--prime-yellow-light);
+  color: #ffffff;
+}
+
 .navbar__underline {
   position: absolute;
   left: 10px;
@@ -743,6 +759,12 @@ textarea {
 .mobile-drawer__link:hover {
   background: rgba(255, 255, 255, 0.14);
   border-color: var(--prime-yellow-light);
+}
+
+.mobile-drawer__link--page {
+  border-color: rgba(255, 200, 61, 0.4);
+  background: rgba(255, 200, 61, 0.12);
+  color: var(--prime-yellow-light);
 }
 
 .mobile-drawer__footer {

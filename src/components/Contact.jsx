@@ -14,7 +14,10 @@ import SectionTitle from './SectionTitle';
  * Contact & Campus Location Section (Single Gala Empire Address + Map + Contact Links).
  * Keeps the landing page clean without duplicating the top Hero Enquire Now form.
  */
-export default function Contact({ onEnquireClick }) {
+export default function Contact({
+  onEnquireClick,
+  introText = 'Have questions about Basic Animation, Animation Foundation, or Animation Advance? Call, email, or submit an enquiry above.',
+}) {
   const campus = BUSINESS_INFO.branches[0];
 
   return (
@@ -47,7 +50,7 @@ export default function Contact({ onEnquireClick }) {
                 marginBottom: '6px',
               }}
             >
-              Have questions about Basic Animation, Animation Foundation, or Animation Advance? Call, email, or submit an enquiry above.
+              {introText}
             </p>
 
             <div className="contact-item">

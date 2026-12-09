@@ -16,7 +16,10 @@ function getPortfolioImageSrc(item) {
  * Section 3: Student Work Gallery
  * Clean grid of student animations, 3D characters, short films, and creative projects with lightbox.
  */
-export default function Portfolio() {
+export default function Portfolio({
+  subtitle = 'Studio-grade student showcases spanning 3D modeling, sculpting, PBR texturing, rigging, animation, lighting, VFX, and live-action integration.',
+  items = PORTFOLIO_ITEMS,
+}) {
   const [activeItem, setActiveItem] = useState(null);
   const shouldReduceMotion = useReducedMotion();
 
@@ -35,11 +38,11 @@ export default function Portfolio() {
         <SectionTitle
           id="showcase-heading"
           title="Student Work Gallery"
-          subtitle="Studio-grade student showcases spanning 3D modeling, sculpting, PBR texturing, rigging, animation, lighting, VFX, and live-action integration."
+          subtitle={subtitle}
         />
 
         <div className="portfolio-grid">
-          {PORTFOLIO_ITEMS.map((item, idx) => (
+          {items.map((item, idx) => (
             <motion.div
               key={item.id}
               initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}

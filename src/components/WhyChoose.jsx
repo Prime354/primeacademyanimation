@@ -26,7 +26,10 @@ const WHY_ICONS = {
  * Why Choose Prime Academy?
  * 13+ Years of Experience, 15,000+ Students Trained, Industry Faculty, Practical Training, and 4.8★ GMB Rating.
  */
-export default function WhyChoose() {
+export default function WhyChoose({
+  subtitle = `${BUSINESS_INFO.positioning} Build a studio-ready showreel with 100% practical training and job assistance.`,
+  items = WHY_CHOOSE_DATA,
+}) {
   const shouldReduceMotion = useReducedMotion();
 
   return (
@@ -35,11 +38,11 @@ export default function WhyChoose() {
         <SectionTitle
           id="why-heading"
           title="Why Choose Prime Academy?"
-          subtitle={`${BUSINESS_INFO.positioning} Build a studio-ready showreel with 100% practical training and job assistance.`}
+          subtitle={subtitle}
         />
 
         <div className="why-prime-grid">
-          {WHY_CHOOSE_DATA.map((item, idx) => {
+          {items.map((item, idx) => {
             const Icon = WHY_ICONS[item.iconKey] || FaAward;
             return (
               <motion.div
@@ -97,7 +100,11 @@ export default function WhyChoose() {
 /**
  * Start Your 3D Animation Journey Today CTA Banner
  */
-export function JourneyCTA({ onEnquireClick }) {
+export function JourneyCTA({
+  onEnquireClick,
+  title = 'Start Your 3D Animation Journey Today',
+  subtitle = 'Book a free career counseling session and live 3D software demo with our senior faculty in Ahmedabad.',
+}) {
   const shouldReduceMotion = useReducedMotion();
 
   return (
@@ -115,10 +122,10 @@ export function JourneyCTA({ onEnquireClick }) {
             <span />
           </div>
           <h3 id="journey-cta-heading" className="cta-banner__title">
-            Start Your 3D Animation Journey Today
+            {title}
           </h3>
           <p className="cta-banner__sub">
-            Book a free career counseling session and live 3D software demo with our senior faculty in Ahmedabad.
+            {subtitle}
           </p>
           <Button variant="primary" onClick={onEnquireClick}>
             Enquire Now — Book Free Demo
