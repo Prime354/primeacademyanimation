@@ -19,8 +19,7 @@ export default function Navbar({
   const [scrolled, setScrolled] = useState(false);
   const shouldReduceMotion = useReducedMotion();
   const isGaming = activePage === 'gaming';
-  const targetPageHref = isGaming ? '/' : '/gaming';
-  const targetPageLabel = isGaming ? '3D Animation' : 'Gaming';
+  const [homeLink, ...otherLinks] = NAV_LINKS;
 
   useEffect(() => {
     const onScroll = () => {
@@ -95,12 +94,12 @@ export default function Navbar({
     setMobileOpen(false);
   };
 
-  const handlePageLinkClick = (e) => {
+  const handlePageLinkClick = (e, path) => {
     setMobileOpen(false);
     setActiveHref('#home');
     if (onNavigatePage) {
       e.preventDefault();
-      onNavigatePage(targetPageHref);
+      onNavigatePage(path);
     }
   };
 
@@ -125,7 +124,54 @@ export default function Navbar({
             </a>
 
             <ul className="navbar__links">
-              {NAV_LINKS.map((link) => {
+              {homeLink && (
+                <li key={homeLink.href}>
+                  <a
+                    href={homeLink.href}
+                    className={`navbar__link ${activeHref === homeLink.href ? 'navbar__link--active' : ''}`}
+                    onClick={() => handleLinkClick(homeLink.href)}
+                  >
+                    {homeLink.label}
+                    {activeHref === homeLink.href && (
+                      <motion.span
+                        layoutId="navbar-underline"
+                        className="navbar__underline"
+                        transition={
+                          shouldReduceMotion
+                            ? { duration: 0 }
+                            : { type: 'spring', stiffness: 360, damping: 30 }
+                        }
+                      />
+                    )}
+                  </a>
+                </li>
+              )}
+
+              <li>
+                <a
+                  href="/"
+                  className={`navbar__link navbar__link--page ${!isGaming ? 'navbar__link--page-active' : ''}`}
+                  aria-current={!isGaming ? 'page' : undefined}
+                  onClick={(e) => handlePageLinkClick(e, '/')}
+                >
+                  <FaCube aria-hidden="true" />
+                  <span>Animation</span>
+                </a>
+              </li>
+
+              <li>
+                <a
+                  href="/gaming"
+                  className={`navbar__link navbar__link--page ${isGaming ? 'navbar__link--page-active' : ''}`}
+                  aria-current={isGaming ? 'page' : undefined}
+                  onClick={(e) => handlePageLinkClick(e, '/gaming')}
+                >
+                  <FaGamepad aria-hidden="true" />
+                  <span>Gaming</span>
+                </a>
+              </li>
+
+              {otherLinks.map((link) => {
                 const isActive = activeHref === link.href;
                 return (
                   <li key={link.href}>
@@ -150,20 +196,6 @@ export default function Navbar({
                   </li>
                 );
               })}
-              <li>
-                <a
-                  href={targetPageHref}
-                  className="navbar__link navbar__link--page"
-                  onClick={handlePageLinkClick}
-                >
-                  {isGaming ? (
-                    <FaCube aria-hidden="true" />
-                  ) : (
-                    <FaGamepad aria-hidden="true" />
-                  )}
-                  <span>{targetPageLabel}</span>
-                </a>
-              </li>
             </ul>
 
             <div className="navbar__actions">
@@ -231,7 +263,41 @@ export default function Navbar({
               </div>
 
               <ul className="mobile-drawer__nav">
-                {NAV_LINKS.map((link) => (
+                {homeLink && (
+                  <li key={homeLink.href}>
+                    <a
+                      href={homeLink.href}
+                      className="mobile-drawer__link"
+                      onClick={() => handleLinkClick(homeLink.href)}
+                    >
+                      <span>{homeLink.label}</span>
+                      <HiChevronRight aria-hidden="true" />
+                    </a>
+                  </li>
+                )}
+                <li>
+                  <a
+                    href="/"
+                    className={`mobile-drawer__link ${!isGaming ? 'mobile-drawer__link--page' : ''}`}
+                    aria-current={!isGaming ? 'page' : undefined}
+                    onClick={(e) => handlePageLinkClick(e, '/')}
+                  >
+                    <span>Animation</span>
+                    <HiChevronRight aria-hidden="true" />
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/gaming"
+                    className={`mobile-drawer__link ${isGaming ? 'mobile-drawer__link--page' : ''}`}
+                    aria-current={isGaming ? 'page' : undefined}
+                    onClick={(e) => handlePageLinkClick(e, '/gaming')}
+                  >
+                    <span>Gaming</span>
+                    <HiChevronRight aria-hidden="true" />
+                  </a>
+                </li>
+                {otherLinks.map((link) => (
                   <li key={link.href}>
                     <a
                       href={link.href}
@@ -243,16 +309,6 @@ export default function Navbar({
                     </a>
                   </li>
                 ))}
-                <li>
-                  <a
-                    href={targetPageHref}
-                    className="mobile-drawer__link mobile-drawer__link--page"
-                    onClick={handlePageLinkClick}
-                  >
-                    <span>{targetPageLabel}</span>
-                    <HiChevronRight aria-hidden="true" />
-                  </a>
-                </li>
               </ul>
 
               <div className="mobile-drawer__footer">

@@ -11,9 +11,14 @@ export default function Footer({
   activePage = 'animation',
   onNavigatePage,
 }) {
-  const isGaming = activePage === 'gaming';
-  const targetPageHref = isGaming ? '/' : '/gaming';
-  const targetPageLabel = isGaming ? '3D Animation Page' : 'Gaming Page';
+  const [homeLink, ...otherLinks] = NAV_LINKS;
+
+  const handlePageNav = (e, path) => {
+    if (onNavigatePage) {
+      e.preventDefault();
+      onNavigatePage(path);
+    }
+  };
 
   return (
     <footer className="footer-wrap">
@@ -37,24 +42,26 @@ export default function Footer({
             <div>
               <h3 className="footer__heading">Quick Links</h3>
               <ul className="footer__links">
-                {NAV_LINKS.map((link) => (
+                {homeLink && (
+                  <li key={homeLink.href}>
+                    <a href={homeLink.href}>{homeLink.label}</a>
+                  </li>
+                )}
+                <li>
+                  <a href="/" onClick={(e) => handlePageNav(e, '/')}>
+                    Animation
+                  </a>
+                </li>
+                <li>
+                  <a href="/gaming" onClick={(e) => handlePageNav(e, '/gaming')}>
+                    Gaming
+                  </a>
+                </li>
+                {otherLinks.map((link) => (
                   <li key={link.href}>
                     <a href={link.href}>{link.label}</a>
                   </li>
                 ))}
-                <li>
-                  <a
-                    href={targetPageHref}
-                    onClick={(e) => {
-                      if (onNavigatePage) {
-                        e.preventDefault();
-                        onNavigatePage(targetPageHref);
-                      }
-                    }}
-                  >
-                    {targetPageLabel}
-                  </a>
-                </li>
               </ul>
             </div>
 

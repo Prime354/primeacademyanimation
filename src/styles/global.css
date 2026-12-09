@@ -607,6 +607,7 @@ textarea {
 @media (min-width: 1024px) {
   .navbar__links {
     display: flex;
+    gap: 2px;
   }
 }
 
@@ -614,13 +615,24 @@ textarea {
   position: relative;
   display: inline-flex;
   align-items: center;
-  padding: 8px 11px;
-  font-size: 0.86rem;
+  padding: 7px 7px;
+  font-size: 0.78rem;
   font-weight: 600;
   color: rgba(255, 255, 255, 0.88);
   border-radius: 10px;
-  transition: color 0.2s ease;
+  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
   white-space: nowrap;
+}
+
+@media (min-width: 1200px) {
+  .navbar__links {
+    gap: 4px;
+  }
+
+  .navbar__link {
+    padding: 8px 9px;
+    font-size: 0.84rem;
+  }
 }
 
 .navbar__link:hover,
@@ -629,19 +641,24 @@ textarea {
 }
 
 .navbar__link--page {
-  gap: 6px;
-  margin-left: 4px;
-  padding: 7px 12px;
+  gap: 5px;
+  padding: 6px 10px;
   border-radius: 999px;
-  background: rgba(255, 200, 61, 0.14);
-  border: 1px solid rgba(255, 200, 61, 0.36);
-  color: var(--prime-yellow-light);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.92);
 }
 
 .navbar__link--page:hover {
-  background: rgba(255, 200, 61, 0.24);
+  background: rgba(255, 200, 61, 0.16);
+  border-color: rgba(255, 200, 61, 0.48);
+  color: var(--prime-yellow-light);
+}
+
+.navbar__link--page-active {
+  background: rgba(255, 200, 61, 0.18);
   border-color: var(--prime-yellow-light);
-  color: #ffffff;
+  color: var(--prime-yellow-light);
 }
 
 .navbar__underline {
