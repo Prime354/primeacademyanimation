@@ -360,7 +360,7 @@ export const GAMING_CAREER_PATHS = [
   },
   {
     id: 'gcar-lighting-lookdev',
-    title: 'Game Lighting & LookDev Artist',
+    title: 'Game Lighting Artist',
     iconKey: 'light',
     scope: 'Real-Time Rendering • PBR • Mood',
     description:
