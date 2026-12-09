@@ -10,13 +10,11 @@ import motivationLoopAudio from '../assets/audio/prime-motivation-loop.mp3';
 import { BUSINESS_INFO } from '../data/content';
 import Button from './Button';
 
-const MUSIC_STORAGE_KEY = 'prime_music_muted';
-
 /**
  * Sticky "Enquire Now" + WhatsApp + Motivational Loop Music Experience:
- * - Mounted directly at root viewport level so it stays fixed while scrolling on both Animation & Gaming pages.
- * - Music is ALWAYS ON by default (attempts immediate playback and unlocks seamlessly on the user's first tap,
- *   click, scroll gesture, or keypress) and keeps looping continuously until explicitly stopped by the user.
+ * - Mounted directly at root viewport level so it stays fixed while scrolling across Animation, Gaming & VFX pages.
+ * - Music is ALWAYS ON by default whenever the website opens (64s seamless loop, attempts immediate playback
+ *   and unlocks on first click/tap/keypress/wheel) and loops continuously until explicitly stopped by the user.
  *
  * Audio track: "Inspiring Teaser" by Rafael Krux (CC BY 4.0) — seamless 64s upbeat motivational loop.
  */
@@ -25,13 +23,7 @@ export default function StickyEnquire({
   whatsappUrl = BUSINESS_INFO.whatsappUrl,
 }) {
   const audioRef = useRef(null);
-  const [userMuted, setUserMuted] = useState(() => {
-    try {
-      return window.localStorage.getItem(MUSIC_STORAGE_KEY) === 'true';
-    } catch (_) {
-      return false;
-    }
-  });
+  const [userMuted, setUserMuted] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
 
   useEffect(() => {
@@ -39,7 +31,9 @@ export default function StickyEnquire({
     if (!audio) return undefined;
 
     audio.volume = 0.3;
+    audio.muted = false;
     audio.loop = true;
+    audio.autoplay = true;
 
     const tryStartAudio = () => {
       if (userMuted || !audio.paused) return;
@@ -49,6 +43,12 @@ export default function StickyEnquire({
           // Browsers require first user gesture before unmuted audio if no prior media engagement exists
         });
       }
+    };
+
+    const handleEnded = () => {
+      if (userMuted) return;
+      audio.currentTime = 0;
+      tryStartAudio();
     };
 
     const handleVisibility = () => {
@@ -62,9 +62,10 @@ export default function StickyEnquire({
 
     audio.addEventListener('play', handlePlay);
     audio.addEventListener('pause', handlePause);
+    audio.addEventListener('ended', handleEnded);
     audio.addEventListener('canplay', tryStartAudio);
 
-    const gestureEvents = ['pointerdown', 'touchstart', 'touchend', 'click', 'keydown', 'wheel'];
+    const gestureEvents = ['pointerdown', 'mousedown', 'touchstart', 'touchend', 'click', 'keydown', 'wheel'];
 
     if (userMuted) {
       audio.pause();
@@ -79,6 +80,7 @@ export default function StickyEnquire({
     return () => {
       audio.removeEventListener('play', handlePlay);
       audio.removeEventListener('pause', handlePause);
+      audio.removeEventListener('ended', handleEnded);
       audio.removeEventListener('canplay', tryStartAudio);
       gestureEvents.forEach((evt) => window.removeEventListener(evt, tryStartAudio));
       document.removeEventListener('visibilitychange', handleVisibility);
@@ -93,21 +95,11 @@ export default function StickyEnquire({
     if (!audio.paused) {
       audio.pause();
       setUserMuted(true);
-      try {
-        window.localStorage.setItem(MUSIC_STORAGE_KEY, 'true');
-      } catch (_) {
-        // Ignore storage restriction
-      }
       return;
     }
 
     // Otherwise turn/keep sound ON and start playing immediately
     setUserMuted(false);
-    try {
-      window.localStorage.setItem(MUSIC_STORAGE_KEY, 'false');
-    } catch (_) {
-      // Ignore storage restriction
-    }
     const playPromise = audio.play();
     if (playPromise && typeof playPromise.catch === 'function') {
       playPromise.catch(() => {});
