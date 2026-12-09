@@ -52,6 +52,7 @@ export default function Hero({
   courseOptions = FORM_COURSE_OPTIONS,
   whatsappUrl = BUSINESS_INFO.whatsappUrl,
   leadSource = 'Hero Enquiry Form',
+  sheetName = 'Animation',
   selectPlaceholder = 'Choose an Animation Program',
   visualPills = DEFAULT_VISUAL_PILLS,
 }) {
@@ -128,6 +129,7 @@ export default function Hero({
       phone: formData.phone.trim(),
       course: formData.course,
       source: leadSource,
+      sheetName,
       submittedAt: new Date().toISOString(),
     });
 

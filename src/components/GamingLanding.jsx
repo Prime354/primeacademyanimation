@@ -48,6 +48,7 @@ export default function GamingLanding({
           courseOptions={GAMING_FORM_COURSE_OPTIONS}
           whatsappUrl={GAMING_WHATSAPP_URL}
           leadSource={GAMING_HERO_DATA.leadSource}
+          sheetName="Gaming"
           selectPlaceholder={GAMING_HERO_DATA.selectPlaceholder}
           visualPills={GAMING_HERO_DATA.visualPills}
         />
