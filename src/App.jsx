@@ -3,10 +3,13 @@ import { useReducedMotion } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Stats from './components/Stats';
+import StickyEnquire from './components/StickyEnquire';
 import WhatYouLearn, {
   AnimationPrograms,
   ToolsCovered,
 } from './components/WhatYouLearn';
+import { BUSINESS_INFO } from './data/content';
+import { GAMING_WHATSAPP_URL } from './data/gamingContent';
 
 const loadWhyChoose = () => import('./components/WhyChoose');
 const loadPortfolio = () => import('./components/Portfolio');
@@ -14,7 +17,6 @@ const loadAchievements = () => import('./components/Achievements');
 const loadCareerOpportunities = () => import('./components/CareerOpportunities');
 const loadContact = () => import('./components/Contact');
 const loadFooter = () => import('./components/Footer');
-const loadStickyEnquire = () => import('./components/StickyEnquire');
 const loadGamingLanding = () => import('./components/GamingLanding');
 
 const WhyChoose = lazy(loadWhyChoose);
@@ -24,7 +26,6 @@ const CareerOpportunities = lazy(loadCareerOpportunities);
 const JourneyCTA = lazy(() => loadWhyChoose().then((m) => ({ default: m.JourneyCTA })));
 const Contact = lazy(loadContact);
 const Footer = lazy(loadFooter);
-const StickyEnquire = lazy(loadStickyEnquire);
 const GamingLanding = lazy(loadGamingLanding);
 
 let prefetchedAll = false;
@@ -37,7 +38,6 @@ function warmRouteChunks() {
   loadCareerOpportunities();
   loadContact();
   loadFooter();
-  loadStickyEnquire();
   loadGamingLanding();
 }
 
@@ -198,12 +198,17 @@ export default function App() {
           <Suspense fallback={null}>
             {/* Dark Glass Footer */}
             <Footer activePage="animation" onNavigatePage={navigateToPage} />
-
-            {/* Sticky Enquire Now + WhatsApp (Desktop Dock + Mobile Sticky Bottom Bar) */}
-            <StickyEnquire onEnquireClick={() => scrollToEnquiry()} />
           </Suspense>
         </div>
       )}
+
+      {/* Viewport-Fixed Enquire Now + WhatsApp + Motivational Loop Music (Shared Across Animation & Gaming) */}
+      <StickyEnquire
+        onEnquireClick={() => scrollToEnquiry()}
+        whatsappUrl={
+          activePage === 'gaming' ? GAMING_WHATSAPP_URL : BUSINESS_INFO.whatsappUrl
+        }
+      />
     </div>
   );
 }

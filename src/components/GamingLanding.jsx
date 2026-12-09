@@ -18,7 +18,6 @@ import Footer from './Footer';
 import Hero from './Hero';
 import Portfolio from './Portfolio';
 import Stats from './Stats';
-import StickyEnquire from './StickyEnquire';
 import gameCourseTracksDesktopImg from '../assets/visuals/game-course-tracks-desktop.webp';
 import gameCourseTracksMobileImg from '../assets/visuals/game-course-tracks-mobile.webp';
 import WhatYouLearn, { AnimationPrograms, ToolsCovered } from './WhatYouLearn';
@@ -119,12 +118,6 @@ export default function GamingLanding({
 
       {/* Dark Glass Footer */}
       <Footer activePage="gaming" onNavigatePage={onNavigatePage} />
-
-      {/* Sticky Enquire Now + WhatsApp */}
-      <StickyEnquire
-        onEnquireClick={() => onEnquireClick()}
-        whatsappUrl={GAMING_WHATSAPP_URL}
-      />
     </>
   );
 }
