@@ -15,13 +15,15 @@ import mechanicalRiggingImg from '../assets/visuals/mechanical-rigging.webp';
 import heroMechImg from '../assets/visuals/hero-mech.webp';
 import vfxSimulationsImg from '../assets/visuals/vfx-simulations.webp';
 import liveActionIntegrationImg from '../assets/visuals/live-action-integration.webp';
-import modSculptingImg from '../assets/visuals/mod-sculpting.webp';
-import modCharacterRigImg from '../assets/visuals/mod-character-rig.webp';
-import studioClassroomImg from '../assets/visuals/studio-classroom.webp';
 import gameModPrinciplesImg from '../assets/visuals/game-mod-principles.webp';
+import gameModConceptImg from '../assets/visuals/game-mod-concept.webp';
+import gameModAssetsImg from '../assets/visuals/game-mod-assets.webp';
 import gameModEnvironmentImg from '../assets/visuals/game-mod-environment.webp';
+import gameModMechanicsImg from '../assets/visuals/game-mod-mechanics.webp';
 import gameModAudioImg from '../assets/visuals/game-mod-audio.webp';
+import gameModQaImg from '../assets/visuals/game-mod-qa.webp';
 import gameModUiImg from '../assets/visuals/game-mod-ui.webp';
+import gameModRiggingImg from '../assets/visuals/game-mod-rigging.webp';
 import toolUnrealIcon from '../assets/tools/unreal.svg';
 import toolUnityIcon from '../assets/tools/unity.svg';
 import toolMayaIcon from '../assets/tools/maya.svg';
@@ -112,7 +114,7 @@ export const GAMING_LEARN_MODULES = [
     title: 'Character Concept Design & Development',
     iconKey: 'sculpt',
     tag: 'Heroes & Creatures',
-    image: modSculptingImg,
+    image: gameModConceptImg,
     description:
       'Design memorable game heroes, silhouettes, armor callouts, and high-detail ZBrush character & creature sculpts.',
   },
@@ -121,7 +123,7 @@ export const GAMING_LEARN_MODULES = [
     title: '3D Game Asset Modeling & Creation',
     iconKey: 'cube',
     tag: 'Props, Weapons & Vehicles',
-    image: modelingSpacecraftImg,
+    image: gameModAssetsImg,
     description:
       'Create clean low-poly/high-poly props, weapons, and vehicles with baked normal maps and PBR game textures.',
   },
@@ -139,7 +141,7 @@ export const GAMING_LEARN_MODULES = [
     title: 'Player Movement & Gameplay Mechanics',
     iconKey: 'gamepad',
     tag: 'Controls & Physics',
-    image: heroMechImg,
+    image: gameModMechanicsImg,
     description:
       'Implement responsive player controllers, camera rigs, collision systems, combat interactions, and core game rules.',
   },
@@ -157,7 +159,7 @@ export const GAMING_LEARN_MODULES = [
     title: 'Gameplay Testing & Quality Assurance',
     iconKey: 'bug',
     tag: 'Playtesting & QA',
-    image: studioClassroomImg,
+    image: gameModQaImg,
     description:
       'Run structured playtests, profile framerate performance, debug edge cases, and polish builds for release readiness.',
   },
@@ -175,7 +177,7 @@ export const GAMING_LEARN_MODULES = [
     title: 'Character Rigging & Animation',
     iconKey: 'rig',
     tag: 'Skeletons & Motion',
-    image: modCharacterRigImg,
+    image: gameModRiggingImg,
     description:
       'Build game-ready skeletal rigs, skin weights, locomotion cycles, and combat animations tailored for real-time engines.',
   },
