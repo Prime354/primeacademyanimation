@@ -195,27 +195,38 @@ export default function StickyEnquire({
         ensureIosGainGraph(audio);
       }
 
-      if (!audio.paused) {
+      // If already audibly playing, just ensure volume reaches target smoothly
+      if (!audio.paused && !audio.muted) {
         if (currentLevelRef.current < TARGET_VOLUME * 0.9) {
           fadeToLevel(audio, TARGET_VOLUME, FADE_IN_MS);
         }
         return;
       }
 
+      audio.muted = false;
       setOutputLevel(audio, 0);
       const playPromise = audio.play();
       if (playPromise && typeof playPromise.then === 'function') {
         playPromise
           .then(() => {
-            if (userMutedRef.current) {
+            if (userMutedRef.current || audio.muted) {
               audio.pause();
               return;
             }
             pausedByVisibilityRef.current = false;
-            fadeToLevel(audio, TARGET_VOLUME, FADE_IN_MS);
+            setIsPlaying(true);
+            fadeToLevel(audio, TARGET_VOLUME, fromGesture ? 650 : FADE_IN_MS);
           })
           .catch(() => {
-            // Browser requires a trusted user gesture (click/touchend/keydown) to start unmuted audio
+            // Browser blocked unmuted autoplay before first tap: pre-roll silently muted
+            // so the audio buffer stays warmed for 0ms instant unmute on first tap.
+            if (!fromGesture && !userMutedRef.current && audio.paused) {
+              audio.muted = true;
+              const mutedPromise = audio.play();
+              if (mutedPromise && typeof mutedPromise.catch === 'function') {
+                mutedPromise.catch(() => {});
+              }
+            }
           });
       }
     },
@@ -230,31 +241,9 @@ export default function StickyEnquire({
     audio.muted = false;
     setOutputLevel(audio, 0);
 
-    // Trusted activation events across Desktop, Android Chrome, and iPhone iOS Safari
-    const gestureEvents = ['touchend', 'pointerup', 'click', 'keydown'];
-
-    const handleGestureUnlock = (event) => {
-      if (userMutedRef.current) return;
-      if (
-        event?.target &&
-        typeof event.target.closest === 'function' &&
-        event.target.closest('[data-music-toggle="true"]')
-      ) {
-        return;
-      }
-      startSmoothPlayback(true);
-    };
-
-    const removeGestureListeners = () => {
-      gestureEvents.forEach((evt) =>
-        window.removeEventListener(evt, handleGestureUnlock, { capture: true })
-      );
-    };
-
     const handlePlay = () => {
-      if (!userMutedRef.current) {
+      if (!userMutedRef.current && !audio.muted) {
         setIsPlaying(true);
-        removeGestureListeners();
       }
     };
 
@@ -263,7 +252,7 @@ export default function StickyEnquire({
     };
 
     const handleLoadedData = () => {
-      if (!userMutedRef.current && audio.paused) {
+      if (!userMutedRef.current && (audio.paused || audio.muted)) {
         startSmoothPlayback(false);
       }
     };
@@ -276,7 +265,7 @@ export default function StickyEnquire({
 
     const handleVisibility = () => {
       if (document.visibilityState === 'hidden') {
-        if (!audio.paused && !userMutedRef.current) {
+        if (!audio.paused && !audio.muted && !userMutedRef.current) {
           pausedByVisibilityRef.current = true;
           fadeToLevel(audio, 0, FADE_OUT_MS, () => {
             audio.pause();
@@ -298,9 +287,6 @@ export default function StickyEnquire({
     audio.addEventListener('canplay', handleLoadedData);
     document.addEventListener('visibilitychange', handleVisibility);
 
-    gestureEvents.forEach((evt) =>
-      window.addEventListener(evt, handleGestureUnlock, { capture: true, passive: true })
-    );
     startSmoothPlayback(false);
 
     return () => {
@@ -311,9 +297,36 @@ export default function StickyEnquire({
       audio.removeEventListener('loadeddata', handleLoadedData);
       audio.removeEventListener('canplay', handleLoadedData);
       document.removeEventListener('visibilitychange', handleVisibility);
-      removeGestureListeners();
     };
   }, [cancelFade, fadeToLevel, setOutputLevel, startSmoothPlayback]);
+
+  // Arm trusted gesture unlock listeners whenever audio is unmuted but still awaiting browser activation
+  useEffect(() => {
+    if (userMuted || isPlaying) return undefined;
+
+    const gestureEvents = ['touchend', 'pointerup', 'click', 'keydown'];
+    const handleGestureUnlock = (event) => {
+      if (userMutedRef.current) return;
+      if (
+        event?.target &&
+        typeof event.target.closest === 'function' &&
+        event.target.closest('[data-music-toggle="true"]')
+      ) {
+        return;
+      }
+      startSmoothPlayback(true);
+    };
+
+    gestureEvents.forEach((evt) =>
+      window.addEventListener(evt, handleGestureUnlock, { capture: true, passive: true })
+    );
+
+    return () => {
+      gestureEvents.forEach((evt) =>
+        window.removeEventListener(evt, handleGestureUnlock, { capture: true })
+      );
+    };
+  }, [isPlaying, startSmoothPlayback, userMuted]);
 
   const toggleMusic = () => {
     const audio = audioRef.current;
@@ -324,12 +337,16 @@ export default function StickyEnquire({
       pausedByVisibilityRef.current = false;
       setUserMuted(true);
       setIsPlaying(false);
-      if (!audio.paused) {
+      if (!audio.paused && !audio.muted) {
         fadeToLevel(audio, 0, FADE_OUT_MS, () => {
           if (userMutedRef.current) {
             audio.pause();
+            audio.muted = true;
           }
         });
+      } else {
+        audio.pause();
+        audio.muted = true;
       }
       return;
     }
@@ -343,11 +360,11 @@ export default function StickyEnquire({
   const soundEnabled = !userMuted;
   const musicLabel = soundEnabled
     ? 'Mute background music'
-    : 'Unmute background music';
+    : 'Background music muted — tap to unmute';
 
   const desktopTitle = soundEnabled
-    ? 'Music Always On — Tap to Mute'
-    : 'Music Muted — Tap to Unmute';
+    ? 'Mute background music'
+    : 'Muted — Tap to unmute';
 
   return (
     <>
@@ -370,7 +387,7 @@ export default function StickyEnquire({
           className={`music-fab ${soundEnabled ? 'music-fab--playing' : ''}`}
           onClick={toggleMusic}
           aria-label={musicLabel}
-          aria-pressed={!soundEnabled}
+          aria-pressed={userMuted}
           title={desktopTitle}
         >
           {soundEnabled && isPlaying ? (
@@ -385,7 +402,7 @@ export default function StickyEnquire({
             <FaVolumeMute className="music-fab__icon" aria-hidden="true" />
           )}
           <span className="music-fab__label">
-            {soundEnabled ? 'Sound On' : 'Muted'}
+            {soundEnabled ? 'Mute' : 'Muted'}
           </span>
         </button>
 
@@ -420,7 +437,7 @@ export default function StickyEnquire({
           }`}
           onClick={toggleMusic}
           aria-label={musicLabel}
-          aria-pressed={!soundEnabled}
+          aria-pressed={userMuted}
           title={desktopTitle}
         >
           {soundEnabled && isPlaying ? (
