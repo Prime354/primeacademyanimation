@@ -61,6 +61,8 @@ html {
   scroll-behavior: smooth;
   font-size: 16px;
   background-color: #fea707;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -96,6 +98,12 @@ textarea {
   font-family: inherit;
 }
 
+button,
+a,
+[role='button'] {
+  touch-action: manipulation;
+}
+
 /* Accessible Focus States */
 :focus-visible {
   outline: 3px solid var(--dark-surface);
@@ -124,6 +132,7 @@ textarea {
 .page-shell {
   position: relative;
   min-height: 100vh;
+  min-height: 100dvh;
   overflow-x: clip;
 }
 
@@ -727,7 +736,11 @@ textarea {
   bottom: 0;
   width: min(86vw, 340px);
   z-index: 1300;
-  padding: 22px;
+  padding: max(22px, env(safe-area-inset-top)) max(22px, env(safe-area-inset-right))
+    max(22px, env(safe-area-inset-bottom)) 22px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -2463,6 +2476,15 @@ textarea {
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
+/* Keep form controls >= 16px on mobile so iOS Safari never auto-zooms on focus */
+@media (max-width: 767px) {
+  .form-input,
+  .form-select,
+  .form-textarea {
+    font-size: 1rem;
+  }
+}
+
 .form-input::placeholder,
 .form-textarea::placeholder {
   color: rgba(255, 255, 255, 0.56);
@@ -2856,9 +2878,15 @@ textarea {
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.sticky-enquire-pill:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 16px 32px rgba(255, 74, 28, 0.58);
+@media (hover: hover) and (pointer: fine) {
+  .sticky-enquire-pill:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 32px rgba(255, 74, 28, 0.58);
+  }
+}
+
+.sticky-enquire-pill:active {
+  transform: scale(0.97);
 }
 
 .whatsapp-fab {
@@ -2877,9 +2905,15 @@ textarea {
   transition: transform 0.2s ease, background 0.2s ease;
 }
 
-.whatsapp-fab:hover {
-  background: #1bb854;
-  transform: translateY(-3px);
+@media (hover: hover) and (pointer: fine) {
+  .whatsapp-fab:hover {
+    background: #1bb854;
+    transform: translateY(-3px);
+  }
+}
+
+.whatsapp-fab:active {
+  transform: scale(0.97);
 }
 
 .whatsapp-fab__icon {
@@ -2905,18 +2939,20 @@ textarea {
   transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
 
-.music-fab:hover {
-  transform: translateY(-3px);
-  border-color: rgba(255, 200, 61, 0.7);
+@media (hover: hover) and (pointer: fine) {
+  .music-fab:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255, 200, 61, 0.7);
+  }
+}
+
+.music-fab:active {
+  transform: scale(0.97);
 }
 
 .music-fab--playing {
   border-color: rgba(255, 200, 61, 0.65);
   color: var(--prime-yellow-light);
-}
-
-.music-fab--ready {
-  border-color: rgba(255, 200, 61, 0.35);
 }
 
 .music-fab__icon {
@@ -2963,12 +2999,12 @@ textarea {
   background: rgba(255, 200, 61, 0.14);
 }
 
-/* Mobile Sticky Bottom Bar (< 768px) */
+/* Mobile Sticky Bottom Bar (< 768px) — Android & iPhone Safe-Area Aware */
 .sticky-bar-mobile {
   position: fixed;
-  left: 10px;
-  right: 10px;
-  bottom: 10px;
+  left: max(10px, env(safe-area-inset-left));
+  right: max(10px, env(safe-area-inset-right));
+  bottom: max(10px, env(safe-area-inset-bottom));
   z-index: 1100;
   display: flex;
   align-items: center;
@@ -3006,10 +3042,10 @@ textarea {
   flex: 1;
 }
 
-/* Leave room at bottom of page on mobile so sticky bar never overlaps footer */
+/* Leave room at bottom of page on mobile so sticky bar + iPhone home indicator never overlap footer */
 @media (max-width: 767px) {
   .footer-wrap {
-    padding-bottom: 88px;
+    padding-bottom: calc(92px + env(safe-area-inset-bottom));
   }
 }
 

@@ -10,13 +10,13 @@ import motivationLoopAudio from '../assets/audio/prime-motivation-loop.mp3';
 import { BUSINESS_INFO } from '../data/content';
 import Button from './Button';
 
-// Subtle, studio-grade ambient background volume (~13% linear gain so music stays
+// Subtle, studio-grade ambient background level (~13% linear gain so music stays
 // warm and uplifting without overpowering reading or form interaction).
 const TARGET_VOLUME = 0.13;
-const FADE_IN_MS = 900;
+const FADE_IN_MS = 850;
 const FADE_OUT_MS = 260;
 
-// Preload the audio file at module evaluation so it begins buffering before React mounts.
+// Preload the audio file at module evaluation so it begins buffering immediately.
 if (typeof document !== 'undefined') {
   const existingPreload = document.querySelector('link[data-prime-audio-preload="true"]');
   if (!existingPreload) {
@@ -30,54 +30,74 @@ if (typeof document !== 'undefined') {
   }
 }
 
+// Feature-detect whether HTMLAudioElement.volume is read-only (true on iPhone/iPad iOS Safari).
+let cachedVolumeReadOnly = null;
+function isAudioVolumeReadOnly() {
+  if (cachedVolumeReadOnly !== null) return cachedVolumeReadOnly;
+  if (typeof document === 'undefined') return false;
+  try {
+    const probe = document.createElement('audio');
+    probe.volume = 0.5;
+    cachedVolumeReadOnly = probe.volume === 1;
+  } catch (_) {
+    cachedVolumeReadOnly = false;
+  }
+  return cachedVolumeReadOnly;
+}
+
 // Track Web Audio graph per <audio> element so createMediaElementSource is never called twice.
 const audioGraphMap = new WeakMap();
 
-function attachGainNode(audio, graph) {
-  if (!graph || graph.ctx.state !== 'running' || graph.source) return;
-  try {
-    const source = graph.ctx.createMediaElementSource(audio);
-    const gainNode = graph.ctx.createGain();
-    gainNode.gain.setValueAtTime(audio.volume ?? 0, graph.ctx.currentTime);
-    source.connect(gainNode);
-    gainNode.connect(graph.ctx.destination);
-    audio.volume = 1;
-    graph.source = source;
-    graph.gainNode = gainNode;
-  } catch (_) {
-    // Fallback to native HTMLAudioElement.volume if Web Audio routing is unavailable
-  }
-}
+/**
+ * On iOS/iPadOS Safari (where audio.volume is read-only 1.0), create and resume
+ * AudioContext + GainNode synchronously inside a trusted user gesture BEFORE audio.play()
+ * so volume stays at a gentle 13% instead of blasting at 100%.
+ */
+function ensureIosGainGraph(audio) {
+  if (typeof window === 'undefined' || !isAudioVolumeReadOnly()) return null;
 
-function getOrUnlockAudioGraph(audio) {
-  if (typeof window === 'undefined') return null;
   const AudioCtx = window.AudioContext || window.webkitAudioContext;
   if (!AudioCtx) return null;
 
+  // Politely mix background music with system/ambient audio on iOS 17+
+  try {
+    if (window.navigator?.audioSession && window.navigator.audioSession.type !== 'ambient') {
+      window.navigator.audioSession.type = 'ambient';
+    }
+  } catch (_) {
+    // Ignore unsupported audioSession
+  }
+
   let graph = audioGraphMap.get(audio);
   if (!graph) {
-    const ctx = new AudioCtx();
-    graph = { ctx, source: null, gainNode: null };
-    audioGraphMap.set(audio, graph);
+    try {
+      const ctx = new AudioCtx();
+      const source = ctx.createMediaElementSource(audio);
+      const gainNode = ctx.createGain();
+      gainNode.gain.setValueAtTime(0.0001, ctx.currentTime);
+      source.connect(gainNode);
+      gainNode.connect(ctx.destination);
+      audio.volume = 1;
+      graph = { ctx, source, gainNode };
+      audioGraphMap.set(audio, graph);
+    } catch (_) {
+      return null;
+    }
   }
 
   if (graph.ctx.state === 'suspended') {
-    graph.ctx
-      .resume()
-      .then(() => attachGainNode(audio, graph))
-      .catch(() => {});
-  } else {
-    attachGainNode(audio, graph);
+    graph.ctx.resume().catch(() => {});
   }
 
-  return graph.gainNode ? graph : null;
+  return graph;
 }
 
 /**
  * Sticky "Enquire Now" + WhatsApp + Motivational Loop Music Experience:
- * - Mounted directly at root viewport level so it stays fixed while scrolling across Animation, Gaming & VFX pages.
- * - Preloads audio immediately, attempts instant playback with a smooth 900ms fade-in to a subtle 13% ambient level,
- *   and seamlessly unlocks via Web Audio GainNode + capture-phase gesture listeners when browsers block initial autoplay.
+ * - Mounted directly at root viewport level so it stays fixed across Animation, Gaming & VFX pages.
+ * - Music is ALWAYS ON by default when opening the site, providing a single Mute/Unmute toggle.
+ * - Optimized across Desktop, Android Chrome, and iPhone iOS Safari (preloaded audio, smooth 850ms fade-in
+ *   to 13% ambient level, iOS Web Audio GainNode volume control, and trusted touchend/click gesture unlock).
  *
  * Audio track: "Inspiring Teaser" by Rafael Krux (CC BY 4.0) — seamless 64s upbeat motivational loop.
  */
@@ -110,11 +130,13 @@ export default function StickyEnquire({
     const clamped = Math.max(0, Math.min(1, level));
     currentLevelRef.current = clamped;
     const graph = audioGraphMap.get(audio);
-    if (graph?.gainNode && graph.ctx.state === 'running') {
+    if (graph?.gainNode) {
       graph.gainNode.gain.setValueAtTime(clamped, graph.ctx.currentTime);
       return;
     }
-    audio.volume = clamped;
+    if (!isAudioVolumeReadOnly()) {
+      audio.volume = clamped;
+    }
   }, []);
 
   const fadeToLevel = useCallback(
@@ -122,7 +144,7 @@ export default function StickyEnquire({
       cancelFade();
 
       const graph = audioGraphMap.get(audio);
-      if (graph?.gainNode && graph.ctx.state === 'running') {
+      if (graph?.gainNode) {
         const now = graph.ctx.currentTime;
         const startGain = Math.max(0.0001, currentLevelRef.current);
         graph.gainNode.gain.cancelScheduledValues(now);
@@ -147,7 +169,6 @@ export default function StickyEnquire({
       const step = (now) => {
         const elapsed = now - startTime;
         const progress = Math.min(1, elapsed / durationMs);
-        // Smooth cubic ease-out for natural audio fade
         const eased = 1 - Math.pow(1 - progress, 3);
         const nextLevel = startLevel + (targetLevel - startLevel) * eased;
         setOutputLevel(audio, nextLevel);
@@ -171,7 +192,7 @@ export default function StickyEnquire({
       if (!audio || userMutedRef.current) return;
 
       if (fromGesture) {
-        getOrUnlockAudioGraph(audio);
+        ensureIosGainGraph(audio);
       }
 
       if (!audio.paused) {
@@ -181,7 +202,6 @@ export default function StickyEnquire({
         return;
       }
 
-      // Always start at zero volume so playback fades in smoothly without popping
       setOutputLevel(audio, 0);
       const playPromise = audio.play();
       if (playPromise && typeof playPromise.then === 'function') {
@@ -191,14 +211,11 @@ export default function StickyEnquire({
               audio.pause();
               return;
             }
-            if (fromGesture) {
-              getOrUnlockAudioGraph(audio);
-            }
             pausedByVisibilityRef.current = false;
             fadeToLevel(audio, TARGET_VOLUME, FADE_IN_MS);
           })
           .catch(() => {
-            // Browser requires a user gesture before starting unmuted audio
+            // Browser requires a trusted user gesture (click/touchend/keydown) to start unmuted audio
           });
       }
     },
@@ -213,20 +230,50 @@ export default function StickyEnquire({
     audio.muted = false;
     setOutputLevel(audio, 0);
 
-    const handlePlay = () => {
-      if (!userMutedRef.current) setIsPlaying(true);
+    // Trusted activation events across Desktop, Android Chrome, and iPhone iOS Safari
+    const gestureEvents = ['touchend', 'pointerup', 'click', 'keydown'];
+
+    const handleGestureUnlock = (event) => {
+      if (userMutedRef.current) return;
+      if (
+        event?.target &&
+        typeof event.target.closest === 'function' &&
+        event.target.closest('[data-music-toggle="true"]')
+      ) {
+        return;
+      }
+      startSmoothPlayback(true);
     };
-    const handlePause = () => setIsPlaying(false);
-    const handleLoadedData = () => {
+
+    const removeGestureListeners = () => {
+      gestureEvents.forEach((evt) =>
+        window.removeEventListener(evt, handleGestureUnlock, { capture: true })
+      );
+    };
+
+    const handlePlay = () => {
       if (!userMutedRef.current) {
+        setIsPlaying(true);
+        removeGestureListeners();
+      }
+    };
+
+    const handlePause = () => {
+      setIsPlaying(false);
+    };
+
+    const handleLoadedData = () => {
+      if (!userMutedRef.current && audio.paused) {
         startSmoothPlayback(false);
       }
     };
+
     const handleEnded = () => {
       if (userMutedRef.current) return;
       audio.currentTime = 0;
       startSmoothPlayback(false);
     };
+
     const handleVisibility = () => {
       if (document.visibilityState === 'hidden') {
         if (!audio.paused && !userMutedRef.current) {
@@ -244,20 +291,6 @@ export default function StickyEnquire({
       }
     };
 
-    const gestureEvents = ['pointerdown', 'touchstart', 'mousedown', 'keydown', 'click'];
-    const handleFirstGesture = (event) => {
-      if (userMutedRef.current) return;
-      // Let direct clicks on the music button go straight to toggleMusic without double-firing
-      if (
-        event?.target &&
-        typeof event.target.closest === 'function' &&
-        event.target.closest('[data-music-toggle="true"]')
-      ) {
-        return;
-      }
-      startSmoothPlayback(true);
-    };
-
     audio.addEventListener('play', handlePlay);
     audio.addEventListener('pause', handlePause);
     audio.addEventListener('ended', handleEnded);
@@ -265,10 +298,10 @@ export default function StickyEnquire({
     audio.addEventListener('canplay', handleLoadedData);
     document.addEventListener('visibilitychange', handleVisibility);
 
-    startSmoothPlayback(false);
     gestureEvents.forEach((evt) =>
-      window.addEventListener(evt, handleFirstGesture, { capture: true, passive: true })
+      window.addEventListener(evt, handleGestureUnlock, { capture: true, passive: true })
     );
+    startSmoothPlayback(false);
 
     return () => {
       cancelFade();
@@ -278,9 +311,7 @@ export default function StickyEnquire({
       audio.removeEventListener('loadeddata', handleLoadedData);
       audio.removeEventListener('canplay', handleLoadedData);
       document.removeEventListener('visibilitychange', handleVisibility);
-      gestureEvents.forEach((evt) =>
-        window.removeEventListener(evt, handleFirstGesture, { capture: true })
-      );
+      removeGestureListeners();
     };
   }, [cancelFade, fadeToLevel, setOutputLevel, startSmoothPlayback]);
 
@@ -288,16 +319,18 @@ export default function StickyEnquire({
     const audio = audioRef.current;
     if (!audio) return;
 
-    if (!audio.paused && !userMutedRef.current) {
+    if (!userMutedRef.current) {
       userMutedRef.current = true;
       pausedByVisibilityRef.current = false;
       setUserMuted(true);
       setIsPlaying(false);
-      fadeToLevel(audio, 0, FADE_OUT_MS, () => {
-        if (userMutedRef.current) {
-          audio.pause();
-        }
-      });
+      if (!audio.paused) {
+        fadeToLevel(audio, 0, FADE_OUT_MS, () => {
+          if (userMutedRef.current) {
+            audio.pause();
+          }
+        });
+      }
       return;
     }
 
@@ -308,30 +341,23 @@ export default function StickyEnquire({
   };
 
   const soundEnabled = !userMuted;
-  const musicLabel = isPlaying
+  const musicLabel = soundEnabled
     ? 'Mute background music'
-    : soundEnabled
-      ? 'Play subtle background music'
-      : 'Turn on background music';
+    : 'Unmute background music';
 
-  const desktopTitle = isPlaying
-    ? 'Background Music On (Subtle Ambient Level) — Click to Mute'
-    : soundEnabled
-      ? 'Click anywhere or tap here to start subtle background music'
-      : 'Music Muted — Click to Play';
-
-  const desktopText = isPlaying
-    ? 'Sound On'
-    : soundEnabled
-      ? 'Play Music'
-      : 'Sound Off';
+  const desktopTitle = soundEnabled
+    ? 'Music Always On — Tap to Mute'
+    : 'Music Muted — Tap to Unmute';
 
   return (
     <>
       <audio
         ref={audioRef}
         src={motivationLoopAudio}
+        autoPlay
         loop
+        playsInline
+        x-webkit-airplay="deny"
         preload="auto"
         aria-label="Motivational background music loop — Inspiring Teaser by Rafael Krux (CC BY 4.0)"
       />
@@ -341,15 +367,13 @@ export default function StickyEnquire({
         <button
           type="button"
           data-music-toggle="true"
-          className={`music-fab ${
-            isPlaying ? 'music-fab--playing' : soundEnabled ? 'music-fab--ready' : ''
-          }`}
+          className={`music-fab ${soundEnabled ? 'music-fab--playing' : ''}`}
           onClick={toggleMusic}
           aria-label={musicLabel}
-          aria-pressed={isPlaying}
+          aria-pressed={!soundEnabled}
           title={desktopTitle}
         >
-          {isPlaying ? (
+          {soundEnabled && isPlaying ? (
             <span className="music-eq" aria-hidden="true">
               <span />
               <span />
@@ -360,7 +384,9 @@ export default function StickyEnquire({
           ) : (
             <FaVolumeMute className="music-fab__icon" aria-hidden="true" />
           )}
-          <span className="music-fab__label">{desktopText}</span>
+          <span className="music-fab__label">
+            {soundEnabled ? 'Sound On' : 'Muted'}
+          </span>
         </button>
 
         <button
@@ -384,19 +410,20 @@ export default function StickyEnquire({
         </a>
       </div>
 
-      {/* Mobile Fixed Bottom Bar (360px+ friendly) */}
+      {/* Mobile Fixed Bottom Bar (Android & iPhone Safe-Area Friendly) */}
       <div className="sticky-bar-mobile glass-dark" aria-label="Mobile quick actions">
         <button
           type="button"
           data-music-toggle="true"
           className={`sticky-bar-mobile__icon-btn sticky-bar-mobile__icon-btn--music ${
-            isPlaying ? 'is-playing' : ''
+            soundEnabled ? 'is-playing' : ''
           }`}
           onClick={toggleMusic}
           aria-label={musicLabel}
-          aria-pressed={isPlaying}
+          aria-pressed={!soundEnabled}
+          title={desktopTitle}
         >
-          {isPlaying ? (
+          {soundEnabled && isPlaying ? (
             <span className="music-eq" aria-hidden="true">
               <span />
               <span />
