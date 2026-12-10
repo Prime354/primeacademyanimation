@@ -9,11 +9,11 @@ import motivationLoopAudio from '../assets/audio/prime-motivation-loop.mp3';
 import { BUSINESS_INFO } from '../data/content';
 import Button from './Button';
 
-// Subtle, studio-grade ambient background level (~13% linear gain so music stays
-// warm and uplifting without overpowering reading or form interaction).
-const TARGET_VOLUME = 0.13;
-const FADE_IN_MS = 850;
-const FADE_OUT_MS = 260;
+// Pleasant, clearly audible ambient background level (~22% linear gain) so music
+// plays cleanly on mobile and laptop speakers without overpowering content.
+const TARGET_VOLUME = 0.22;
+const FADE_IN_MS = 500;
+const FADE_OUT_MS = 240;
 
 // Preload the audio file at module evaluation so it begins buffering immediately.
 if (typeof document !== 'undefined') {
@@ -109,6 +109,7 @@ export default function StickyEnquire({
   const fadeTimerRef = useRef(null);
   const userMutedRef = useRef(false);
   const pausedByVisibilityRef = useRef(false);
+  const unlockingRef = useRef(false);
   const currentLevelRef = useRef(0);
 
   const [userMuted, setUserMuted] = useState(false);
@@ -194,39 +195,40 @@ export default function StickyEnquire({
         ensureIosGainGraph(audio);
       }
 
-      // If already audibly playing, just ensure volume reaches target smoothly
+      // If already audibly playing (e.g., native <audio autoPlay> started before mount effect),
+      // sync state and ensure volume fades cleanly to TARGET_VOLUME.
       if (!audio.paused && !audio.muted) {
+        setIsPlaying(true);
         if (currentLevelRef.current < TARGET_VOLUME * 0.9) {
           fadeToLevel(audio, TARGET_VOLUME, FADE_IN_MS);
         }
         return;
       }
 
+      if (unlockingRef.current && !fromGesture) return;
+
       audio.muted = false;
       setOutputLevel(audio, 0);
+      unlockingRef.current = true;
       const playPromise = audio.play();
       if (playPromise && typeof playPromise.then === 'function') {
         playPromise
           .then(() => {
-            if (userMutedRef.current || audio.muted) {
+            unlockingRef.current = false;
+            if (userMutedRef.current) {
               audio.pause();
               return;
             }
             pausedByVisibilityRef.current = false;
             setIsPlaying(true);
-            fadeToLevel(audio, TARGET_VOLUME, fromGesture ? 650 : FADE_IN_MS);
+            fadeToLevel(audio, TARGET_VOLUME, FADE_IN_MS);
           })
           .catch(() => {
-            // Browser blocked unmuted autoplay before first tap: pre-roll silently muted
-            // so the audio buffer stays warmed for 0ms instant unmute on first tap.
-            if (!fromGesture && !userMutedRef.current && audio.paused) {
-              audio.muted = true;
-              const mutedPromise = audio.play();
-              if (mutedPromise && typeof mutedPromise.catch === 'function') {
-                mutedPromise.catch(() => {});
-              }
-            }
+            unlockingRef.current = false;
+            // Browser blocked unmuted autoplay until first user tap/click/key
           });
+      } else {
+        unlockingRef.current = false;
       }
     },
     [fadeToLevel, setOutputLevel]
@@ -238,7 +240,6 @@ export default function StickyEnquire({
 
     audio.loop = true;
     audio.muted = false;
-    setOutputLevel(audio, 0);
 
     const handlePlay = () => {
       if (!userMutedRef.current && !audio.muted) {
@@ -251,7 +252,7 @@ export default function StickyEnquire({
     };
 
     const handleLoadedData = () => {
-      if (!userMutedRef.current && (audio.paused || audio.muted)) {
+      if (!userMutedRef.current && audio.paused) {
         startSmoothPlayback(false);
       }
     };
@@ -286,7 +287,13 @@ export default function StickyEnquire({
     audio.addEventListener('canplay', handleLoadedData);
     document.addEventListener('visibilitychange', handleVisibility);
 
-    startSmoothPlayback(false);
+    if (!audio.paused && !audio.muted) {
+      setOutputLevel(audio, 0);
+      setIsPlaying(true);
+      fadeToLevel(audio, TARGET_VOLUME, FADE_IN_MS);
+    } else {
+      startSmoothPlayback(false);
+    }
 
     return () => {
       cancelFade();
@@ -299,11 +306,11 @@ export default function StickyEnquire({
     };
   }, [cancelFade, fadeToLevel, setOutputLevel, startSmoothPlayback]);
 
-  // Arm touch/click/key unlock listeners whenever audio is unmuted and awaiting browser activation
+  // Arm trusted tap/click/key unlock listeners whenever audio is unmuted and awaiting browser activation
   useEffect(() => {
     if (userMuted || isPlaying) return undefined;
 
-    const gestureEvents = ['touchstart', 'touchend', 'pointerup', 'click', 'keydown'];
+    const gestureEvents = ['touchend', 'pointerup', 'click', 'keydown'];
     const handleGestureUnlock = () => {
       if (userMutedRef.current) return;
       startSmoothPlayback(true);
@@ -360,17 +367,12 @@ export default function StickyEnquire({
         {showMuteButton && (
           <button
             type="button"
-            className="music-fab music-fab--playing"
+            className="music-fab music-fab--playing music-fab--icon"
             onClick={stopMusic}
             aria-label="Mute background music"
             title="Mute background music"
           >
-            <span className="music-eq" aria-hidden="true">
-              <span />
-              <span />
-              <span />
-            </span>
-            <span className="music-fab__label">Mute</span>
+            <FaVolumeMute className="music-fab__icon" aria-hidden="true" />
           </button>
         )}
 

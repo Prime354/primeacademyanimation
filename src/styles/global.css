@@ -2955,6 +2955,12 @@ a,
   color: var(--prime-yellow-light);
 }
 
+.music-fab--icon {
+  width: 52px;
+  padding: 0;
+  justify-content: center;
+}
+
 .music-fab__icon {
   font-size: 0.95rem;
   color: var(--prime-yellow-light);
