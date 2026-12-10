@@ -2915,6 +2915,10 @@ textarea {
   color: var(--prime-yellow-light);
 }
 
+.music-fab--ready {
+  border-color: rgba(255, 200, 61, 0.35);
+}
+
 .music-fab__icon {
   font-size: 0.95rem;
   color: var(--prime-yellow-light);
