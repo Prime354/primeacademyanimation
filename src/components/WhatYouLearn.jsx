@@ -231,7 +231,7 @@ export default function WhatYouLearn({
  */
 export function ToolsCovered({
   title = 'Tools & Software Covered',
-  subtitle = 'Get hands-on studio training across 15 industry-standard 2D design, 3D modeling, animation, sculpting, simulation, audio, editing, and rendering tools.',
+  subtitle = 'Get hands-on studio training across 16 industry-standard 2D design, 3D modeling, animation, sculpting, simulation, audio, editing, and rendering tools.',
   tools = SOFTWARE_TOOLS,
 }) {
   return (

@@ -228,7 +228,7 @@ export const LEARN_MODULES = [
   },
 ];
 
-// Tools & Software Covered — exact 15 tools for 3D Animation
+// Tools & Software Covered — exact 16 tools for 3D Animation
 export const SOFTWARE_TOOLS = [
   { name: 'Adobe Photoshop', short: 'PS', icon: toolPhotoshopIcon, role: 'Textures & Concept Art' },
   { name: 'Adobe Illustrator', short: 'AI', icon: toolIllustratorIcon, role: 'Vector Art & Character Design' },
@@ -236,13 +236,8 @@ export const SOFTWARE_TOOLS = [
   { name: 'Adobe After Effects', short: 'AE', icon: toolAfterEffectsIcon, role: 'Motion & Compositing' },
   { name: 'Adobe Audition', short: 'AU', icon: toolAuditionIcon, role: 'Voiceover, Lip-Sync & Audio' },
   { name: 'Adobe Animate CC', short: 'AN', icon: toolAnimateIcon, role: '2D Character Animation' },
-  {
-    name: 'Autodesk Maya / Blender',
-    short: 'MY/BL',
-    icon: toolMayaIcon,
-    icons: [toolMayaIcon, toolBlenderIcon],
-    role: '3D Modeling, Rigging & Animation',
-  },
+  { name: 'Autodesk Maya', short: 'MY', icon: toolMayaIcon, role: '3D Animation & Rigging' },
+  { name: 'Blender', short: 'BL', icon: toolBlenderIcon, role: '3D Modeling & Animation' },
   { name: 'Autodesk Arnold', short: 'AR', icon: toolArnoldIcon, role: 'Production Raytracing' },
   { name: 'Chaos V-Ray', short: 'VR', icon: toolVrayIcon, role: 'Photorealistic Rendering' },
   { name: 'Chaos Corona', short: 'CR', icon: toolCoronaIcon, role: 'Lighting & Rendering' },

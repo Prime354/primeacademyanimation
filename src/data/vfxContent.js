@@ -38,7 +38,7 @@ import toolArnoldIcon from '../assets/tools/arnold.svg';
 import toolPhoenixIcon from '../assets/tools/phoenix.svg';
 import toolRealflowIcon from '../assets/tools/realflow.webp';
 import toolNukeIcon from '../assets/tools/nuke.svg';
-import toolFusionIcon from '../assets/tools/fusion.svg';
+import toolFusionIcon from '../assets/tools/fusion.png';
 import toolMochaProIcon from '../assets/tools/mocha-pro.svg';
 import toolSilhouetteIcon from '../assets/tools/silhouette.svg';
 import toolPftrackIcon from '../assets/tools/pftrack.svg';
