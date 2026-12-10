@@ -70,23 +70,25 @@ export const VFX_HERO_DATA = {
 // VFX Course Tracks (Course | Duration | Course Content)
 export const VFX_COURSES_TABLE = [
   {
-    id: 'motion-graphics',
-    course: 'Motion Graphics',
+    id: 'vfx-basic',
+    course: 'VFX Basic',
     duration: '6–7 Months',
-    content: 'Photoshop, Premiere Pro, Audition, After Effects & DaVinci Resolve',
+    content:
+      'Digital Image Editing, Video Editing, Audio Production, Visual Effects & Compositing, Professional Color Grading',
   },
   {
     id: 'vfx-foundation',
     course: 'VFX Foundation',
-    duration: '14 Months',
-    content: 'Any One Animation Software & Motion Graphics',
+    duration: '14–15 Months',
+    content:
+      '3D Animation Software Specialization, 3D Modelling, Texturing, Lighting, Animation & Motion Graphics',
   },
   {
-    id: 'vfx-advance',
-    course: 'VFX Advance',
+    id: 'vfx-advanced',
+    course: 'VFX Advanced',
     duration: '28–32 Months',
     content:
-      '2 Animation Software + Advance VFX (All Software) & Animated Film Making (Compositing + Advance Compositing)',
+      'Two 3D Animation Software Specializations, Advanced Visual Effects, Live-Action Film Compositing, Animated Film Production & Advanced Compositing Workflows',
   },
 ];
 
@@ -388,7 +390,7 @@ export const VFX_SECTION_COPY = {
   programs: {
     title: 'VFX & Visual Effects Programs',
     subtitle:
-      'Choose your VFX career track based on your timeline — from Motion Graphics and VFX Foundation to complete VFX Advance production & compositing.',
+      'Choose your VFX career track based on your timeline — from VFX Basic and VFX Foundation to VFX Advanced live-action film compositing & production.',
     tableTitle: 'VFX & Post-Production Course Tracks',
     badge: 'Career-Focused VFX Programs',
   },
@@ -421,7 +423,7 @@ export const VFX_SECTION_COPY = {
   },
   contact: {
     intro:
-      'Have questions about Motion Graphics, VFX Foundation, or VFX Advance? Call, email, or submit an enquiry above.',
+      'Have questions about VFX Basic, VFX Foundation, or VFX Advanced? Call, email, or submit an enquiry above.',
   },
 };
 
@@ -486,7 +488,7 @@ export const VFX_GOOGLE_REVIEWS = {
       meta: '3 reviews • Google',
       rating: 5,
       quote:
-        'I enrolled in the VFX Advance course at Prime Academy. From foundational compositing to fluid FX and LookDev lighting, faculty guided every shot in my portfolio.',
+        'I enrolled in the VFX Advanced course at Prime Academy. From foundational compositing to fluid FX and LookDev lighting, faculty guided every shot in my portfolio.',
     },
   ],
 };
