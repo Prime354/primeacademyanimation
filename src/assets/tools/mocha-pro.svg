@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 250">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
   <title>Boris FX Mocha Pro logo</title>
-  <polygon fill="#4c0b00" points="237.43 236.79 107.5 250 82.1 250 13.85 236.79 13.85 13.21 237.43 13.21 237.43 236.79"/>
-  <polygon fill="#db641e" points="250 0 250 250 107.5 250 107.5 224.31 224.31 224.31 224.31 25.68 25.68 25.68 25.68 224.31 52.08 224.31 52.08 56.91 78.03 56.91 125.01 122.54 171.97 56.91 198.56 56.91 197.92 193.21 167.89 193.21 167.89 106.97 125.01 168.18 82.1 106.97 82.1 250 0 250 0 0 250 0"/>
+  <!-- Outer black hexagon frame -->
+  <polygon points="60,5 107.6,32.5 107.6,87.5 60,115 12.4,87.5 12.4,32.5" fill="#141414"/>
+  <!-- Crisp white inner border -->
+  <polygon points="60,10.5 102.9,35.25 102.9,84.75 60,109.5 17.1,84.75 17.1,35.25" fill="#FFFFFF"/>
+  <!-- Deep mocha brown 2/3 cube face -->
+  <polygon points="60,15.5 98.5,37.75 98.5,82.25 60,104.5 21.5,82.25 21.5,37.75" fill="#4E1D0E"/>
+  <!-- Bright orange front-right 1/3 face -->
+  <polygon points="60,60 98.5,37.75 98.5,82.25 60,104.5" fill="#F26522"/>
 </svg>
