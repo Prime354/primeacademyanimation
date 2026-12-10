@@ -1,8 +1,7 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef } from 'react';
 import {
   FaPaperPlane,
   FaPhoneAlt,
-  FaVolumeMute,
   FaWhatsapp,
 } from 'react-icons/fa';
 import motivationLoopAudio from '../assets/audio/prime-motivation-loop.mp3';
@@ -92,11 +91,11 @@ function ensureIosGainGraph(audio) {
 }
 
 /**
- * Sticky "Enquire Now" + WhatsApp + Motivational Loop Music Experience:
+ * Sticky "Enquire Now" + WhatsApp + Always-On Motivational Loop Music:
  * - Mounted directly at root viewport level so it stays fixed across Animation, Gaming & VFX pages.
- * - Music is ALWAYS ON by default when opening the site, providing a single Mute/Unmute toggle.
- * - Optimized across Desktop, Android Chrome, and iPhone iOS Safari (preloaded audio, smooth 850ms fade-in
- *   to 13% ambient level, iOS Web Audio GainNode volume control, and trusted touchend/click gesture unlock).
+ * - Music is ALWAYS ON and loops continuously with no mute or stop controls across Desktop, Android & iPhone.
+ * - Optimized across Desktop, Android Chrome, and iPhone iOS Safari (preloaded audio, smooth 500ms fade-in
+ *   to 22% ambient level, iOS Web Audio GainNode volume control, and trusted tap/click/key gesture unlock).
  *
  * Audio track: "Inspiring Teaser" by Rafael Krux (CC BY 4.0) — seamless 64s upbeat motivational loop.
  */
@@ -107,13 +106,9 @@ export default function StickyEnquire({
   const audioRef = useRef(null);
   const fadeRafRef = useRef(null);
   const fadeTimerRef = useRef(null);
-  const userMutedRef = useRef(false);
   const pausedByVisibilityRef = useRef(false);
   const unlockingRef = useRef(false);
   const currentLevelRef = useRef(0);
-
-  const [userMuted, setUserMuted] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(false);
 
   const cancelFade = useCallback(() => {
     if (fadeRafRef.current) {
@@ -189,16 +184,14 @@ export default function StickyEnquire({
   const startSmoothPlayback = useCallback(
     (fromGesture = false) => {
       const audio = audioRef.current;
-      if (!audio || userMutedRef.current) return;
+      if (!audio) return;
 
       if (fromGesture) {
         ensureIosGainGraph(audio);
       }
 
-      // If already audibly playing (e.g., native <audio autoPlay> started before mount effect),
-      // sync state and ensure volume fades cleanly to TARGET_VOLUME.
+      // If already audibly playing, ensure volume fades cleanly to TARGET_VOLUME.
       if (!audio.paused && !audio.muted) {
-        setIsPlaying(true);
         if (currentLevelRef.current < TARGET_VOLUME * 0.9) {
           fadeToLevel(audio, TARGET_VOLUME, FADE_IN_MS);
         }
@@ -215,12 +208,7 @@ export default function StickyEnquire({
         playPromise
           .then(() => {
             unlockingRef.current = false;
-            if (userMutedRef.current) {
-              audio.pause();
-              return;
-            }
             pausedByVisibilityRef.current = false;
-            setIsPlaying(true);
             fadeToLevel(audio, TARGET_VOLUME, FADE_IN_MS);
           })
           .catch(() => {
@@ -241,31 +229,45 @@ export default function StickyEnquire({
     audio.loop = true;
     audio.muted = false;
 
+    const gestureEvents = ['touchstart', 'touchend', 'pointerup', 'click', 'keydown'];
+    const handleGestureUnlock = () => {
+      startSmoothPlayback(true);
+    };
+
+    const removeGestureListeners = () => {
+      gestureEvents.forEach((evt) =>
+        window.removeEventListener(evt, handleGestureUnlock, { capture: true })
+      );
+    };
+
     const handlePlay = () => {
-      if (!userMutedRef.current && !audio.muted) {
-        setIsPlaying(true);
+      if (!audio.muted) {
+        removeGestureListeners();
       }
     };
 
     const handlePause = () => {
-      setIsPlaying(false);
+      if (!pausedByVisibilityRef.current) {
+        gestureEvents.forEach((evt) =>
+          window.addEventListener(evt, handleGestureUnlock, { capture: true, passive: true })
+        );
+      }
     };
 
     const handleLoadedData = () => {
-      if (!userMutedRef.current && audio.paused) {
+      if (audio.paused) {
         startSmoothPlayback(false);
       }
     };
 
     const handleEnded = () => {
-      if (userMutedRef.current) return;
       audio.currentTime = 0;
       startSmoothPlayback(false);
     };
 
     const handleVisibility = () => {
       if (document.visibilityState === 'hidden') {
-        if (!audio.paused && !audio.muted && !userMutedRef.current) {
+        if (!audio.paused && !audio.muted) {
           pausedByVisibilityRef.current = true;
           fadeToLevel(audio, 0, FADE_OUT_MS, () => {
             audio.pause();
@@ -273,9 +275,9 @@ export default function StickyEnquire({
         }
       } else if (
         document.visibilityState === 'visible' &&
-        !userMutedRef.current &&
-        pausedByVisibilityRef.current
+        (pausedByVisibilityRef.current || audio.paused)
       ) {
+        pausedByVisibilityRef.current = false;
         startSmoothPlayback(false);
       }
     };
@@ -289,9 +291,11 @@ export default function StickyEnquire({
 
     if (!audio.paused && !audio.muted) {
       setOutputLevel(audio, 0);
-      setIsPlaying(true);
       fadeToLevel(audio, TARGET_VOLUME, FADE_IN_MS);
     } else {
+      gestureEvents.forEach((evt) =>
+        window.addEventListener(evt, handleGestureUnlock, { capture: true, passive: true })
+      );
       startSmoothPlayback(false);
     }
 
@@ -303,51 +307,9 @@ export default function StickyEnquire({
       audio.removeEventListener('loadeddata', handleLoadedData);
       audio.removeEventListener('canplay', handleLoadedData);
       document.removeEventListener('visibilitychange', handleVisibility);
+      removeGestureListeners();
     };
   }, [cancelFade, fadeToLevel, setOutputLevel, startSmoothPlayback]);
-
-  // Arm trusted tap/click/key unlock listeners whenever audio is unmuted and awaiting browser activation
-  useEffect(() => {
-    if (userMuted || isPlaying) return undefined;
-
-    const gestureEvents = ['touchend', 'pointerup', 'click', 'keydown'];
-    const handleGestureUnlock = () => {
-      if (userMutedRef.current) return;
-      startSmoothPlayback(true);
-    };
-
-    gestureEvents.forEach((evt) =>
-      window.addEventListener(evt, handleGestureUnlock, { capture: true, passive: true })
-    );
-
-    return () => {
-      gestureEvents.forEach((evt) =>
-        window.removeEventListener(evt, handleGestureUnlock, { capture: true })
-      );
-    };
-  }, [isPlaying, startSmoothPlayback, userMuted]);
-
-  const stopMusic = () => {
-    const audio = audioRef.current;
-    userMutedRef.current = true;
-    pausedByVisibilityRef.current = false;
-    setUserMuted(true);
-    setIsPlaying(false);
-
-    if (!audio) return;
-
-    if (!audio.paused && !audio.muted) {
-      fadeToLevel(audio, 0, FADE_OUT_MS, () => {
-        audio.pause();
-        audio.muted = true;
-      });
-    } else {
-      audio.pause();
-      audio.muted = true;
-    }
-  };
-
-  const showMuteButton = isPlaying && !userMuted;
 
   return (
     <>
@@ -363,19 +325,7 @@ export default function StickyEnquire({
       />
 
       {/* Desktop Fixed Floating Action Dock */}
-      <div className="sticky-dock-desktop" aria-label="Quick enquiry and audio actions">
-        {showMuteButton && (
-          <button
-            type="button"
-            className="music-fab music-fab--playing music-fab--icon"
-            onClick={stopMusic}
-            aria-label="Mute background music"
-            title="Mute background music"
-          >
-            <FaVolumeMute className="music-fab__icon" aria-hidden="true" />
-          </button>
-        )}
-
+      <div className="sticky-dock-desktop" aria-label="Quick enquiry and WhatsApp actions">
         <button
           type="button"
           className="sticky-enquire-pill"
@@ -399,17 +349,6 @@ export default function StickyEnquire({
 
       {/* Mobile Fixed Bottom Bar (Android & iPhone Safe-Area Friendly) */}
       <div className="sticky-bar-mobile glass-dark" aria-label="Mobile quick actions">
-        {showMuteButton && (
-          <button
-            type="button"
-            className="sticky-bar-mobile__icon-btn sticky-bar-mobile__icon-btn--music is-playing"
-            onClick={stopMusic}
-            aria-label="Mute background music"
-            title="Mute background music"
-          >
-            <FaVolumeMute aria-hidden="true" />
-          </button>
-        )}
 
         <a
           href={`tel:${BUSINESS_INFO.phones[0].raw}`}

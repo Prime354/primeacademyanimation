@@ -238,7 +238,7 @@ export const GAMING_PORTFOLIO_ITEMS = [
     id: 'game-proj-ship-asset',
     title: 'Corsair Galleon — Hard-Surface & Rigged Ship Asset',
     category: '3D Game Assets',
-    student: 'Blender & Substance 3D Painter • Hero Vehicle Prop',
+    student: 'Maya & ZBrush • Hero Vehicle Prop',
     image: gamePortShipAssetImg,
     accent: '#F8A300',
     bgStart: '#171717',

@@ -74,21 +74,21 @@ export const VFX_COURSES_TABLE = [
     course: 'VFX Basic',
     duration: '6–7 Months',
     content:
-      'Digital Image Editing, Video Editing, Audio Production, Visual Effects & Compositing, Professional Color Grading',
+      'Digital Image Editing, Video Editing, Audio Production, Visual Effects Creation, Basic Compositing & Color Grading',
   },
   {
     id: 'vfx-foundation',
     course: 'VFX Foundation',
-    duration: '14–15 Months',
+    duration: '14 Months',
     content:
-      '3D Animation Software Specialization, 3D Modelling, Texturing, Lighting, Animation & Motion Graphics',
+      '3D Animation Software Specialization, 3D Modelling, Texturing, Lighting, Animation, Motion Graphics & Visual Effects',
   },
   {
     id: 'vfx-advanced',
     course: 'VFX Advanced',
     duration: '28–32 Months',
     content:
-      'Two 3D Animation Software Specializations, Advanced Visual Effects, Live-Action Film Compositing, Animated Film Production & Advanced Compositing Workflows',
+      'Two 3D Animation Software Specializations, Advanced Visual Effects, Live-Action Film Compositing, Animated Film Production & Advanced Compositing Techniques',
   },
 ];
 
