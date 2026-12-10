@@ -2178,6 +2178,13 @@ a,
   width: 100%;
 }
 
+.software-pill__badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
 .software-pill__badge {
   width: 48px;
   height: 48px;
@@ -2194,6 +2201,13 @@ a,
   flex-shrink: 0;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.software-pill__badge--pair {
+  width: 38px;
+  height: 38px;
+  padding: 5px;
+  border-radius: 10px;
 }
 
 .software-pill__icon {

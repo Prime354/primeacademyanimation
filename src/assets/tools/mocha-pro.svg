@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <title>Boris FX Mocha Pro logo</title>
+  <rect width="40" height="40" rx="7" fill="#16171B"/>
+  <!-- Planar surface perspective frame -->
+  <path d="M9 11.5L31 8.5L29 29.5L11 31.5Z" fill="none" stroke="#0BAEFF" stroke-width="2.2" stroke-linejoin="round"/>
+  <circle cx="9" cy="11.5" r="2" fill="#FCBE64"/>
+  <circle cx="31" cy="8.5" r="2" fill="#FCBE64"/>
+  <circle cx="29" cy="29.5" r="2" fill="#FCBE64"/>
+  <circle cx="11" cy="31.5" r="2" fill="#FCBE64"/>
+  <!-- Bold M emblem -->
+  <path d="M13.5 25.5V15h3.1l3.4 5.4L23.4 15h3.1v10.5h-2.8v-6.1l-3.1 4.8h-1.2l-3.1-4.8v6.1h-2.8z" fill="#FFFFFF"/>
+</svg>

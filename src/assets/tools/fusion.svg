@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <title>Blackmagic Fusion logo</title>
+  <defs>
+    <linearGradient id="fusion-red" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5E3A"/>
+      <stop offset="100%" stop-color="#E11D48"/>
+    </linearGradient>
+    <linearGradient id="fusion-cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
+    </linearGradient>
+    <linearGradient id="fusion-green" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4ADE80"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+  </defs>
+  <rect width="40" height="40" rx="7" fill="#17191E"/>
+  <circle cx="20" cy="14.2" r="7.5" fill="none" stroke="url(#fusion-red)" stroke-width="3.2"/>
+  <circle cx="14.5" cy="23.8" r="7.5" fill="none" stroke="url(#fusion-cyan)" stroke-width="3.2"/>
+  <circle cx="25.5" cy="23.8" r="7.5" fill="none" stroke="url(#fusion-green)" stroke-width="3.2"/>
+  <circle cx="20" cy="20.5" r="2.2" fill="#FFFFFF"/>
+</svg>

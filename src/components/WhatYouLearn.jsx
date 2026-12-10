@@ -227,11 +227,11 @@ export default function WhatYouLearn({
 }
 
 /**
- * Tools & Software Covered — 14 Industry Tools
+ * Tools & Software Covered — Course-Specific Industry Tools Grid
  */
 export function ToolsCovered({
   title = 'Tools & Software Covered',
-  subtitle = 'Get hands-on studio training across 14 industry-standard 3D modeling, animation, sculpting, simulation, compositing, and rendering tools.',
+  subtitle = 'Get hands-on studio training across 15 industry-standard 2D design, 3D modeling, animation, sculpting, simulation, audio, editing, and rendering tools.',
   tools = SOFTWARE_TOOLS,
 }) {
   return (
@@ -247,19 +247,38 @@ export function ToolsCovered({
           <div className="software-grid" aria-label="Software tools taught">
             {tools.map((tool) => (
               <div key={tool.name} className="software-pill glass-light">
-                <span className="software-pill__badge" aria-hidden="true">
-                  {tool.icon ? (
-                    <img
-                      src={tool.icon}
-                      alt=""
-                      className="software-pill__icon"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  ) : (
-                    tool.short
-                  )}
-                </span>
+                {tool.icons?.length ? (
+                  <span className="software-pill__badges" aria-hidden="true">
+                    {tool.icons.map((iconSrc, index) => (
+                      <span
+                        key={`${tool.name}-icon-${index}`}
+                        className="software-pill__badge software-pill__badge--pair"
+                      >
+                        <img
+                          src={iconSrc}
+                          alt=""
+                          className="software-pill__icon"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </span>
+                    ))}
+                  </span>
+                ) : (
+                  <span className="software-pill__badge" aria-hidden="true">
+                    {tool.icon ? (
+                      <img
+                        src={tool.icon}
+                        alt=""
+                        className="software-pill__icon"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    ) : (
+                      tool.short
+                    )}
+                  </span>
+                )}
                 <div>
                   <div className="software-pill__name">{tool.name}</div>
                   <div className="software-pill__role">{tool.role}</div>

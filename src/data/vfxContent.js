@@ -25,18 +25,23 @@ import vfxPortSparksFxImg from '../assets/visuals/vfx-port-sparks-fx.webp';
 import vfxPortWorkshopCompImg from '../assets/visuals/vfx-port-workshop-comp.webp';
 import vfxPortNightMatchmoveImg from '../assets/visuals/vfx-port-night-matchmove.webp';
 import vfxPortOrbitalEarthImg from '../assets/visuals/vfx-port-orbital-earth.webp';
-import toolAfterEffectsIcon from '../assets/tools/after-effects.svg';
+import toolPhotoshopIcon from '../assets/tools/photoshop.svg';
 import toolPremiereIcon from '../assets/tools/premiere.svg';
-import toolMayaIcon from '../assets/tools/maya.svg';
+import toolAfterEffectsIcon from '../assets/tools/after-effects.svg';
+import toolAuditionIcon from '../assets/tools/audition.svg';
 import tool3dsMaxIcon from '../assets/tools/3dsmax.svg';
+import toolVrayIcon from '../assets/tools/vray.svg';
+import toolCoronaIcon from '../assets/tools/corona.svg';
+import toolMayaIcon from '../assets/tools/maya.svg';
 import toolBlenderIcon from '../assets/tools/blender.svg';
+import toolArnoldIcon from '../assets/tools/arnold.svg';
 import toolPhoenixIcon from '../assets/tools/phoenix.svg';
 import toolRealflowIcon from '../assets/tools/realflow.webp';
-import toolVrayIcon from '../assets/tools/vray.svg';
-import toolArnoldIcon from '../assets/tools/arnold.svg';
-import toolPhotoshopIcon from '../assets/tools/photoshop.svg';
-import toolIllustratorIcon from '../assets/tools/illustrator.svg';
-import toolSubstancePainterIcon from '../assets/tools/substance-painter.svg';
+import toolNukeIcon from '../assets/tools/nuke.svg';
+import toolFusionIcon from '../assets/tools/fusion.svg';
+import toolMochaProIcon from '../assets/tools/mocha-pro.svg';
+import toolSilhouetteIcon from '../assets/tools/silhouette.svg';
+import toolPftrackIcon from '../assets/tools/pftrack.svg';
 import { BUSINESS_INFO, WHY_CHOOSE_DATA } from './content';
 
 export const VFX_PAGE_TITLE =
@@ -182,20 +187,25 @@ export const VFX_LEARN_MODULES = [
   },
 ];
 
-// Software Covered — 12 Industry VFX & Post-Production Tools
+// Software Covered — 17 Industry VFX & Post-Production Tools
 export const VFX_SOFTWARE_TOOLS = [
-  { name: 'Adobe After Effects', short: 'AE', icon: toolAfterEffectsIcon, role: 'Compositing & Optical FX' },
+  { name: 'Adobe Photoshop', short: 'PS', icon: toolPhotoshopIcon, role: 'Matte Painting & Clean Plates' },
   { name: 'Adobe Premiere Pro', short: 'PR', icon: toolPremiereIcon, role: 'Film Editing & Reels' },
-  { name: 'Autodesk Maya', short: 'MY', icon: toolMayaIcon, role: 'CG Integration & Tracking' },
+  { name: 'Adobe After Effects', short: 'AE', icon: toolAfterEffectsIcon, role: 'Motion & Compositing' },
+  { name: 'Adobe Audition', short: 'AU', icon: toolAuditionIcon, role: 'Audio Editing & Sound Design' },
   { name: 'Autodesk 3ds Max', short: '3D', icon: tool3dsMaxIcon, role: 'FX Geometry & Destruction' },
+  { name: 'Chaos V-Ray', short: 'VR', icon: toolVrayIcon, role: 'Photoreal Lighting & AOVs' },
+  { name: 'Chaos Corona', short: 'CR', icon: toolCoronaIcon, role: 'Lighting & Rendering' },
+  { name: 'Autodesk Maya', short: 'MY', icon: toolMayaIcon, role: 'CG Integration & Tracking' },
   { name: 'Blender', short: 'BL', icon: toolBlenderIcon, role: '3D Tracking & Cycles VFX' },
+  { name: 'Autodesk Arnold', short: 'AR', icon: toolArnoldIcon, role: 'Raytraced Film Renders' },
   { name: 'Chaos Phoenix FD', short: 'PX', icon: toolPhoenixIcon, role: 'Fire, Smoke & Ocean FX' },
   { name: 'RealFlow', short: 'RF', icon: toolRealflowIcon, role: 'High-Res Fluid Dynamics' },
-  { name: 'Chaos V-Ray', short: 'VR', icon: toolVrayIcon, role: 'Photoreal Lighting & AOVs' },
-  { name: 'Autodesk Arnold', short: 'AR', icon: toolArnoldIcon, role: 'Raytraced Film Renders' },
-  { name: 'Substance 3D Painter', short: 'SP', icon: toolSubstancePainterIcon, role: 'Photoreal Asset Texturing' },
-  { name: 'Adobe Photoshop', short: 'PS', icon: toolPhotoshopIcon, role: 'Matte Painting & Clean Plates' },
-  { name: 'Adobe Illustrator', short: 'AI', icon: toolIllustratorIcon, role: 'HUD Graphics & Track Assets' },
+  { name: 'Foundry Nuke', short: 'NK', icon: toolNukeIcon, role: 'Node-Based Film Compositing' },
+  { name: 'Blackmagic Fusion', short: 'FU', icon: toolFusionIcon, role: 'Node Compositing & VFX' },
+  { name: 'Boris FX Mocha Pro', short: 'MP', icon: toolMochaProIcon, role: 'Planar Tracking & Roto' },
+  { name: 'Boris FX Silhouette', short: 'SI', icon: toolSilhouetteIcon, role: 'Rotoscoping & Paint Prep' },
+  { name: 'PFTrack', short: 'PF', icon: toolPftrackIcon, role: '3D Camera Tracking & Matchmove' },
 ];
 
 // 3. STUDENT PROJECT SHOWCASE — VFX Student Production Studies
@@ -410,7 +420,7 @@ export const VFX_SECTION_COPY = {
   tools: {
     title: 'Tools & Software Covered',
     subtitle:
-      'Get hands-on studio training across 12 industry-standard VFX compositing, 3D tracking, FX fluid simulation, lighting, and finishing tools.',
+      'Get hands-on studio training across 17 industry-standard VFX compositing, planar & 3D camera tracking, FX fluid simulation, lighting, audio, and finishing tools.',
   },
   careers: {
     subtitle:

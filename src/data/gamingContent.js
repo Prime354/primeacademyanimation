@@ -24,18 +24,23 @@ import gameModAudioImg from '../assets/visuals/game-mod-audio.webp';
 import gameModQaImg from '../assets/visuals/game-mod-qa.webp';
 import gameModUiImg from '../assets/visuals/game-mod-ui.webp';
 import gameModRiggingImg from '../assets/visuals/game-mod-rigging.webp';
-import toolUnrealIcon from '../assets/tools/unreal.svg';
-import toolUnityIcon from '../assets/tools/unity.svg';
-import toolMayaIcon from '../assets/tools/maya.svg';
-import tool3dsMaxIcon from '../assets/tools/3dsmax.svg';
-import toolBlenderIcon from '../assets/tools/blender.svg';
-import toolAnimateIcon from '../assets/tools/animate.svg';
-import toolAfterEffectsIcon from '../assets/tools/after-effects.svg';
-import toolPhoenixIcon from '../assets/tools/phoenix.svg';
-import toolZbrushIcon from '../assets/tools/zbrush.webp';
-import toolSubstancePainterIcon from '../assets/tools/substance-painter.svg';
 import toolPhotoshopIcon from '../assets/tools/photoshop.svg';
 import toolIllustratorIcon from '../assets/tools/illustrator.svg';
+import toolPremiereIcon from '../assets/tools/premiere.svg';
+import toolAfterEffectsIcon from '../assets/tools/after-effects.svg';
+import toolAuditionIcon from '../assets/tools/audition.svg';
+import tool3dsMaxIcon from '../assets/tools/3dsmax.svg';
+import toolVrayIcon from '../assets/tools/vray.svg';
+import toolCoronaIcon from '../assets/tools/corona.svg';
+import toolArnoldIcon from '../assets/tools/arnold.svg';
+import toolMayaIcon from '../assets/tools/maya.svg';
+import toolBlenderIcon from '../assets/tools/blender.svg';
+import toolZbrushIcon from '../assets/tools/zbrush.webp';
+import toolSubstancePainterIcon from '../assets/tools/substance-painter.svg';
+import toolRealflowIcon from '../assets/tools/realflow.webp';
+import toolPhoenixIcon from '../assets/tools/phoenix.svg';
+import toolUnityIcon from '../assets/tools/unity.svg';
+import toolUnrealIcon from '../assets/tools/unreal.svg';
 import { BUSINESS_INFO, WHY_CHOOSE_DATA } from './content';
 
 export const GAMING_PAGE_TITLE =
@@ -180,20 +185,25 @@ export const GAMING_LEARN_MODULES = [
   },
 ];
 
-// Software Covered — 12 Industry Gaming & 3D Pipeline Tools
+// Software Covered — 17 Industry Gaming & 3D Pipeline Tools
 export const GAMING_SOFTWARE_TOOLS = [
-  { name: 'Unreal Engine', short: 'UE', icon: toolUnrealIcon, role: 'Real-Time Worlds & Blueprints' },
-  { name: 'Unity', short: 'UN', icon: toolUnityIcon, role: 'Gameplay, Mobile & XR Builds' },
-  { name: 'Autodesk Maya', short: 'MY', icon: toolMayaIcon, role: 'Game Rigging & Animation' },
-  { name: 'Autodesk 3ds Max', short: '3D', icon: tool3dsMaxIcon, role: 'Environment & Prop Modeling' },
-  { name: 'Blender', short: 'BL', icon: toolBlenderIcon, role: 'Game Modeling & Retopology' },
-  { name: 'Adobe Animate CC', short: 'AN', icon: toolAnimateIcon, role: '2D Game Sprites & UI Motion' },
-  { name: 'Adobe After Effects', short: 'AE', icon: toolAfterEffectsIcon, role: 'HUD Motion & Game Trailers' },
-  { name: 'Chaos Phoenix FD', short: 'PX', icon: toolPhoenixIcon, role: 'Flipbook Fire & Smoke FX' },
-  { name: 'ZBrush', short: 'ZB', icon: toolZbrushIcon, role: 'Character & Creature Sculpting' },
-  { name: 'Substance 3D Painter', short: 'SP', icon: toolSubstancePainterIcon, role: 'PBR Game Texturing' },
   { name: 'Adobe Photoshop', short: 'PS', icon: toolPhotoshopIcon, role: 'Concept Art, UI & Textures' },
   { name: 'Adobe Illustrator', short: 'AI', icon: toolIllustratorIcon, role: 'Vector HUD, Icons & Game UI' },
+  { name: 'Adobe Premiere Pro', short: 'PR', icon: toolPremiereIcon, role: 'Game Trailers & Reel Editing' },
+  { name: 'Adobe After Effects', short: 'AE', icon: toolAfterEffectsIcon, role: 'HUD Motion & Game Trailers' },
+  { name: 'Adobe Audition', short: 'AU', icon: toolAuditionIcon, role: 'Game SFX & Audio Mixing' },
+  { name: 'Autodesk 3ds Max', short: '3D', icon: tool3dsMaxIcon, role: 'Environment & Prop Modeling' },
+  { name: 'Chaos V-Ray', short: 'VR', icon: toolVrayIcon, role: 'Photoreal LookDev & Baking' },
+  { name: 'Chaos Corona', short: 'CR', icon: toolCoronaIcon, role: 'Lighting & Asset Rendering' },
+  { name: 'Autodesk Arnold', short: 'AR', icon: toolArnoldIcon, role: 'Production Asset Rendering' },
+  { name: 'Autodesk Maya', short: 'MY', icon: toolMayaIcon, role: 'Game Rigging & Animation' },
+  { name: 'Blender', short: 'BL', icon: toolBlenderIcon, role: 'Game Modeling & Retopology' },
+  { name: 'ZBrush', short: 'ZB', icon: toolZbrushIcon, role: 'Character & Creature Sculpting' },
+  { name: 'Adobe Substance 3D Painter', short: 'SP', icon: toolSubstancePainterIcon, role: 'PBR Game Texturing' },
+  { name: 'RealFlow', short: 'RF', icon: toolRealflowIcon, role: 'Fluid & Dynamics FX' },
+  { name: 'Chaos Phoenix FD', short: 'PX', icon: toolPhoenixIcon, role: 'Flipbook Fire & Smoke FX' },
+  { name: 'Unity', short: 'UN', icon: toolUnityIcon, role: 'Gameplay, Mobile & XR Builds' },
+  { name: 'Unreal Engine', short: 'UE', icon: toolUnrealIcon, role: 'Real-Time Worlds & Blueprints' },
 ];
 
 // 3. STUDENT PROJECT SHOWCASE — Gaming Student Production Studies
@@ -408,7 +418,7 @@ export const GAMING_SECTION_COPY = {
   tools: {
     title: 'Tools & Software Covered',
     subtitle:
-      'Get hands-on studio training across 12 industry-standard game engines, 3D modeling, sculpting, PBR texturing, 2D art, UI, and VFX tools.',
+      'Get hands-on studio training across 17 industry-standard game engines, 3D modeling, sculpting, PBR texturing, 2D art, UI, audio, and VFX tools.',
   },
   careers: {
     subtitle:

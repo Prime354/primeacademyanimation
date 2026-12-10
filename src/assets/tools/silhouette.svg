@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <title>Boris FX Silhouette logo</title>
+  <defs>
+    <linearGradient id="sil-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+  </defs>
+  <rect width="40" height="40" rx="7" fill="#0F172A"/>
+  <!-- Roto spline curve & nodes -->
+  <path d="M8.5 29C11 18.5 16.5 11.5 26.5 9.5C30 8.8 32 11.5 31 15C29.5 20.5 24 27 13.5 30.5" fill="none" stroke="url(#sil-grad)" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M14.5 14.5C14.5 11.7 16.8 9.5 19.8 9.5C23.5 9.5 26 11.8 26 14.5C26 17.8 22.8 18.7 19.6 19.8C16.6 20.8 13.8 22 13.8 25.4C13.8 28.4 16.4 30.5 20.2 30.5C23.4 30.5 25.8 29 26.8 26.8" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+  <rect x="7" y="27.2" width="3.6" height="3.6" rx="0.8" fill="#38BDF8"/>
+  <rect x="25.2" y="7.7" width="3.6" height="3.6" rx="0.8" fill="#38BDF8"/>
+</svg>

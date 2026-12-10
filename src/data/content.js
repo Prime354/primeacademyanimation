@@ -35,20 +35,22 @@ import whyPlacementAssistanceImg from '../assets/visuals/why-placement-assistanc
 import whyPracticalTrainingImg from '../assets/visuals/why-practical-training.webp';
 import whyGmbReviewsImg from '../assets/visuals/why-gmb-reviews.webp';
 import whyAlumniLegacyImg from '../assets/visuals/why-alumni-legacy.webp';
-import toolMayaIcon from '../assets/tools/maya.svg';
-import tool3dsMaxIcon from '../assets/tools/3dsmax.svg';
 import toolPhotoshopIcon from '../assets/tools/photoshop.svg';
+import toolIllustratorIcon from '../assets/tools/illustrator.svg';
 import toolPremiereIcon from '../assets/tools/premiere.svg';
 import toolAfterEffectsIcon from '../assets/tools/after-effects.svg';
+import toolAuditionIcon from '../assets/tools/audition.svg';
 import toolAnimateIcon from '../assets/tools/animate.svg';
+import toolMayaIcon from '../assets/tools/maya.svg';
 import toolBlenderIcon from '../assets/tools/blender.svg';
+import toolArnoldIcon from '../assets/tools/arnold.svg';
+import toolVrayIcon from '../assets/tools/vray.svg';
+import toolCoronaIcon from '../assets/tools/corona.svg';
+import tool3dsMaxIcon from '../assets/tools/3dsmax.svg';
 import toolZbrushIcon from '../assets/tools/zbrush.webp';
 import toolSubstancePainterIcon from '../assets/tools/substance-painter.svg';
 import toolRealflowIcon from '../assets/tools/realflow.webp';
 import toolPhoenixIcon from '../assets/tools/phoenix.svg';
-import toolVrayIcon from '../assets/tools/vray.svg';
-import toolCoronaIcon from '../assets/tools/corona.svg';
-import toolArnoldIcon from '../assets/tools/arnold.svg';
 
 export const BUSINESS_INFO = {
   name: 'Prime Academy',
@@ -226,15 +228,25 @@ export const LEARN_MODULES = [
   },
 ];
 
-// Software Marquee — exact 14 tools covered
+// Tools & Software Covered — exact 15 tools for 3D Animation
 export const SOFTWARE_TOOLS = [
-  { name: 'Autodesk Maya', short: 'MY', icon: toolMayaIcon, role: '3D Animation & Rigging' },
-  { name: 'Autodesk 3ds Max', short: '3D', icon: tool3dsMaxIcon, role: '3D Modeling & Visualization' },
   { name: 'Adobe Photoshop', short: 'PS', icon: toolPhotoshopIcon, role: 'Textures & Concept Art' },
+  { name: 'Adobe Illustrator', short: 'AI', icon: toolIllustratorIcon, role: 'Vector Art & Character Design' },
   { name: 'Adobe Premiere Pro', short: 'PR', icon: toolPremiereIcon, role: 'Film & Reel Editing' },
   { name: 'Adobe After Effects', short: 'AE', icon: toolAfterEffectsIcon, role: 'Motion & Compositing' },
-  { name: 'Adobe Animate', short: 'AN', icon: toolAnimateIcon, role: '2D Character Animation' },
-  { name: 'Blender', short: 'BL', icon: toolBlenderIcon, role: '3D Modeling & Animation' },
+  { name: 'Adobe Audition', short: 'AU', icon: toolAuditionIcon, role: 'Voiceover, Lip-Sync & Audio' },
+  { name: 'Adobe Animate CC', short: 'AN', icon: toolAnimateIcon, role: '2D Character Animation' },
+  {
+    name: 'Autodesk Maya / Blender',
+    short: 'MY/BL',
+    icon: toolMayaIcon,
+    icons: [toolMayaIcon, toolBlenderIcon],
+    role: '3D Modeling, Rigging & Animation',
+  },
+  { name: 'Autodesk Arnold', short: 'AR', icon: toolArnoldIcon, role: 'Production Raytracing' },
+  { name: 'Chaos V-Ray', short: 'VR', icon: toolVrayIcon, role: 'Photorealistic Rendering' },
+  { name: 'Chaos Corona', short: 'CR', icon: toolCoronaIcon, role: 'Lighting & Rendering' },
+  { name: 'Autodesk 3ds Max', short: '3D', icon: tool3dsMaxIcon, role: '3D Modeling & Visualization' },
   { name: 'ZBrush', short: 'ZB', icon: toolZbrushIcon, role: 'Digital Sculpting' },
   {
     name: 'Adobe Substance 3D Painter',
@@ -243,10 +255,7 @@ export const SOFTWARE_TOOLS = [
     role: 'PBR Texturing',
   },
   { name: 'RealFlow', short: 'RF', icon: toolRealflowIcon, role: 'Fluid & Dynamics Sim' },
-  { name: 'Chaos Phoenix', short: 'PX', icon: toolPhoenixIcon, role: 'Fire, Smoke & Liquid FX' },
-  { name: 'Chaos V-Ray', short: 'VR', icon: toolVrayIcon, role: 'Photorealistic Rendering' },
-  { name: 'Chaos Corona', short: 'CR', icon: toolCoronaIcon, role: 'Lighting & Rendering' },
-  { name: 'Autodesk Arnold', short: 'AR', icon: toolArnoldIcon, role: 'Production Raytracing' },
+  { name: 'Chaos Phoenix FD', short: 'PX', icon: toolPhoenixIcon, role: 'Fire, Smoke & Liquid FX' },
 ];
 
 // 3. STUDENT PROJECT SHOWCASE — Aligned with the 9 Core Production Disciplines
