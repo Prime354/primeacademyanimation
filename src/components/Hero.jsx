@@ -36,7 +36,7 @@ const DEFAULT_VISUAL_PILLS = [
   { iconKey: 'cube', label: '3D Modeling' },
   { iconKey: 'animation', label: 'Character Animation' },
   { iconKey: 'light', label: 'Lighting & Render' },
-  { iconKey: 'film', label: '24 FPS Showreel' },
+  { iconKey: 'film', label: 'Animation Creative Reel' },
 ];
 
 /**
