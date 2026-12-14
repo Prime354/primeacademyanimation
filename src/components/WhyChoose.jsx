@@ -48,12 +48,13 @@ export default function WhyChoose({
               <motion.div
                 key={item.id}
                 className="why-prime-item"
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 22 }}
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.08 }}
+                viewport={{ once: true, amount: 0.06 }}
                 transition={{
-                  duration: 0.32,
-                  delay: shouldReduceMotion ? 0 : idx * 0.04,
+                  duration: 0.28,
+                  ease: [0.22, 1, 0.36, 1],
+                  delay: shouldReduceMotion ? 0 : (idx % 3) * 0.035,
                 }}
               >
                 <GlassCard

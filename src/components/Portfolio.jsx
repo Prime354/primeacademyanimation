@@ -1,8 +1,8 @@
-import React, { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { HiXMark } from 'react-icons/hi2';
+import React, { useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { PORTFOLIO_ITEMS } from '../data/content';
 import GlassCard from './GlassCard';
+import LightboxModal from './LightboxModal';
 import SectionTitle from './SectionTitle';
 
 /**
@@ -23,15 +23,6 @@ export default function Portfolio({
   const [activeItem, setActiveItem] = useState(null);
   const shouldReduceMotion = useReducedMotion();
 
-  useEffect(() => {
-    if (!activeItem) return;
-    const onKeyDown = (e) => {
-      if (e.key === 'Escape') setActiveItem(null);
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activeItem]);
-
   return (
     <section id="showcase" className="section" aria-labelledby="showcase-heading">
       <div className="container">
@@ -45,12 +36,13 @@ export default function Portfolio({
           {items.map((item, idx) => (
             <motion.div
               key={item.id}
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.08 }}
+              viewport={{ once: true, amount: 0.06 }}
               transition={{
-                duration: 0.32,
-                delay: shouldReduceMotion ? 0 : idx * 0.035,
+                duration: 0.28,
+                ease: [0.22, 1, 0.36, 1],
+                delay: shouldReduceMotion ? 0 : (idx % 3) * 0.035,
               }}
             >
               <GlassCard
@@ -79,65 +71,40 @@ export default function Portfolio({
         </div>
       </div>
 
-      <AnimatePresence>
+      <LightboxModal
+        isOpen={Boolean(activeItem)}
+        onClose={() => setActiveItem(null)}
+        labelledBy="lightbox-title"
+        closeLabel="Close project preview"
+        imageSrc={activeItem ? getPortfolioImageSrc(activeItem) : ''}
+        imageAlt={activeItem?.title || ''}
+      >
         {activeItem && (
-          <motion.div
-            className="lightbox-backdrop"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="lightbox-title"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setActiveItem(null)}
-          >
-            <motion.div
-              className="lightbox-modal glass-dark"
-              initial={shouldReduceMotion ? false : { scale: 0.94, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={shouldReduceMotion ? { opacity: 0 } : { scale: 0.94, opacity: 0 }}
-              onClick={(e) => e.stopPropagation()}
+          <>
+            <span className="portfolio-thumb__cat">{activeItem.category}</span>
+            <h3
+              id="lightbox-title"
+              style={{
+                fontFamily: 'var(--font-heading)',
+                fontStyle: 'italic',
+                fontSize: '1.35rem',
+                marginTop: '10px',
+              }}
             >
-              <button
-                type="button"
-                className="lightbox-modal__close"
-                aria-label="Close project preview"
-                onClick={() => setActiveItem(null)}
-              >
-                <HiXMark aria-hidden="true" />
-              </button>
-
-              <img
-                src={getPortfolioImageSrc(activeItem)}
-                alt={activeItem.title}
-                className="lightbox-modal__img"
-              />
-
-              <span className="portfolio-thumb__cat">{activeItem.category}</span>
-              <h3
-                id="lightbox-title"
-                style={{
-                  fontFamily: 'var(--font-heading)',
-                  fontStyle: 'italic',
-                  fontSize: '1.35rem',
-                  marginTop: '10px',
-                }}
-              >
-                {activeItem.title}
-              </h3>
-              <p
-                style={{
-                  marginTop: '8px',
-                  fontSize: '0.92rem',
-                  color: 'var(--text-on-dark-muted)',
-                }}
-              >
-                {activeItem.summary}
-              </p>
-            </motion.div>
-          </motion.div>
+              {activeItem.title}
+            </h3>
+            <p
+              style={{
+                marginTop: '8px',
+                fontSize: '0.92rem',
+                color: 'var(--text-on-dark-muted)',
+              }}
+            >
+              {activeItem.summary}
+            </p>
+          </>
         )}
-      </AnimatePresence>
+      </LightboxModal>
     </section>
   );
 }

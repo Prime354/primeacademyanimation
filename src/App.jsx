@@ -1,5 +1,5 @@
 import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { MotionConfig, useReducedMotion } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Stats from './components/Stats';
@@ -128,13 +128,19 @@ export default function App() {
         block: 'center',
       });
     }
-    setTimeout(() => {
+    const focusInput = () => {
       heroNameInputRef.current?.focus({ preventScroll: true });
-    }, 350);
+    };
+    if (shouldReduceMotion) {
+      requestAnimationFrame(focusInput);
+    } else {
+      window.setTimeout(focusInput, 420);
+    }
   };
 
   return (
-    <div className="page-shell">
+    <MotionConfig reducedMotion="user">
+      <div className="page-shell">
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
@@ -251,6 +257,7 @@ export default function App() {
               : BUSINESS_INFO.whatsappUrl
         }
       />
-    </div>
+      </div>
+    </MotionConfig>
   );
 }

@@ -1,12 +1,12 @@
-import React, { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import React, { useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import {
   FaCertificate,
   FaStar,
 } from 'react-icons/fa';
-import { HiXMark } from 'react-icons/hi2';
 import { ACHIEVEMENTS_ITEMS, STUDENT_GOOGLE_REVIEWS } from '../data/content';
 import GlassCard from './GlassCard';
+import LightboxModal from './LightboxModal';
 import SectionTitle from './SectionTitle';
 
 /**
@@ -20,15 +20,6 @@ export default function Achievements({
 }) {
   const [activeCert, setActiveCert] = useState(null);
   const shouldReduceMotion = useReducedMotion();
-
-  useEffect(() => {
-    if (!activeCert) return;
-    const onKeyDown = (e) => {
-      if (e.key === 'Escape') setActiveCert(null);
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activeCert]);
 
   return (
     <section
@@ -48,12 +39,13 @@ export default function Achievements({
           {ACHIEVEMENTS_ITEMS.map((item, idx) => (
             <motion.div
               key={item.id}
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.08 }}
+              viewport={{ once: true, amount: 0.06 }}
               transition={{
-                duration: 0.32,
-                delay: shouldReduceMotion ? 0 : idx * 0.04,
+                duration: 0.28,
+                ease: [0.22, 1, 0.36, 1],
+                delay: shouldReduceMotion ? 0 : (idx % 4) * 0.035,
               }}
             >
               <GlassCard
@@ -134,59 +126,34 @@ export default function Achievements({
         </motion.div>
       </div>
 
-      <AnimatePresence>
+      <LightboxModal
+        isOpen={Boolean(activeCert)}
+        onClose={() => setActiveCert(null)}
+        labelledBy="achievement-lightbox-title"
+        closeLabel="Close certificate preview"
+        imageSrc={activeCert?.image || ''}
+        imageAlt={activeCert?.alt || ''}
+      >
         {activeCert && (
-          <motion.div
-            className="lightbox-backdrop"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="achievement-lightbox-title"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setActiveCert(null)}
-          >
-            <motion.div
-              className="lightbox-modal glass-dark"
-              initial={shouldReduceMotion ? false : { scale: 0.94, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={shouldReduceMotion ? { opacity: 0 } : { scale: 0.94, opacity: 0 }}
-              onClick={(e) => e.stopPropagation()}
+          <>
+            <span className="achievement-badge">
+              <FaCertificate aria-hidden="true" />
+              {activeCert.badge}
+            </span>
+            <h3
+              id="achievement-lightbox-title"
+              style={{
+                fontFamily: 'var(--font-heading)',
+                fontStyle: 'italic',
+                fontSize: '1.25rem',
+                marginTop: '10px',
+              }}
             >
-              <button
-                type="button"
-                className="lightbox-modal__close"
-                aria-label="Close certificate preview"
-                onClick={() => setActiveCert(null)}
-              >
-                <HiXMark aria-hidden="true" />
-              </button>
-
-              <img
-                src={activeCert.image}
-                alt={activeCert.alt}
-                className="lightbox-modal__img"
-              />
-
-              <span className="achievement-badge">
-                <FaCertificate aria-hidden="true" />
-                {activeCert.badge}
-              </span>
-              <h3
-                id="achievement-lightbox-title"
-                style={{
-                  fontFamily: 'var(--font-heading)',
-                  fontStyle: 'italic',
-                  fontSize: '1.25rem',
-                  marginTop: '10px',
-                }}
-              >
-                {activeCert.title}
-              </h3>
-            </motion.div>
-          </motion.div>
+              {activeCert.title}
+            </h3>
+          </>
         )}
-      </AnimatePresence>
+      </LightboxModal>
     </section>
   );
 }

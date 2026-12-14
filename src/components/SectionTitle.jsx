@@ -18,10 +18,10 @@ export default function SectionTitle({
   return (
     <motion.header
       className={`section-header ${align === 'center' ? 'section-header--center' : ''}`}
-      initial={shouldReduceMotion ? false : { opacity: 0, y: 22 }}
+      initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.3 }}
-      transition={{ duration: 0.45, ease: 'easeOut' }}
+      viewport={{ once: true, amount: 0.18 }}
+      transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
     >
       {eyebrow && (
         <span className={`section-eyebrow ${dark ? 'section-eyebrow--dark' : ''}`}>
