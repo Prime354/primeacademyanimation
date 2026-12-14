@@ -191,7 +191,7 @@ export default function StickyEnquire({
           onClick={onEnquireClick}
         >
           <FaPaperPlane aria-hidden="true" />
-          <span>Enquire Now</span>
+          <span>Book Free Demo</span>
         </button>
 
         <a
@@ -255,7 +255,7 @@ export default function StickyEnquire({
           className="sticky-bar-mobile__cta"
           onClick={onEnquireClick}
         >
-          Enquire Now
+          Book Free Demo
         </Button>
       </div>
     </>

@@ -115,7 +115,7 @@ export default function Courses({ onEnquireCourse }) {
                     fullWidth
                     onClick={() => onEnquireCourse(course.title)}
                   >
-                    Enquire Now
+                    Book Free Demo
                   </Button>
                 </GlassCard>
               </motion.div>

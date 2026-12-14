@@ -55,7 +55,7 @@ export const VFX_HERO_DATA = {
   title: 'Build Your Career in Visual Effects (VFX)',
   subtitle:
     'Turn live-action footage into cinematic blockbuster shots — master rotoscoping, chroma keying, matchmoving, FX simulations, and multi-pass film compositing in Ahmedabad.',
-  primaryCta: 'Enquire Now',
+  primaryCta: 'Book Free Demo',
   secondaryCta: 'Call 90332 22499',
   highlights: [
     '100% Practical Film VFX Lab',

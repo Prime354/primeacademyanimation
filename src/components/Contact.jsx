@@ -108,7 +108,7 @@ export default function Contact({
 
             <div style={{ marginTop: 'auto', paddingTop: '8px' }}>
               <Button variant="primary" fullWidth onClick={onEnquireClick}>
-                Enquire Now
+                Book Free Demo
               </Button>
             </div>
           </GlassCard>

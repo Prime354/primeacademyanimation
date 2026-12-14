@@ -307,7 +307,7 @@ export default function Hero({
                     </div>
                   </div>
 
-                  <h2 className="hero__enquiry-title">Enquire Now</h2>
+                  <h2 className="hero__enquiry-title">Book Free Demo</h2>
                   <p className="hero__enquiry-sub">
                     Get syllabus, batch timings &amp; career guidance from our admissions team.
                   </p>
@@ -390,7 +390,7 @@ export default function Hero({
                       )}
 
                       <Button type="submit" variant="primary" fullWidth>
-                        Enquire Now
+                        Book Free Demo
                       </Button>
                     </div>
                   </form>

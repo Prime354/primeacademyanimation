@@ -207,7 +207,7 @@ export default function Navbar({
                 className="navbar__cta-desktop"
                 onClick={onEnquireClick}
               >
-                Enquire Now
+                Book Free Demo
               </Button>
 
               <button
@@ -325,7 +325,7 @@ export default function Navbar({
                     onEnquireClick();
                   }}
                 >
-                  Enquire Now
+                  Book Free Demo
                 </Button>
                 <Button
                   variant="secondary-dark"

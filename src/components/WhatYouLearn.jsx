@@ -120,7 +120,7 @@ export function AnimationPrograms({
                             onEnquireClick(`${row.course} (${row.duration})`)
                           }
                         >
-                          Enquire Now
+                          Book Free Demo
                         </Button>
                       </td>
                     </tr>
@@ -149,7 +149,7 @@ export function AnimationPrograms({
                       onEnquireClick(`${row.course} (${row.duration})`)
                     }
                   >
-                    Enquire Now
+                    Book Free Demo
                   </Button>
                 </div>
               ))}

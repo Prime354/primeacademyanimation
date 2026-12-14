@@ -54,7 +54,7 @@ export const GAMING_HERO_DATA = {
   title: 'Build Your Career in Game Design & 3D Gaming',
   subtitle:
     'Turn your passion for games into studio-ready 3D game characters, playable levels, and real-time Unreal & Unity portfolios with hands-on training in Ahmedabad.',
-  primaryCta: 'Enquire Now',
+  primaryCta: 'Book Free Demo',
   secondaryCta: 'Call 90332 22499',
   highlights: [
     '100% Practical Game Studio Training',

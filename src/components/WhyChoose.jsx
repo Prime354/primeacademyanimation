@@ -128,7 +128,7 @@ export function JourneyCTA({
             {subtitle}
           </p>
           <Button variant="primary" onClick={onEnquireClick}>
-            Enquire Now — Book Free Demo
+            Book Free Demo
           </Button>
         </motion.div>
       </div>

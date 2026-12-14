@@ -111,7 +111,7 @@ export const HERO_DATA = {
   title: 'Build Your Career in 3D Animation & Digital Art',
   subtitle:
     'Turn your creativity into studio-ready 3D characters, animated short films, and production reels with hands-on training in Ahmedabad.',
-  primaryCta: 'Enquire Now',
+  primaryCta: 'Book Free Demo',
   secondaryCta: 'Call 90332 22499',
   highlights: [
     '100% Practical Studio Training',
