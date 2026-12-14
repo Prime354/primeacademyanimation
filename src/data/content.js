@@ -537,28 +537,28 @@ export const WHY_CHOOSE_DATA = [
 export const ACHIEVEMENTS_ITEMS = [
   {
     id: 'cert-1',
-    badge: 'Certified Graduate',
+    badge: 'Professional Certification',
     title: '3D Animation & Visual Effects — Course Completion',
     alt: 'Prime Academy student certificate presentation 1',
     image: certAchievement1Img,
   },
   {
     id: 'cert-2',
-    badge: 'Certified Graduate',
+    badge: 'Professional Certification',
     title: 'Game Design & Development — Course Completion',
     alt: 'Prime Academy student certificate presentation 2',
     image: certAchievement2Img,
   },
   {
     id: 'cert-3',
-    badge: 'Certified Graduate',
+    badge: 'Professional Certification',
     title: '3D Modeling & Digital Production — Course Completion',
     alt: 'Prime Academy student certificate presentation 3',
     image: certAchievement3Img,
   },
   {
     id: 'cert-4',
-    badge: 'Certified Graduate',
+    badge: 'Professional Certification',
     title: '3D Animation, Game Art & VFX — Course Completion',
     alt: 'Prime Academy student certificate presentation 4',
     image: certAchievement4Img,

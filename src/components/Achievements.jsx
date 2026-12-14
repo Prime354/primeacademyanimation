@@ -15,7 +15,7 @@ import SectionTitle from './SectionTitle';
  * Sub-section 2: Clean & simple verified Google student reviews showcase.
  */
 export default function Achievements({
-  subtitle = 'Verified graduate certifications and real student reviews from our Ahmedabad campus.',
+  subtitle = 'Professional certifications and real student reviews from our Ahmedabad campus.',
   reviews = STUDENT_GOOGLE_REVIEWS.items,
 }) {
   const [activeCert, setActiveCert] = useState(null);

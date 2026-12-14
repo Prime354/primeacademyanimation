@@ -8,7 +8,6 @@ import {
   VFX_LEARN_MODULES,
   VFX_PORTFOLIO_ITEMS,
   VFX_SECTION_COPY,
-  VFX_SOFTWARE_TOOLS,
   VFX_WHATSAPP_URL,
 } from '../data/vfxContent';
 import Achievements from './Achievements';
@@ -20,7 +19,7 @@ import Portfolio from './Portfolio';
 import Stats from './Stats';
 import vfxCourseTracksDesktopImg from '../assets/visuals/vfx-course-tracks-desktop.webp';
 import vfxCourseTracksMobileImg from '../assets/visuals/vfx-course-tracks-mobile.webp';
-import WhatYouLearn, { AnimationPrograms, ToolsCovered } from './WhatYouLearn';
+import WhatYouLearn, { AnimationPrograms } from './WhatYouLearn';
 import WhyChoose, { JourneyCTA } from './WhyChoose';
 
 /**
@@ -87,13 +86,6 @@ export default function VfxLanding({
           title={VFX_SECTION_COPY.learn.title}
           subtitle={VFX_SECTION_COPY.learn.subtitle}
           modules={VFX_LEARN_MODULES}
-        />
-
-        {/* 5. Tools & Software Covered */}
-        <ToolsCovered
-          title={VFX_SECTION_COPY.tools.title}
-          subtitle={VFX_SECTION_COPY.tools.subtitle}
-          tools={VFX_SOFTWARE_TOOLS}
         />
 
         {/* 6. Career Opportunities */}

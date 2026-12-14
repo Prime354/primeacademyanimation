@@ -8,7 +8,6 @@ import {
   GAMING_LEARN_MODULES,
   GAMING_PORTFOLIO_ITEMS,
   GAMING_SECTION_COPY,
-  GAMING_SOFTWARE_TOOLS,
   GAMING_WHATSAPP_URL,
 } from '../data/gamingContent';
 import Achievements from './Achievements';
@@ -20,7 +19,7 @@ import Portfolio from './Portfolio';
 import Stats from './Stats';
 import gameCourseTracksDesktopImg from '../assets/visuals/game-course-tracks-desktop.webp';
 import gameCourseTracksMobileImg from '../assets/visuals/game-course-tracks-mobile.webp';
-import WhatYouLearn, { AnimationPrograms, ToolsCovered } from './WhatYouLearn';
+import WhatYouLearn, { AnimationPrograms } from './WhatYouLearn';
 import WhyChoose, { JourneyCTA } from './WhyChoose';
 
 /**
@@ -87,13 +86,6 @@ export default function GamingLanding({
           title={GAMING_SECTION_COPY.learn.title}
           subtitle={GAMING_SECTION_COPY.learn.subtitle}
           modules={GAMING_LEARN_MODULES}
-        />
-
-        {/* 5. Tools & Software Covered */}
-        <ToolsCovered
-          title={GAMING_SECTION_COPY.tools.title}
-          subtitle={GAMING_SECTION_COPY.tools.subtitle}
-          tools={GAMING_SOFTWARE_TOOLS}
         />
 
         {/* 6. Career Opportunities */}

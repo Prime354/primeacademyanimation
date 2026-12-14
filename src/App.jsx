@@ -4,10 +4,7 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Stats from './components/Stats';
 import StickyEnquire from './components/StickyEnquire';
-import WhatYouLearn, {
-  AnimationPrograms,
-  ToolsCovered,
-} from './components/WhatYouLearn';
+import WhatYouLearn, { AnimationPrograms } from './components/WhatYouLearn';
 import { BUSINESS_INFO } from './data/content';
 import { GAMING_WHATSAPP_URL } from './data/gamingContent';
 import { VFX_WHATSAPP_URL } from './data/vfxContent';
@@ -224,9 +221,6 @@ export default function App() {
 
               {/* 4. What You Will Learn */}
               <WhatYouLearn />
-
-              {/* 5. Tools & Software Covered */}
-              <ToolsCovered />
 
               {/* 6. Career Opportunities */}
               <CareerOpportunities />
