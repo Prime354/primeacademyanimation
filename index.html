@@ -10,6 +10,50 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 
+    <!-- Google Tag Manager & Ads Tracker -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NDWVMTP2"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      window.pushPrimeAcademyLead = function (formData = {}) {
+        var eventId = 'PA_' + Date.now() + '_' +
+          Math.random().toString(36).substring(2, 9);
+
+        var params = new URLSearchParams(window.location.search);
+
+        var leadData = {
+          event: 'form_submit_success',
+          event_name: 'generate_lead',
+
+          event_id: eventId,
+
+          form_name: formData.form_name || 'Admission Enquiry',
+          form_id: formData.form_id || 'admission_enquiry',
+
+          course_name: formData.course_name || 'Not Specified',
+          lead_type: 'Website Enquiry',
+
+          page_url: window.location.href,
+          page_title: document.title,
+
+          utm_source: params.get('utm_source') || '',
+          utm_medium: params.get('utm_medium') || '',
+          utm_campaign: params.get('utm_campaign') || '',
+          utm_content: params.get('utm_content') || '',
+          utm_term: params.get('utm_term') || '',
+
+          gclid: params.get('gclid') || '',
+          gbraid: params.get('gbraid') || '',
+          wbraid: params.get('wbraid') || '',
+          fbclid: params.get('fbclid') || ''
+        };
+
+        window.dataLayer.push(leadData);
+      };
+    </script>
+
     <!-- HD Brand Favicons & App Icons -->
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />

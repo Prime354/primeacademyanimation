@@ -124,10 +124,11 @@ export default function Hero({
 
     setSubmitError('');
 
+    const submittedCourse = formData.course;
     const payload = JSON.stringify({
       name: formData.name.trim(),
       phone: formData.phone.trim(),
-      course: formData.course,
+      course: submittedCourse,
       source: leadSource,
       sheetName,
       submittedAt: new Date().toISOString(),
@@ -152,13 +153,26 @@ export default function Hero({
         if (!response.ok) {
           throw new Error(`Request failed (${response.status})`);
         }
+        let isSuccess = true;
         try {
           const result = await response.json();
           if (result && result.ok === false) {
+            isSuccess = false;
             console.error('Prime Academy Lead Webhook Error:', result.error);
           }
         } catch (_) {
           // Non-JSON 2xx response from Apps Script
+        }
+        if (
+          isSuccess &&
+          typeof window !== 'undefined' &&
+          typeof window.pushPrimeAcademyLead === 'function'
+        ) {
+          window.pushPrimeAcademyLead({
+            form_name: 'Admission Enquiry',
+            form_id: 'admission_enquiry',
+            course_name: submittedCourse || 'Not Specified',
+          });
         }
       })
       .catch((err) => {
