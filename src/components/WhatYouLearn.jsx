@@ -74,7 +74,7 @@ export function AnimationPrograms({
           <div className="course-table-card__bg" aria-hidden="true">
             <picture>
               <source media="(max-width: 767px)" srcSet={mobileBgImg} />
-              <img src={desktopBgImg} alt="" loading="eager" decoding="async" />
+              <img src={desktopBgImg} alt="" loading="lazy" decoding="async" fetchPriority="low" />
             </picture>
           </div>
 

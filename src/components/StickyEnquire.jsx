@@ -61,7 +61,7 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
     link.rel = 'preload';
     link.as = 'audio';
     link.href = motivationLoopAudio;
-    link.setAttribute('fetchpriority', 'high');
+    link.setAttribute('fetchpriority', 'low');
     document.head.appendChild(link);
   }
 

@@ -38,8 +38,6 @@ function warmRouteChunks() {
   loadCareerOpportunities();
   loadContact();
   loadFooter();
-  loadGamingLanding();
-  loadVfxLanding();
 }
 
 const ANIMATION_TITLE =

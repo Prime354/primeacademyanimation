@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { FaCube, FaGamepad, FaMagic } from 'react-icons/fa';
+import { FaCube, FaGamepad, FaMagic, FaPhoneAlt } from 'react-icons/fa';
 import { HiBars3, HiXMark, HiChevronRight } from 'react-icons/hi2';
 import primeLogo from '../assets/prime-logo.webp';
 import { BUSINESS_INFO } from '../data/content';
@@ -210,6 +210,15 @@ export default function Navbar({
               >
                 Book Free Demo
               </Button>
+
+              <a
+                href={`tel:${BUSINESS_INFO.phones[0].raw}`}
+                className="navbar__call-desktop"
+                aria-label={`Call ${BUSINESS_INFO.phones[0].display}`}
+              >
+                <FaPhoneAlt aria-hidden="true" />
+                <span>9033222499</span>
+              </a>
 
               <button
                 type="button"

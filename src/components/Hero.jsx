@@ -223,6 +223,7 @@ export default function Hero({
             <div className="hero__actions">
               <Button
                 variant="secondary"
+                className="hero__call-cta"
                 href={`tel:${BUSINESS_INFO.phones[0].raw}`}
               >
                 <FaPhoneAlt aria-hidden="true" />

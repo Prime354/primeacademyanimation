@@ -2,39 +2,61 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 /**
- * Injects a high-priority <link rel="preload" as="audio"> for the hashed
- * background music MP3 directly into dist/index.html <head> so the browser
- * begins downloading audio immediately with HTML rather than after React mounts.
+ * Injects optimized <link rel="preload"> hints into dist/index.html <head>:
+ * - High-priority preload for the navbar logo so above-the-fold brand identity paints immediately.
+ * - Low-priority preload for the background audio MP3 so it warms early without competing with JS/CSS/fonts.
  */
-function preloadBackgroundAudio() {
+function preloadCriticalAssets() {
   return {
-    name: 'preload-background-audio',
+    name: 'preload-critical-assets',
     enforce: 'post',
     transformIndexHtml(html, ctx) {
       if (!ctx?.bundle) return html;
-      const audioAsset = Object.keys(ctx.bundle).find((fileName) =>
+      const tags = [];
+      const bundleKeys = Object.keys(ctx.bundle);
+
+      const logoAsset = bundleKeys.find((fileName) =>
+        /^assets\/prime-logo-.*\.webp$/.test(fileName)
+      );
+      if (logoAsset) {
+        tags.push({
+          tag: 'link',
+          attrs: {
+            rel: 'preload',
+            as: 'image',
+            type: 'image/webp',
+            href: `/${logoAsset}`,
+            fetchpriority: 'high',
+          },
+          injectTo: 'head',
+        });
+      }
+
+      const audioAsset = bundleKeys.find((fileName) =>
         /^assets\/prime-motivation-loop-.*\.mp3$/.test(fileName)
       );
-      if (!audioAsset) return html;
-      return [
-        {
+      if (audioAsset) {
+        tags.push({
           tag: 'link',
           attrs: {
             rel: 'preload',
             as: 'audio',
             href: `/${audioAsset}`,
-            fetchpriority: 'high',
+            fetchpriority: 'low',
           },
           injectTo: 'head',
-        },
-      ];
+        });
+      }
+
+      return tags;
     },
   };
 }
 
 export default defineConfig({
-  plugins: [react(), preloadBackgroundAudio()],
+  plugins: [react(), preloadCriticalAssets()],
   build: {
+    cssCodeSplit: true,
     rollupOptions: {
       output: {
         manualChunks: {
