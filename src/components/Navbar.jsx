@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { FaCube, FaGamepad, FaMagic, FaPhoneAlt } from 'react-icons/fa';
+import { FaPhoneAlt } from 'react-icons/fa';
 import { HiBars3, HiXMark, HiChevronRight } from 'react-icons/hi2';
 import primeLogo from '../assets/prime-logo.webp';
 import { BUSINESS_INFO } from '../data/content';
@@ -38,7 +38,7 @@ export default function Navbar({
   }, []);
 
   useEffect(() => {
-    const sectionIds = SECTION_NAV_LINKS.map((item) => item.href.replace('#', ''));
+    const sectionIds = ['home', ...SECTION_NAV_LINKS.map((item) => item.href.replace('#', ''))];
     const observers = [];
     const observed = new Set();
 
@@ -52,7 +52,7 @@ export default function Navbar({
           (entries) => {
             entries.forEach((entry) => {
               if (entry.isIntersecting) {
-                setActiveHref(`#${id}`);
+                setActiveHref(id === 'home' ? '' : `#${id}`);
               }
             });
           },
@@ -135,42 +135,72 @@ export default function Navbar({
               <li>
                 <a
                   href="/"
-                  className={`navbar__link navbar__link--page ${isAnimation ? 'navbar__link--page-active' : ''}`}
+                  className={`navbar__link ${isAnimation ? 'navbar__link--active' : ''}`}
                   aria-current={isAnimation ? 'page' : undefined}
                   onClick={(e) => handlePageLinkClick(e, '/')}
                 >
-                  <FaCube aria-hidden="true" />
                   <span>3D Animation</span>
+                  {isAnimation && !activeHref && (
+                    <motion.span
+                      layoutId="navbar-underline"
+                      className="navbar__underline"
+                      transition={
+                        shouldReduceMotion
+                          ? { duration: 0 }
+                          : { type: 'spring', stiffness: 360, damping: 30 }
+                      }
+                    />
+                  )}
                 </a>
               </li>
 
               <li>
                 <a
                   href="/gaming"
-                  className={`navbar__link navbar__link--page ${isGaming ? 'navbar__link--page-active' : ''}`}
+                  className={`navbar__link ${isGaming ? 'navbar__link--active' : ''}`}
                   aria-current={isGaming ? 'page' : undefined}
                   onMouseEnter={() => onPrefetchPage?.('/gaming')}
                   onFocus={() => onPrefetchPage?.('/gaming')}
                   onTouchStart={() => onPrefetchPage?.('/gaming')}
                   onClick={(e) => handlePageLinkClick(e, '/gaming')}
                 >
-                  <FaGamepad aria-hidden="true" />
                   <span>3D Gaming</span>
+                  {isGaming && !activeHref && (
+                    <motion.span
+                      layoutId="navbar-underline"
+                      className="navbar__underline"
+                      transition={
+                        shouldReduceMotion
+                          ? { duration: 0 }
+                          : { type: 'spring', stiffness: 360, damping: 30 }
+                      }
+                    />
+                  )}
                 </a>
               </li>
 
               <li>
                 <a
                   href="/vfx"
-                  className={`navbar__link navbar__link--page ${isVfx ? 'navbar__link--page-active' : ''}`}
+                  className={`navbar__link ${isVfx ? 'navbar__link--active' : ''}`}
                   aria-current={isVfx ? 'page' : undefined}
                   onMouseEnter={() => onPrefetchPage?.('/vfx')}
                   onFocus={() => onPrefetchPage?.('/vfx')}
                   onTouchStart={() => onPrefetchPage?.('/vfx')}
                   onClick={(e) => handlePageLinkClick(e, '/vfx')}
                 >
-                  <FaMagic aria-hidden="true" />
                   <span>VFX</span>
+                  {isVfx && !activeHref && (
+                    <motion.span
+                      layoutId="navbar-underline"
+                      className="navbar__underline"
+                      transition={
+                        shouldReduceMotion
+                          ? { duration: 0 }
+                          : { type: 'spring', stiffness: 360, damping: 30 }
+                      }
+                    />
+                  )}
                 </a>
               </li>
 
